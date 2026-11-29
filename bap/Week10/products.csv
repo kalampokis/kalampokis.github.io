@@ -1,0 +1,7 @@
+item,supplier_id,unit_cost
+keyboard,2,25.0
+mouse,2,8.0
+laptop,1,650.0
+monitor,1,180.0
+webcam,3,30.0
+tablet,3,210.0
