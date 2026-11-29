@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R7KW3PRQVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-R7KW3PRQVZ');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ψηφιακό μάρκετινγκ και μέτρηση – Εβδομάδα 7</title>
+<meta name="description" content="Διαδραστικός οδηγός: πώς φέρνει ένα ξενοδοχείο τον επισκέπτη απευθείας (ιδιόκτητα, πληρωμένα, κερδισμένα κανάλια, Google Ads και brand bidding, metasearch), υπολογιστής χωνιού για το κόστος της πληρωμένης απευθείας κράτησης, απόδοση (attribution), η άσκηση στον demo λογαριασμό του Google Analytics 4, UTM και το σχέδιο μέτρησης ενός ξενοδοχείου. Ηλεκτρονικές Υπηρεσίες στις Τουριστικές Επιχειρήσεις, Εβδομάδα 7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2F6B; --text:#26314F; --gray:#5A6385; --blue:#7895F9; --lblue:#B9C8FC; --pale:#EEF1FE;
+    --orange:#F5821F; --peach:#FDE8D4; --green:#1e7a4c; --lgreen:#E3F3EA; --red:#B23A3A; --lred:#FBE4E4;
+    --code:#141E3C; --codefg:#F4F6FF; --mono:'JetBrains Mono',Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--pale);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+  a{color:var(--green)}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 16px 80px;display:flex;flex-direction:column;gap:22px}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--gray);text-transform:uppercase}
+  h1{margin:6px 0 0;font-family:Georgia,serif;font-weight:700;font-size:38px;line-height:1.1;color:var(--navy)}
+  h2{margin:0;font-family:Georgia,serif;font-size:28px;color:var(--navy)}
+  h3{margin:18px 0 6px;font-family:Georgia,serif;font-size:20px;color:var(--navy)}
+  p{margin:0 0 10px;font-size:17px}
+  .lead{font-size:19px;max-width:800px}
+  .stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+  .stepper button{text-align:left;font:inherit;border:0;border-radius:8px;padding:10px 12px;background:var(--navy);color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:2px;opacity:.55}
+  .stepper button.active{opacity:1;outline:3px solid var(--orange)}
+  .stepper button.done{opacity:.9;background:var(--green)}
+  .stepper button span.n{font-family:var(--mono);font-weight:700;font-size:14px}
+  .stepper button span.l{font-size:13px}
+  section.step{display:none;flex-direction:column;gap:14px;background:#fff;border-radius:12px;padding:22px 22px 26px;box-shadow:0 1px 3px rgba(27,47,107,.08)}
+  section.step.active{display:flex}
+  code{font-family:var(--mono);background:var(--pale);padding:1px 5px;border-radius:4px;color:var(--navy);font-size:.95em}
+  .en{color:var(--gray);font-style:italic}
+  .box{border-radius:8px;padding:12px 16px;font-size:16px}
+  .tip{background:var(--peach)} .tip>b:first-child{color:var(--orange);font-size:12px;letter-spacing:.1em;display:block;margin-bottom:4px}
+  .note{background:var(--pale)} .note>b:first-child{color:var(--navy);font-size:12px;letter-spacing:.1em;display:block;margin-bottom:4px}
+  .warn{background:var(--lred)} .warn>b:first-child{color:var(--red);font-size:12px;letter-spacing:.1em;display:block;margin-bottom:4px}
+  .btn{font:inherit;font-size:14px;padding:7px 14px;border:0;border-radius:6px;cursor:pointer;background:var(--green);color:#fff;font-weight:bold}
+  .btn.navy{background:var(--navy)} .btn.orange{background:var(--orange)}
+  .btn.outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+  .btn:disabled{opacity:.5;cursor:default}
+  ol.todo{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+  ol.todo li{position:relative;padding:10px 14px 10px 50px;background:var(--pale);border-radius:8px;font-size:16px;counter-increment:s}
+  ol.todo li::before{content:counter(s);position:absolute;left:12px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--mono);font-weight:bold;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .check{border:2px dashed var(--orange);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fff}
+  .check .title{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--orange);text-transform:uppercase}
+  .check .q{font-weight:bold;color:var(--navy);font-size:16px}
+  .check .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .check input{font:inherit;font-family:var(--mono);font-size:17px;padding:7px 10px;border:2px solid var(--navy);border-radius:8px;width:180px;background:#fff;color:var(--navy)}
+  .check select{font:inherit;font-size:16px;padding:7px 10px;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);max-width:100%}
+  .check .unit{color:var(--gray);font-size:15px}
+  .check .result{font-size:15px;min-height:20px}
+  .check .result.ok{color:var(--green);font-weight:bold} .check .result.bad{color:var(--red)}
+  .check details{font-size:15px} .check summary{cursor:pointer;color:var(--navy)}
+  .quiz{background:var(--pale);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  .quiz .q{font-weight:bold;color:var(--navy)}
+  .quiz .opts{display:grid;gap:6px}
+  .quiz .opts button{text-align:left;font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--lblue);background:#fff;color:var(--navy);cursor:pointer}
+  .quiz .opts button.ok{background:var(--lgreen);border-color:var(--green)}
+  .quiz .opts button.bad{background:var(--lred);border-color:var(--red)}
+  .quiz .fb{min-height:20px;font-size:15px}
+  .quiz .fb.ok{color:var(--green);font-weight:bold} .quiz .fb.bad{color:var(--red)}
+  table.t{border-collapse:collapse;width:100%;font-size:15px}
+  table.t th{background:var(--navy);color:#fff;text-align:left;padding:7px 10px;font-weight:bold}
+  table.t td{padding:7px 10px;border-bottom:1px solid var(--lblue);vertical-align:top} table.t td.r,table.t th.r{text-align:right;font-family:var(--mono);color:var(--navy)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .card{background:var(--pale);border-radius:10px;padding:12px 14px;font-size:15px} .card b.h{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .card.o b.h{color:var(--navy)} .card.p b.h{color:var(--orange)} .card.e b.h{color:var(--green)}
+  .shot{display:block;max-width:100%;border:1px solid var(--lblue);border-radius:8px;box-shadow:0 1px 4px rgba(27,47,107,.12)}
+  figure.fig{margin:6px 0 10px;display:flex;flex-direction:column;gap:6px} figure.fig figcaption{font-size:13px;color:var(--gray)}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+  /* classifier */
+  .cls{display:flex;flex-direction:column;gap:6px}
+  .cls .it{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--pale);border-radius:8px;padding:8px 12px;font-size:15px}
+  .cls .it .bs{display:flex;gap:4px} .cls .it .bs button{font:inherit;font-size:13px;padding:5px 9px;border-radius:6px;border:1px solid var(--lblue);background:#fff;color:var(--navy);cursor:pointer}
+  .cls .it .bs button.ok{background:var(--lgreen);border-color:var(--green)} .cls .it .bs button.bad{background:var(--lred);border-color:var(--red)}
+  .cls .it .why{grid-column:1/-1;font-size:13px;color:var(--gray);display:none} .cls .it.shown .why{display:block}
+  /* calculator */
+  .sim{background:var(--pale);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+  .sim h4{margin:0 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gray);text-transform:uppercase}
+  .sl{display:grid;grid-template-columns:170px 1fr 74px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+  .sl input[type=range]{width:100%;accent-color:var(--navy)} .sl .v{font-family:var(--mono);text-align:right;color:var(--navy);font-weight:bold}
+  .sl.c input[type=range]{accent-color:var(--orange)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{background:#fff;border-radius:8px;padding:10px 12px} .kpi b{display:block;font-size:11px;letter-spacing:.08em;color:var(--gray);text-transform:uppercase} .kpi .n{font-family:Georgia,serif;font-size:26px;color:var(--navy);font-weight:bold} .kpi .d{font-size:12px;color:var(--gray)}
+  .kpi.hl .n{color:var(--orange)}
+  .bar{height:22px;border-radius:6px;overflow:hidden;display:flex;margin:6px 0 2px;background:#fff} .bar span{height:100%;display:block} .legend{font-size:12px;color:var(--gray);display:flex;gap:10px;flex-wrap:wrap} .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+  .verdict{font-size:15px;margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff}
+  /* attribution */
+  .path{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .path div{background:var(--pale);border-radius:10px;padding:10px 8px;font-size:13px;text-align:center} .path div b{display:block;font-size:14px;color:var(--navy)} .path div i{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--gray);text-transform:uppercase;margin-bottom:2px}
+  .path div.last{background:var(--peach)}
+  .path div .cr{display:block;margin-top:8px;font-family:Georgia,serif;font-size:22px;font-weight:bold;color:var(--navy)} .path div .eu{display:block;font-size:12px;color:var(--gray)}
+  .models{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .models button{font:inherit;font-size:14px;padding:7px 12px;border-radius:8px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+  .models button.active{background:var(--navy);color:#fff} .models button.gone{border-style:dashed;color:var(--gray);border-color:var(--lblue)}
+  /* forms */
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:15px}
+  .form label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--gray)}
+  .form input,.form select,.form textarea{font:inherit;font-size:15px;padding:7px 9px;border:1px solid var(--lblue);border-radius:6px;color:var(--text);background:#fff}
+  .form .full{grid-column:1/-1}
+  .out{background:#fff;border-radius:8px;padding:12px 14px;font-size:15px;border:1px solid var(--lblue)}
+  .out table{width:100%;border-collapse:collapse} .out td{padding:4px 6px;border-bottom:1px solid var(--pale)} .out td.r{text-align:right;font-family:var(--mono)}
+  .url{font-family:var(--mono);font-size:13px;word-break:break-all;background:var(--code);color:var(--codefg);padding:10px 12px;border-radius:8px}
+  .url .p{color:#FFB36B}
+  .plan{display:grid;grid-template-columns:1.3fr 1.2fr 1fr;gap:6px;align-items:start;font-size:14px}
+  .plan .h{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--gray);text-transform:uppercase}
+  .plan select,.plan input{width:100%;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--lblue);border-radius:6px;background:#fff}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;font-size:16px;padding:8px 10px;background:var(--pale);border-radius:8px;margin-bottom:6px;cursor:pointer}
+  .checklist input{margin-top:4px;width:18px;height:18px}
+  .tl{border-left:3px solid var(--lblue);margin-left:10px;padding-left:18px;display:flex;flex-direction:column;gap:10px}
+  .tl div{position:relative;font-size:15px} .tl div::before{content:"";position:absolute;left:-25px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--navy)} .tl div.o::before{background:var(--orange)}
+  .tl b{font-family:var(--mono);color:var(--navy);font-size:13px;margin-right:6px}
+  @media (max-width:760px){.grid2,.grid3,.sim,.form,.plan{grid-template-columns:1fr} h1{font-size:30px} .path{grid-template-columns:repeat(2,1fr)} .sl{grid-template-columns:120px 1fr 60px}}
+  footer{font-size:13px;color:var(--gray);text-align:center}
+</style>
+<style id="site-nav-style">
+  #site-nav{font-family:Arial,Helvetica,sans-serif;font-size:14px;background:#1B2F6B;color:#fff;padding:8px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  #site-nav a{color:#fff;text-decoration:none}
+  #site-nav .sn-home{font-weight:bold} #site-nav .sn-sep{opacity:.5} #site-nav .sn-teach{color:#B9C8FC;margin-left:auto}
+  @media (max-width:700px){#site-nav{font-size:13px;gap:6px 12px;padding:8px 12px}#site-nav .sn-sep{display:none}#site-nav .sn-back{flex-basis:100%;order:3;padding-top:2px}#site-nav .sn-teach{order:2}}
+</style>
+</head>
+<body>
+<nav id="site-nav"><a class="sn-home" href="../../index.html">Dr. Evangelos Kalampokis</a><span class="sn-sep">|</span><a class="sn-back" href="../../courses/e-services-tourism-businesses.html">&larr; Σελίδα μαθήματος: Ηλεκτρονικές Υπηρεσίες στις Τουριστικές Επιχειρήσεις</a><a class="sn-teach" href="../../index.html#teaching">Αρχική</a></nav>
+<div class="wrap">
+  <div>
+    <div class="kicker">Ηλεκτρονικές Υπηρεσίες στις Τουριστικές Επιχειρήσεις – Εβδομάδα 7</div>
+    <h1>Ψηφιακό μάρκετινγκ και μέτρηση</h1>
+    <p class="lead" style="margin-top:10px">Την <a href="../Week6/DigitalEcosystem.html">Εβδομάδα 6</a> είδαμε ποιος κάθεται ανάμεσα στον ταξιδιώτη και το ξενοδοχείο και τι χρεώνει. Σήμερα περνάμε στην πλευρά του ξενοδοχείου: πώς αγοράζει, ή κερδίζει, μόνο του τη στιγμή της αναζήτησης και της σύγκρισης, πόσο κοστίζει μια πληρωμένη απευθείας κράτηση σε σχέση με την προμήθεια, ποιο κανάλι «έφερε» μια κράτηση με πέντε επαφές, και πώς στήνεται η μέτρηση πριν ανοίξει κανείς το Google Analytics. Οκτώ βήματα, εννέα checkpoints, στο τέλος το σχέδιο μέτρησης ενός πραγματικού ξενοδοχείου.</p>
+  </div>
+
+  <div class="stepper" id="stepper"></div>
+
+  <!-- ============ 1 ============ -->
+  <section class="step" data-title="Η ερώτηση">
+    <h2>1. Η ερώτηση της εβδομάδας</h2>
+    <p>Η Booking Holdings ξόδεψε <b>8,2 δισεκατομμύρια δολάρια</b> σε μάρκετινγκ το 2025, το 30% των εσόδων της (26,9 δισ. $). Με αυτά δεν «κλέβει» πελάτες από τα ξενοδοχεία: τους αγοράζει, στο Google, στο Instagram, στην τηλεόραση, τη στιγμή που ψάχνουν και συγκρίνουν. Το ξενοδοχείο δεν μπορεί να ανταγωνιστεί αυτόν τον προϋπολογισμό παντού. Μπορεί μόνο εκεί που έχει πλεονέκτημα: στο <b>δικό του όνομα</b> και στον <b>δικό του πελάτη</b>.</p>
+    <div class="grid3">
+      <div class="card o"><b class="h">Η ερώτηση</b>Πόσο κοστίζει στο ξενοδοχείο να αγοράσει μόνο του τη στιγμή της αναζήτησης, και πώς ξέρει τι πήρε για τα λεφτά του;</div>
+      <div class="card p"><b class="h">Η απάντηση σήμερα</b>Πέντε νούμερα (CTR, CPC, μετατροπή, κόστος ανά κράτηση, ROAS), ένα μοντέλο απόδοσης, και ένα σχέδιο μέτρησης που γράφεται πριν ανοίξει το GA4.</div>
+      <div class="card e"><b class="h">Το εργαλείο</b>Google Analytics 4, στο Μέρος Β του μαθήματος: τι κάνουν οι επισκέπτες στο site πριν (δεν) κλείσουν. Σήμερα οι αναφορές, την επόμενη εβδομάδα το Explore, η συγκατάθεση και το SEO.</div>
+    </div>
+    <div class="box note"><b>ΑΠΟ ΤΗΝ ΕΒΔΟΜΑΔΑ 6</b>Στην Ευρώπη το 51,3% των διανυκτερεύσεων είναι απευθείας και το 29,9% μέσω OTA. Στην Ελλάδα 40,3% απευθείας, μόλις 8,7% από το site. Το 51% των ευρωπαϊκών ξενοδοχείων λένε ότι OTAs τα υποτιμολογούν. Και στο NYX, στο Google Hotels, ο επίσημος ιστότοπος εμφανιζόταν 28% ακριβότερος από τη Booking. Αυτή είναι η αφετηρία: το metasearch δείχνει την τιμή σου δίπλα σε όλων, είτε σου αρέσει είτε όχι.</div>
+    <div class="quiz" data-q="Τι αγοράζει κυρίως η Booking.com με τα 8,2 δισ. $ μάρκετινγκ;" data-opts='["Καλύτερες τιμές από τα ξενοδοχεία","Τη στιγμή που ο ταξιδιώτης ψάχνει και συγκρίνει: διαφήμιση στο Google, στο metasearch και στα social, ώστε η πρώτη καρτέλα που ανοίγει να είναι η δική της","Τις κριτικές των πελατών","Το λογισμικό των ξενοδοχείων (PMS, channel manager)"]' data-ans="1" data-why="Οι OTAs πληρώνουν τη Google για να εμφανίζονται πάνω από το ίδιο το ξενοδοχείο, ακόμη και όταν ο πελάτης γράφει το όνομά του. Γι᾽ αυτό το πρώτο πληρωμένο κανάλι ενός ξενοδοχείου είναι πάντα το δικό του όνομα (βήμα 3)."></div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section class="step" data-title="Τα κανάλια">
+    <h2>2. Ιδιόκτητα, πληρωμένα, κερδισμένα</h2>
+    <p>Τρία είδη καναλιών <span class="en">(owned, paid, earned)</span>. Η διάκριση δεν είναι ακαδημαϊκή: λέει <b>πώς πληρώνεις</b> (υποδομή και χρόνο, ανά κλικ, ή με ποιότητα και υπομονή) και <b>τι μένει</b> όταν σταματήσει ο προϋπολογισμός.</p>
+    <div class="grid3">
+      <div class="card o"><b class="h">Ιδιόκτητα (owned)</b>Site και booking engine, Google Business Profile, η λίστα email, οι λογαριασμοί στα social. Κοστίζουν υποδομή και χρόνο, όχι ανά κλικ. Είναι το μόνο που μένει όταν τελειώσουν τα χρήματα.</div>
+      <div class="card p"><b class="h">Πληρωμένα (paid)</b>Google Ads στην αναζήτηση, metasearch (Google Hotels, trivago, Tripadvisor), διαφημίσεις στα social, remarketing. Κοστίζουν ανά κλικ ή ανά κράτηση και σταματούν τη στιγμή που σταματάς να πληρώνεις.</div>
+      <div class="card e"><b class="h">Κερδισμένα (earned)</b>Κριτικές, συστάσεις, δημοσιεύματα, φωτογραφίες πελατών, η οργανική θέση στο Google. Δεν αγοράζονται. Αξίζουν περισσότερο γιατί ο πελάτης τα εμπιστεύεται.</div>
+    </div>
+    <h3>Κατάταξε τα δέκα</h3>
+    <p style="font-size:15px">Για καθένα, διάλεξε <b>Ι</b> (ιδιόκτητο), <b>Π</b> (πληρωμένο) ή <b>Κ</b> (κερδισμένο). Το πράσινο βήμα ανάβει όταν τα βρεις όλα.</p>
+    <div class="cls" id="cls"></div>
+    <div class="box tip"><b>ΚΑΙ ΟΙ OTAS;</b>Πληρωμένο κανάλι με πληρωμή <b>στο τέλος</b>: προμήθεια μόνο αν γίνει η κράτηση. Το Google Ads είναι πληρωμένο κανάλι με πληρωμή <b>στην αρχή</b>: πληρώνεις το κλικ είτε ο επισκέπτης κλείσει είτε όχι. Η διαφορά είναι ποιος κρατά τον κίνδυνο της μετατροπής. Αυτό εξηγεί γιατί το «direct» δεν είναι αυτόματα φθηνότερο από την προμήθεια, όπως θα δεις στο βήμα 4.</div>
+    <div class="check" data-select='["Μια διαφήμιση Google Ads στο όνομα του ξενοδοχείου","Η λίστα email των πελατών του ξενοδοχείου","Μια κριτική στη Booking.com","Μια πληρωμένη θέση στο Google Hotels με χρέωση ανά κλικ"]' data-answer="1" data-hint="Ιδιόκτητο είναι ό,τι ελέγχει και κρατά το ξενοδοχείο χωρίς να πληρώνει ανά χρήση. Η λίστα email είναι το πιο πολύτιμο ιδιόκτητο κανάλι, γιατί είναι ο μόνος τρόπος να φτάσεις τον πελάτη χωρίς μεσάζοντα. Η κριτική στη Booking είναι κερδισμένη, αλλά σε ξένο σπίτι.">
+      <div class="title">Checkpoint 1</div>
+      <div class="q">Ποιο από τα παρακάτω είναι ιδιόκτητο κανάλι;</div>
+    </div>
+    <div class="quiz" data-q="Ένα ξενοδοχείο πληρώνει 18% προμήθεια στη Booking.com και 1 € ανά κλικ στο Google Ads. Ποια είναι η ουσιαστική διαφορά ανάμεσα στα δύο πληρωμένα κανάλια;" data-opts='["Καμία, και τα δύο είναι διαφήμιση","Στη Booking πληρώνει μόνο όταν γίνει κράτηση, στο Google πληρώνει κάθε κλικ είτε γίνει κράτηση είτε όχι: ο κίνδυνος της μετατροπής περνά στο ξενοδοχείο","Το Google είναι πάντα φθηνότερο","Η Booking δεν είναι πληρωμένο κανάλι"]' data-ans="1" data-why="Πληρωμή στο τέλος έναντι πληρωμής στην αρχή. Όταν η μετατροπή του site είναι χαμηλή, το κλικ που πλήρωσες πάει χαμένο, και το κόστος ανά κράτηση μπορεί να ξεπεράσει την προμήθεια. Γι᾽ αυτό στο Google, από το 2025, δεν υπάρχει πια «πληρωμή ανά διαμονή» ούτε για τα hotel ads (βήμα 3)."></div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section class="step" data-title="Το Google">
+    <h2>3. Το Google και το όνομά σου</h2>
+    <p>Όταν ο πελάτης γράφει το όνομα του ξενοδοχείου στο Google βλέπει τρία πράγματα, με αυτή τη σειρά: τις <b>πληρωμένες θέσεις</b>, το <b>οργανικό αποτέλεσμα</b> και την καρτέλα με τις <b>τιμές όλων</b> (Google Hotels). Σε καθένα παίζεται άλλο παιχνίδι.</p>
+    <figure class="fig"><img class="shot" src="img/serp.png" alt="Σχηματική σελίδα αποτελεσμάτων Google για το όνομα ενός ξενοδοχείου: δύο χορηγούμενα αποτελέσματα OTAs, μετά ο επίσημος ιστότοπος, δεξιά η καρτέλα Google Hotels με τιμές από 105 έως 149 €"><figcaption>Σχηματική απεικόνιση, όχι πραγματικό στιγμιότυπο. Οι τιμές της καρτέλας είναι αυτές που εμφανίστηκαν στο Google Hotels για το NYX Hotel Thessaloniki στις 27.11.2026 (Εβδομάδα 6).</figcaption></figure>
+    <h3>Brand bidding: όταν άλλοι πληρώνουν για το όνομά σου</h3>
+    <div class="grid2">
+      <div class="card o"><b class="h">Τι συμβαίνει</b>
+        Στα πληρωμένα αποτελέσματα του Google Hotels κυριαρχούν Booking Holdings και Expedia Group σε κάθε περιοχή του κόσμου, και η Booking.com πλειοδοτεί περισσότερο από κάθε άλλη OTA (Skift Research, 20.000+ καταχωρίσεις, Απρίλιος 2024).<br><br>
+        Σε 31 μέρες του 2026 καταγράφηκαν 1,1 εκατ. διαφημίσεις «παρασιτικών» OTAs σε ονόματα 204.000 ξενοδοχείων, 3,9 ανά ξενοδοχείο. Από όσους παραπονέθηκαν, το 38% νόμιζαν ότι είχαν κλείσει απευθείας στο ξενοδοχείο (Operto, Οκτώβριος 2026, εταιρεία που πουλά brand protection).<br><br>
+        Από τον Αύγουστο 2019 η Booking.com δεν απαγορεύει στα ξενοδοχεία να πλειοδοτούν στη λέξη «booking.com» και σε όρους προορισμού. Το όνομά της μέσα στο κείμενο της διαφήμισής σου παραμένει απαγορευμένο.</div>
+      <div class="card p"><b class="h">Τι κάνει το ξενοδοχείο</b>
+        <b>Καμπάνια brand</b>: οι λέξεις του ονόματός σου. Φθηνό κλικ, υψηλή μετατροπή. Στόχος μερίδιο εμφανίσεων 85–90% (Triptease). Αν δεν είσαι εκεί, το κλικ πάει στην OTA και πληρώνεις 15–20% αντί για λίγα λεπτά.<br><br>
+        <b>Generic</b> («ξενοδοχείο Χανιά»): ακριβό κλικ, χαμηλή μετατροπή, το γήπεδο των OTAs. Για μικρό ξενοδοχείο: πρώτα brand, μετά metasearch, τελευταίο generic.<br><br>
+        <b>Metasearch</b>: η τιμή σου δίπλα στης Booking με δικό σου σύνδεσμο. Στο Google υπάρχουν <b>free booking links</b> χωρίς χρέωση ανά κλικ (από το 2021), που κατατάσσονται με βάση τη χρησιμότητα (ακρίβεια τιμής, εμπειρία σελίδας), και πληρωμένες θέσεις με δημοπρασία ανά κλικ. Χρειάζεται booking engine που στέλνει τιμές σε πραγματικό χρόνο.<br><br>
+        <b>Σήμα κατατεθέν</b>: η Google δέχεται καταγγελία για χρήση του ονόματος στο κείμενο ξένης διαφήμισης, όχι ως λέξη-κλειδί.</div>
+    </div>
+    <h3>Τι άλλαξε στο Google, 2024–2026</h3>
+    <div class="tl">
+      <div><b>30.4.2024</b>Τέλος νέων καμπανιών με πληρωμή ανά διαμονή ή ανά κράτηση (commission bidding) στα hotel ads.</div>
+      <div class="o"><b>20.2.2025</b>Σβήνουν και οι υπάρχουσες. Αιτιολογία της Google: στηρίζονταν σε cookies τρίτων. Μένουν CPC, CPC% (ποσοστό της τιμής ανά κλικ) και Smart Bidding με στόχο απόδοσης (tROAS).</div>
+      <div><b>13.5.2026</b>Google Marketing Live: Search campaigns for travel, όλες οι ταξιδιωτικές μορφές (booking links, travel promotion ads) σε μία καμπάνια αναζήτησης με AI Max.</div>
+      <div class="o"><b>Q4 2026</b>Οι Hotel campaigns μεταφέρονται αυτόματα σε Search campaigns for travel, με τις πλησιέστερες ρυθμίσεις (ειδοποίηση της Google, 18.11.2026).</div>
+    </div>
+    <div class="box tip"><b>ΤΙ ΣΗΜΑΙΝΕΙ</b>Η πληρωμή «όταν έρθει ο πελάτης» τελείωσε στο Google. Το ξενοδοχείο πληρώνει στο κλικ και αναλαμβάνει τον κίνδυνο της μετατροπής. Για να δουλέψει η αυτόματη προσφορά με στόχο απόδοσης, η Google πρέπει να «βλέπει» την κράτηση και την αξία της. Αυτό στήνει το Μέρος Β: γεγονός <code>purchase</code> με αξία, και μέτρηση που περνά από το site στο booking engine (βήμα 8).</div>
+    <h3>Κάν᾽ το τώρα: το δικό σου ξενοδοχείο στο Google</h3>
+    <ol class="todo">
+      <li>Άνοιξε ένα παράθυρο ανώνυμης περιήγησης (για να μη μετρούν οι δικές σου προηγούμενες αναζητήσεις) και γράψε στο Google το όνομα του ξενοδοχείου που έλεγξες την Εβδομάδα 6.</li>
+      <li>Μέτρησε πόσα αποτελέσματα με την ένδειξη «Χορηγούμενο» εμφανίζονται <b>πάνω</b> από το site του ξενοδοχείου, και ποιος τα πληρώνει.</li>
+      <li>Στην καρτέλα με τις τιμές: εμφανίζεται ο «Επίσημος ιστότοπος»; Είναι ο φθηνότερος;</li>
+      <li>Κράτα ένα screenshot: θα το χρειαστείς στο παραδοτέο.</li>
+    </ol>
+    <div class="check" data-select='["Δεν το έκανα ακόμα","Καμία χορηγούμενη θέση πάνω από το site","Μία, από OTA","Δύο ή περισσότερες, από OTAs","Το site του ξενοδοχείου δεν εμφανίστηκε καθόλου στην πρώτη σελίδα"]' data-answer="-1" data-any="1" data-hint="Δεν υπάρχει σωστή απάντηση, υπάρχει το εύρημά σου. Αν βρήκες OTAs πάνω από το ξενοδοχείο, αυτό είναι το brand bidding στην πράξη: κάθε κλικ εκεί κοστίζει στο ξενοδοχείο την προμήθεια. Αν δεν βρήκες καμία, το ξενοδοχείο είτε έχει καμπάνια brand είτε είναι πολύ μικρό για να ενδιαφέρει τις OTAs.">
+      <div class="title">Checkpoint 2</div>
+      <div class="q">Τι βρήκες πάνω από το site του ξενοδοχείου σου;</div>
+    </div>
+    <div class="quiz" data-q="Πώς κατατάσσονται οι δωρεάν σύνδεσμοι κράτησης (free booking links) στο Google Hotels;" data-opts='["Με βάση το ποσό που προσφέρει κάθε συμμετέχων, όπως οι διαφημίσεις","Με βάση τη χρησιμότητα για τον χρήστη: ακρίβεια τιμής, εμπειρία της σελίδας προορισμού, προτίμηση των χρηστών. Η πληρωμή δεν αγοράζει θέση","Αλφαβητικά","Πάντα πρώτο το ξενοδοχείο"]' data-ans="1" data-why="Σύμφωνα με τη Google, οι δωρεάν σύνδεσμοι κατατάσσονται με σήματα χρησιμότητας και όχι με προσφορές, ενώ οι πληρωμένες θέσεις (hotel ads) με δημοπρασία. Το ίδιο ξενοδοχείο μπορεί να εμφανίζεται και στα δύο για την ίδια αναζήτηση. Η ακρίβεια τιμής είναι κρίσιμη: αν το booking engine στέλνει άλλη τιμή από αυτή που βλέπει ο πελάτης όταν κάνει κλικ, ο σύνδεσμος υποβαθμίζεται."></div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section class="step" data-title="Το χωνί">
+    <h2>4. Ο υπολογιστής του χωνιού: τι κοστίζει μια πληρωμένη απευθείας κράτηση</h2>
+    <p>Πέντε νούμερα που πρέπει να ζητάς από όποιον διαχειρίζεται τις καμπάνιες σου: <b>CTR</b> (κλικ ÷ εμφανίσεις), <b>CPC</b> (κόστος ÷ κλικ), <b>μετατροπή</b> (κρατήσεις ÷ επισκέψεις), <b>κόστος ανά κράτηση</b> (κόστος ÷ κρατήσεις, και ως ποσοστό της αξίας) και <b>ROAS</b> (έσοδα ÷ κόστος διαφήμισης). Τα δύο τελευταία βγαίνουν από τα προηγούμενα. Παίξε με τις υποθέσεις.</p>
+    <div class="sim">
+      <div>
+        <h4>Υποθέσεις</h4>
+        <div class="sl"><span>Προϋπολογισμός / μήνα</span><input type="range" id="cBud" min="200" max="5000" step="50"><span class="v" id="vBud"></span></div>
+        <div class="sl"><span>Κόστος ανά κλικ (CPC)</span><input type="range" id="cCpc" min="0.2" max="4" step="0.05"><span class="v" id="vCpc"></span></div>
+        <div class="sl c"><span>Μετατροπή site</span><input type="range" id="cCr" min="0.5" max="6" step="0.1"><span class="v" id="vCr"></span></div>
+        <div class="sl"><span>Νύχτες ανά κράτηση</span><input type="range" id="cN" min="1" max="7" step="1"><span class="v" id="vN"></span></div>
+        <div class="sl"><span>Τιμή ανά νύχτα (ADR)</span><input type="range" id="cAdr" min="40" max="400" step="5"><span class="v" id="vAdr"></span></div>
+        <div class="sl"><span>Booking engine + πληρωμές</span><input type="range" id="cEng" min="0" max="10" step="0.5"><span class="v" id="vEng"></span></div>
+        <div class="sl"><span>Προμήθεια OTA για σύγκριση</span><input type="range" id="cOta" min="10" max="27" step="0.5"><span class="v" id="vOta"></span></div>
+        <button class="btn outline" id="cReset" style="margin-top:6px">Επαναφορά στο παράδειγμα των διαφανειών</button>
+        <p style="font-size:12px;color:var(--gray);margin:8px 0 0">Σημεία αναφοράς: στις ΗΠΑ η διάμεσος CPC για τον κλάδο ταξιδιών στην αναζήτηση Google ήταν 2,14 $ (WordStream 2026). Η μετατροπή ενός ξενοδοχειακού site αναφέρεται συνήθως στο 1,5–2,5%, και στο κινητό κάτω από το μισό του desktop (Triptease).</p>
+      </div>
+      <div>
+        <h4>Τι γυρίζει πίσω</h4>
+        <div class="kpis">
+          <div class="kpi"><b>Κλικ</b><div class="n" id="kClicks"></div><div class="d">προϋπολογισμός ÷ CPC</div></div>
+          <div class="kpi"><b>Κρατήσεις</b><div class="n" id="kBook"></div><div class="d">κλικ × μετατροπή</div></div>
+          <div class="kpi"><b>Έσοδα</b><div class="n" id="kRev"></div><div class="d" id="kRevD"></div></div>
+          <div class="kpi"><b>ROAS</b><div class="n" id="kRoas"></div><div class="d">έσοδα ανά ευρώ διαφήμισης</div></div>
+          <div class="kpi hl"><b>Διαφήμιση ανά κράτηση</b><div class="n" id="kCpa"></div><div class="d" id="kCpaD"></div></div>
+          <div class="kpi hl"><b>Συνολικό κόστος direct</b><div class="n" id="kTot"></div><div class="d">διαφήμιση + engine + πληρωμές, % της αξίας</div></div>
+        </div>
+        <div class="bar" id="cBar"></div>
+        <div class="legend"><span><i style="background:#E8740F"></i>διαφήμιση</span><span><i style="background:#B9C8FC"></i>engine + πληρωμές</span><span><i style="background:#3F63D6"></i>προμήθεια OTA (σημάδι)</span></div>
+        <div class="verdict" id="cVerdict"></div>
+        <div class="kpi" style="margin-top:8px"><b>Μετατροπή ισορροπίας</b><div class="n" id="kBe"></div><div class="d">η μετατροπή με την οποία το πληρωμένο direct κοστίζει ακριβώς όσο η OTA</div></div>
+      </div>
+    </div>
+    <div class="check" data-answer="50" data-tol="0.5" data-unit="€ ανά κράτηση" data-hint="Με το παράδειγμα των διαφανειών (1.000 €, CPC 1 €, μετατροπή 2%): 1.000 κλικ, 20 κρατήσεις, 1.000 ÷ 20 = 50 €. Πάτα «Επαναφορά» αν άλλαξες τις υποθέσεις.">
+      <div class="title">Checkpoint 3</div>
+      <div class="q">Με τις υποθέσεις των διαφανειών, πόσο κοστίζει η διαφήμιση ανά κράτηση;</div>
+    </div>
+    <div class="check" data-answer="2.24" data-tol="0.06" data-unit="% μετατροπή" data-hint="Ζητάμε τη μετατροπή όπου διαφήμιση ανά κράτηση ÷ αξία + 4,5% = 18%. Άρα η διαφήμιση πρέπει να είναι 13,5% της αξίας (330 €), δηλαδή 44,55 € ανά κράτηση. Με CPC 1 €, 44,55 κλικ ανά κράτηση σημαίνει μετατροπή 1 ÷ 44,55 = 2,24%. Ο υπολογιστής το δείχνει στο κουτί «Μετατροπή ισορροπίας».">
+      <div class="title">Checkpoint 4</div>
+      <div class="q">Με τις ίδιες υποθέσεις, ποια μετατροπή χρειάζεται το site ώστε το πληρωμένο direct να κοστίζει ακριβώς όσο η OTA (18%);</div>
+    </div>
+    <div class="box tip"><b>Ο ΜΟΧΛΟΣ</b>Διπλάσιος προϋπολογισμός: διπλάσιες κρατήσεις στο <i>ίδιο</i> κόστος ανά κράτηση. Διπλάσια μετατροπή: ίδιες κρατήσεις στο <i>μισό</i> κόστος. Η μετατροπή ανεβαίνει με τιμή που δεν χάνει από τη Booking (η ισοτιμία της Εβδομάδας 6), booking engine τριών βημάτων, ταχύτητα στο κινητό, φωτογραφίες και κριτικές. Και πέφτει στο μισό με κάθε κλικ σε generic λέξη.</div>
+    <div class="quiz" data-q="Ο διευθυντής λέει: «το Google Ads μας βγάζει ακριβό, 50 € η κράτηση. Διπλασίασε τον προϋπολογισμό να έρθουν περισσότερες». Τι θα συμβεί στο κόστος ανά κράτηση;" data-opts='["Θα πέσει στο μισό","Θα μείνει περίπου ίδιο (ή θα ανέβει, αν τα επιπλέον κλικ είναι σε λιγότερο στοχευμένες λέξεις): ο προϋπολογισμός αλλάζει τον όγκο, όχι το κόστος ανά κράτηση","Θα διπλασιαστεί","Εξαρτάται από τον ROAS"]' data-ans="1" data-why="Το κόστος ανά κράτηση εξαρτάται από το CPC και τη μετατροπή, όχι από τον προϋπολογισμό. Αν θέλεις φθηνότερη κράτηση, δουλεύεις τη μετατροπή (site, τιμή, booking engine) ή το CPC (brand αντί για generic). Ο προϋπολογισμός απαντά σε άλλη ερώτηση: πόσες τέτοιες κρατήσεις θέλω."></div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section class="step" data-title="Τα εύσημα">
+    <h2>5. Ποιος παίρνει τα εύσημα: απόδοση (attribution)</h2>
+    <p>Μία οικογένεια, μία κράτηση 330 €, πέντε επαφές μέσα σε μία εβδομάδα. Ποιο κανάλι «την έφερε»; Η απάντηση εξαρτάται από το <b>μοντέλο απόδοσης</b>, και το μοντέλο αποφασίζει ποιο κανάλι θα κόψεις τον επόμενο μήνα. Διάλεξε μοντέλο και δες πού πάνε τα 330 €.</p>
+    <div class="models" id="models">
+      <button data-m="last">Last click (paid & organic)</button>
+      <button data-m="gpaid">Google paid channels last click</button>
+      <button data-m="dda">Data-driven (ενδεικτικό)</button>
+      <button data-m="first" class="gone">First click (δεν υπάρχει πια)</button>
+      <button data-m="linear" class="gone">Linear (δεν υπάρχει πια)</button>
+    </div>
+    <div class="path" id="path"></div>
+    <div class="box note" id="mNote"></div>
+    <div class="grid2" style="margin-top:4px">
+      <div class="card o"><b class="h">Μην κρίνεις ένα κανάλι μόνο από το τελευταίο κλικ</b>Το περιεχόμενο και τα social δουλεύουν στην έμπνευση: φαίνονται στην αναφορά <b>User acquisition</b> (πρώτη επαφή του χρήστη), όχι στην <b>Traffic acquisition</b> της συνεδρίας που έκλεισε. Η διαφήμιση brand και η απευθείας επίσκεψη μαζεύουν τα εύσημα όλων των προηγούμενων. Το «Direct» στο GA4 είναι συχνά το αποτέλεσμα, όχι η αιτία. Διαφάνειες 39–41 του Μέρους Β: η Maria που ήρθε πρώτη φορά από το Facebook και μετά από το newsletter.</div>
+      <div class="card p"><b class="h">Τρεις ερωτήσεις για κάθε ευρώ</b><b>Θα ερχόταν η κράτηση και χωρίς αυτό;</b> Δοκιμή: κλείσε τη διαφήμιση brand για δύο εβδομάδες σε μία αγορά και δες αν οι απευθείας κρατήσεις πέφτουν ή απλώς μετακινούνται στο οργανικό αποτέλεσμα.<br><b>Τι κοστίζει ως ποσοστό της αξίας</b>, έναντι της προμήθειας που θα πλήρωνες στην OTA για τον ίδιο πελάτη;<br><b>Τι μένει μετά;</b> Ο πελάτης στο CRM με email και συγκατάθεση αξίζει περισσότερο από την ίδια κράτηση μέσω OTA. Αυτό δεν το δείχνει κανένα ROAS.</div>
+    </div>
+    <div class="check" data-select='["First click και last click","Data-driven και last click (paid and organic, και Google paid channels)","Linear, time decay και position-based","Μόνο last click"]' data-answer="1" data-hint="Από τον Νοέμβριο 2023 το GA4 προσφέρει το data-driven (προεπιλογή) και δύο παραλλαγές last click: Paid and organic last click (αγνοεί τις απευθείας επισκέψεις) και Google paid channels last click. First click, linear, time decay και position-based αφαιρέθηκαν. Πηγή: Google Analytics Help, About attribution.">
+      <div class="title">Checkpoint 5</div>
+      <div class="q">Ποια μοντέλα απόδοσης προσφέρει σήμερα το GA4;</div>
+    </div>
+    <div class="quiz" data-q="Στην αναφορά Traffic acquisition, το κανάλι «Direct» έχει τις περισσότερες κρατήσεις. Ο διευθυντής συμπεραίνει ότι «οι πελάτες μας βρίσκουν μόνοι τους, ας κόψουμε τη διαφήμιση». Τι του λες;" data-opts='["Έχει δίκιο, το Direct είναι δωρεάν","Το Direct είναι συχνά το τελευταίο βήμα μιας διαδρομής που ξεκίνησε αλλού (Instagram, Google, newsletter χωρίς UTM). Πριν κόψει κάτι, να δει το User acquisition (πρώτη επαφή) και να δοκιμάσει να κλείσει ένα κανάλι σε μία αγορά για δύο εβδομάδες","Να αυξήσει τον προϋπολογισμό στο Direct","Το GA4 δεν μετρά το Direct"]' data-ans="1" data-why="Το «Direct» στο GA4 σημαίνει «δεν ξέρω από πού ήρθε»: πληκτρολόγηση, σελιδοδείκτης, σύνδεσμος χωρίς UTM από email ή εφαρμογή. Είναι το κανάλι που μαζεύει τα εύσημα όλων των άλλων. Η απάντηση δεν είναι να το αγνοήσεις, αλλά να το μικρύνεις: UTM παντού (βήμα 7) και σύγκριση με την πρώτη επαφή του χρήστη."></div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section class="step" data-title="GA4 demo">
+    <h2>6. Η άσκηση στον demo λογαριασμό του GA4</h2>
+    <p>Στο μάθημα, μετά το Μέρος Β. Η Google δίνει πρόσβαση σε έναν πραγματικό λογαριασμό GA4, το <b>Google Merchandise Store</b> (το ηλεκτρονικό κατάστημα με τα προϊόντα της Google). Δεν είναι ξενοδοχείο, αλλά έχει αυτό που θέλουμε: πραγματικές συνεδρίες, κανάλια, σελίδες και αγορές. Οι αριθμοί αλλάζουν κάθε μέρα, γι᾽ αυτό εδώ καταγράφεις τα δικά σου ευρήματα, δεν υπάρχει «σωστή» τιμή.</p>
+    <ol class="todo">
+      <li>Άνοιξε τη σελίδα <a href="https://support.google.com/analytics/answer/6367342" target="_blank" rel="noopener">Demo account</a> της Google και πάτα τον σύνδεσμο για την ιδιότητα <b>GA4 – Google Merchandise Store</b>. Χρειάζεται λογαριασμός Google. Στο πάνω δεξιά μέρος βάλε περίοδο <b>Last 28 days</b>.</li>
+      <li><b>Ερώτηση 1.</b> Reports › Acquisition › <b>User acquisition</b>: ποιο κανάλι (First user default channel group) φέρνει τους περισσότερους νέους χρήστες; Μετά Reports › Acquisition › <b>Traffic acquisition</b>: ποιο κανάλι έχει το υψηλότερο engagement rate;</li>
+      <li><b>Ερώτηση 2.</b> Reports › Engagement › <b>Pages and screens</b>: οι τρεις σελίδες με τις περισσότερες προβολές (Views), και ο μέσος χρόνος εμπλοκής (Average engagement time) της αρχικής σελίδας.</li>
+      <li><b>Ερώτηση 3.</b> Reports › Monetization › <b>Ecommerce purchases</b>: ποιο προϊόν έχει τα περισσότερα έσοδα (Item revenue); Πόσες αγορές συνολικά (Monetization overview › Transactions ή το γεγονός purchase στο Events);</li>
+      <li><b>Ερώτηση 4.</b> Στον επιλογέα ημερομηνιών ενεργοποίησε το <b>Compare</b> με την προηγούμενη περίοδο (Previous period). Στο Reports snapshot ή στο Traffic acquisition: ποιο μέγεθος άλλαξε περισσότερο σε ποσοστό;</li>
+      <li>Γράψε μία παράγραφο: τι θα πρότεινες στον υπεύθυνο μάρκετινγκ του καταστήματος με βάση αυτά τα τέσσερα ευρήματα. (Το χωνί view_item → add_to_cart → begin_checkout → purchase το χτίζουμε την επόμενη εβδομάδα με το Explore.)</li>
+    </ol>
+    <div class="check" data-select='["Traffic acquisition","User acquisition","Pages and screens","Ecommerce purchases"]' data-answer="1" data-hint="Οι «νέοι χρήστες ανά κανάλι» είναι ερώτηση για την πρώτη επαφή κάθε χρήστη: User acquisition, διαστάσεις που ξεκινούν με «First user…». Το Traffic acquisition μετρά συνεδρίες, όχι χρήστες, με το κανάλι της κάθε συνεδρίας. Διαφάνεια 39 του Μέρους Β.">
+      <div class="title">Checkpoint 6</div>
+      <div class="q">Σε ποια αναφορά βρίσκεις «ποιο κανάλι φέρνει τους περισσότερους νέους χρήστες»;</div>
+    </div>
+    <h3>Τα ευρήματά σου</h3>
+    <div class="form" id="demoForm">
+      <label>Περίοδος που κοίταξες<input id="dPeriod" placeholder="π.χ. 2–29 Δεκ 2026, 28 μέρες"></label>
+      <label>1. Κανάλι με τους περισσότερους νέους χρήστες / υψηλότερο engagement rate<input id="dQ1" placeholder="π.χ. Direct 21.300 / Organic Search 62%"></label>
+      <label>2. Τρεις σελίδες με τις περισσότερες προβολές, χρόνος αρχικής<input id="dQ2" placeholder="π.χ. Home, Apparel, Sale – 48 δευτ."></label>
+      <label>3. Προϊόν με τα περισσότερα έσοδα, αριθμός αγορών<input id="dQ3" placeholder="π.χ. Google Hoodie 4.200 $ – 1.350 αγορές"></label>
+      <label class="full">4. Τι άλλαξε περισσότερο σε σχέση με την προηγούμενη περίοδο<input id="dQ4" placeholder="π.χ. Paid Search +38% συνεδρίες, Direct −12%"></label>
+      <label class="full">Η παράγραφος προς τον υπεύθυνο μάρκετινγκ<textarea id="dPara" rows="4" placeholder="Τι βλέπεις, τι προτείνεις, τι θα μετρούσες την επόμενη εβδομάδα για να δεις αν δούλεψε."></textarea></label>
+    </div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn navy" id="dCopy">Αντιγραφή ευρημάτων</button><button class="btn outline" id="dClear">Καθαρισμός</button></div>
+    <div class="check" data-select='["Όχι ακόμα","Ναι, και τις τέσσερις ερωτήσεις με την παράγραφο","Τις 2–3 από τις τέσσερις"]' data-answer="-1" data-any="1" data-hint="Συμπλήρωσε τη φόρμα παραπάνω. Αποθηκεύεται στον browser σου και αντιγράφεται με ένα κουμπί.">
+      <div class="title">Checkpoint 7</div>
+      <div class="q">Κατέγραψες τα ευρήματα;</div>
+    </div>
+    <div class="box note"><b>ΤΙ ΝΑ ΠΡΟΣΕΞΕΙΣ</b>Το demo είναι κατάστημα, όχι ξενοδοχείο, αλλά οι ερωτήσεις είναι οι ίδιες: από πού ήρθαν (Acquisition), τι έκαναν (Engagement), τι αγόρασαν (Monetization), τι άλλαξε (Compare). Σε ένα ξενοδοχείο το «προϊόν» είναι ο τύπος δωματίου και η «αγορά» η κράτηση με την αξία της. Αυτό το μετάφρασμα είναι το παραδοτέο του βήματος 8.</div>
+  </section>
+
+  <!-- ============ 7 ============ -->
+  <section class="step" data-title="UTM">
+    <h2>7. UTM: πες στο GA4 από πού ήρθε το κλικ</h2>
+    <p>Για το Google και τις παραπομπές από άλλα sites, το GA4 καταλαβαίνει μόνο του την προέλευση. Για email, social, QR κωδικούς και συνεργάτες, δεν μπορεί: ένα κλικ από το newsletter σου φαίνεται <b>Direct</b>. Η λύση είναι να βάλεις την πληροφορία μέσα στον σύνδεσμο, με τις παραμέτρους UTM. Χτίσε έναν εδώ (ή στο επίσημο <a href="https://ga-dev-tools.google/ga4/campaign-url-builder/" target="_blank" rel="noopener">Campaign URL Builder</a> της Google).</p>
+    <div class="form">
+      <label class="full">Διεύθυνση προορισμού (η σελίδα του site)<input id="uUrl" placeholder="https://www.hotel-example.gr/prosfores"></label>
+      <label>utm_source (από πού)<input id="uSrc" placeholder="newsletter, instagram, partner_site"></label>
+      <label>utm_medium (με τι μέσο)<select id="uMed"><option value="">— διάλεξε —</option><option>email</option><option>social</option><option>cpc</option><option>qr</option><option>referral</option><option>affiliate</option></select></label>
+      <label>utm_campaign (ποια καμπάνια)<input id="uCmp" placeholder="winter_members_2027"></label>
+      <label>utm_content (ποια παραλλαγή, προαιρετικό)<input id="uCnt" placeholder="banner_top, text_link, bio"></label>
+    </div>
+    <div class="url" id="uOut">Συμπλήρωσε τη διεύθυνση, το source και το medium.</div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn navy" id="uCopy">Αντιγραφή συνδέσμου</button><span id="uGa" style="font-size:14px;color:var(--gray)"></span></div>
+    <div class="box note"><b>ΤΡΕΙΣ ΚΑΝΟΝΕΣ</b>Πεζά γράμματα και κάτω παύλες, ποτέ κενά (το GA4 ξεχωρίζει το «Newsletter» από το «newsletter»). Το <code>utm_medium</code> από μια σταθερή λίστα (email, social, cpc, qr, referral), γιατί από αυτό το GA4 φτιάχνει το Default channel group: medium = email → κανάλι Email, medium = cpc → Paid Search. Και ποτέ UTM σε εσωτερικούς συνδέσμους μέσα στο ίδιο site: ξεκινά νέα συνεδρία και χάνεις την πραγματική προέλευση.</div>
+    <div class="check" data-select='["newsletter","email","social","direct"]' data-answer="1" data-hint="Το utm_medium περιγράφει το μέσο, όχι τον αποστολέα. Για ένα newsletter: utm_source=newsletter (ή το όνομα του εργαλείου, π.χ. mailchimp), utm_medium=email. Έτσι το GA4 το κατατάσσει στο κανάλι Email. Αν γράψεις medium=newsletter, καταλήγει στο «Unassigned».">
+      <div class="title">Checkpoint 8</div>
+      <div class="q">Ποιο utm_medium βάζεις σε σύνδεσμο μέσα στο newsletter του ξενοδοχείου;</div>
+    </div>
+  </section>
+
+  <!-- ============ 8 ============ -->
+  <section class="step" data-title="Το σχέδιο">
+    <h2>8. Το παραδοτέο: το σχέδιο μέτρησης ενός ξενοδοχείου</h2>
+    <p>Το σχέδιο μέτρησης γράφεται <b>πριν</b> ανοίξει κανείς το GA4: ποιες ερωτήσεις έχει η διεύθυνση, ποιο γεγονός απαντά σε καθεμία, σε ποια αναφορά το διαβάζεις. Ό,τι δεν στείλεις, δεν το μετράς. Διάλεξε το ίδιο ξενοδοχείο με τον έλεγχο ισοτιμίας της Εβδομάδας 6.</p>
+    <div class="form" id="planForm">
+      <label>Ξενοδοχείο<input id="pHotel" placeholder="π.χ. Hotel Olympia, Θεσσαλονίκη"></label>
+      <label>Διεύθυνση του site<input id="pSite" placeholder="www.hotel-example.gr"></label>
+      <label>Το booking engine είναι σε άλλο domain;<select id="pEng"><option value="">— κοίταξε το URL όταν πατάς «Κράτηση» —</option><option>Ναι, π.χ. book.provider.com ή hotel.provider.com</option><option>Όχι, μένει στο ίδιο domain</option><option>Δεν έχει online κράτηση</option></select></label>
+      <label>Πάροχος booking engine (αν φαίνεται)<input id="pProv" placeholder="π.χ. από το URL ή το λογότυπο στο κάτω μέρος"></label>
+    </div>
+    <h3>Πέντε ερωτήσεις της διεύθυνσης</h3>
+    <div class="plan" id="plan"><div class="h">Ερώτηση</div><div class="h">Γεγονός στο GA4</div><div class="h">Πού το διαβάζεις</div></div>
+    <div class="form" style="margin-top:8px">
+      <label class="full">Τι θα ζητούσες από τον πάροχο του booking engine (αν είναι άλλο domain)<textarea id="pAsk" rows="2" placeholder="π.χ. να δεχτεί το δικό μας Google tag (G-…) στις σελίδες του, να στέλνει purchase με value και transaction_id, να μη σπάει την παράμετρο _gl"></textarea></label>
+      <label class="full">Δύο σύνδεσμοι UTM (newsletter, Instagram bio), από το βήμα 7<textarea id="pUtm" rows="3" placeholder="https://…?utm_source=newsletter&utm_medium=email&utm_campaign=…"></textarea></label>
+      <label>Μετατροπή ισορροπίας από το βήμα 4 (%)<input id="pBe" placeholder="π.χ. 2,24"></label>
+      <label>Με ποιες υποθέσεις (CPC, ADR, νύχτες, OTA %)<input id="pBeA" placeholder="π.χ. CPC 1 €, 110 € × 3 νύχτες, OTA 18%"></label>
+    </div>
+    <div class="out" id="pOut"></div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn navy" id="pCopy">Αντιγραφή σχεδίου για το eClass</button><button class="btn outline" id="pClear">Καθαρισμός</button></div>
+    <div class="check" data-select='["Όχι ακόμα","Ναι, συμπλήρωσα τις πέντε ερωτήσεις και αντέγραψα το σχέδιο"]' data-answer="-1" data-any="1" data-hint="Συμπλήρωσε τη φόρμα, πάτα «Αντιγραφή» και επικόλλησε το κείμενο στο eClass μαζί με το screenshot του βήματος 3.">
+      <div class="title">Checkpoint 9</div>
+      <div class="q">Είναι έτοιμο το σχέδιο;</div>
+    </div>
+    <div class="box warn"><b>ΤΟ BOOKING ENGINE ΕΙΝΑΙ ΣΥΝΗΘΩΣ ΑΛΛΟ DOMAIN</b>Το site είναι στο hotel-example.gr, η κράτηση γίνεται στο book.provider.com. Χωρίς ρύθμιση, το GA4 βλέπει στο δεύτερο domain έναν νέο χρήστη που ήρθε «από referral: hotel-example.gr». Όλες οι κρατήσεις φαίνονται να έρχονται από το ίδιο σου το site, και Instagram, Google Ads και newsletter παίρνουν μηδέν. Η λύση: το ίδιο Google tag και στα δύο domains, και Admin › Data streams › Configure tag settings › <b>Configure your domains</b>. Ο σύνδεσμος προς το engine παίρνει τότε την παράμετρο <code>_gl</code> και ο χρήστης μένει ο ίδιος. Διαφάνεια 30 του Μέρους Β, και <a href="https://support.google.com/analytics/answer/10071811?hl=en" target="_blank" rel="noopener">Google Analytics Help</a>.</div>
+    <div class="quiz" data-q="Το ξενοδοχείο έχει GA4 στο site του αλλά όχι στο booking engine του παρόχου. Τι θα δείχνει η αναφορά Traffic acquisition για τις κρατήσεις;" data-opts='["Τίποτα: οι κρατήσεις δεν καταγράφονται καθόλου στο GA4 του ξενοδοχείου, άρα κανένα κανάλι δεν φαίνεται να φέρνει κρατήσεις","Τις σωστές κρατήσεις ανά κανάλι","Όλες τις κρατήσεις ως Organic Search","Το GA4 τις μαντεύει από τις επισκέψεις"]' data-ans="0" data-why="Αν το tag δεν υπάρχει στο booking engine, το γεγονός purchase δεν στέλνεται ποτέ. Το GA4 βλέπει επισκέψεις που «φεύγουν» προς το engine και τίποτα μετά. Κανένα κανάλι δεν μπορεί να κριθεί με κόστος ανά κράτηση. Αν το tag υπάρχει αλλά χωρίς cross-domain, οι κρατήσεις καταγράφονται, αλλά όλες ως referral από το ίδιο το site. Και στις δύο περιπτώσεις το πρώτο που ζητάς από τον πάροχο είναι αυτό."></div>
+    <h3>Τρεις αναφορές κάθε Δευτέρα πρωί, 15 λεπτά</h3>
+    <div class="checklist">
+      <label><input type="checkbox" class="mon"><span><b>Traffic acquisition</b>, 7 μέρες έναντι των προηγούμενων 7: συνεδρίες και key events ανά κανάλι. Ποιο κανάλι έφερε κρατήσεις, όχι μόνο επισκέψεις.</span></label>
+      <label><input type="checkbox" class="mon"><span><b>Ecommerce purchases</b>: κρατήσεις, έσοδα, μέση αξία. Δίπλα, το κόστος της εβδομάδας από το Google Ads: κόστος ανά κράτηση και ROAS.</span></label>
+      <label><input type="checkbox" class="mon"><span><b>Landing pages</b> με engagement rate και key events: ποια σελίδα χάνει τον επισκέπτη, συνήθως η σελίδα του booking engine στο κινητό.</span></label>
+      <label><input type="checkbox" class="mon"><span>Μία φορά τον μήνα: τι συμβαίνει με το όνομά σου στο Google (βήμα 3) και το Search Console (Εβδομάδα 8). Κάθε νούμερο δίπλα στο ίδιο νούμερο της προηγούμενης περιόδου, και δίπλα στο PMS. Το GA4 μετρά όσους συναίνεσαν, είναι δείγμα, όχι λογιστήριο.</span></label>
+    </div>
+    <div class="box note"><b>ΠΑΡΑΔΟΤΕΟ (ΣΤΟ ECLASS ΜΕΧΡΙ ΤΗΝ ΠΕΜΠΤΗ)</b>Το κείμενο του κουμπιού «Αντιγραφή σχεδίου» (ξενοδοχείο, booking engine, οι πέντε γραμμές ερώτηση → γεγονός → αναφορά, τι ζητάς από τον πάροχο, οι δύο σύνδεσμοι UTM, η μετατροπή ισορροπίας με τις υποθέσεις της) και το screenshot του Google από το βήμα 3.</div>
+    <div class="box note" id="finalScore" style="display:none"></div>
+    <h3>Πηγές</h3>
+    <ul style="font-size:14px;line-height:1.5;padding-left:18px;margin:0 0 6px">
+      <li>Booking Holdings, αποτελέσματα 4ου τριμήνου και έτους 2025 (18.2.2026): δαπάνες μάρκετινγκ 8,2 δισ. $ (7,3 το 2024), έσοδα 26,9 δισ. $. <a href="https://s201.q4cdn.com/865305287/files/doc_financials/2025/q4/Q4-25-BKNG-Earnings-Release.pdf" target="_blank" rel="noopener">Δελτίο Τύπου</a> και <a href="https://www.phocuswire.com/booking-holdings-q4-full-year-2025-earnings" target="_blank" rel="noopener">PhocusWire</a>.</li>
+      <li>HOTREC &amp; HES-SO Valais-Wallis (2026), <i>European Hotel Distribution Study 2026</i>: μερίδια καναλιών και υποτιμολόγηση 51%, όπως στην <a href="../Week6/DigitalEcosystem.html">Εβδομάδα 6</a>.</li>
+      <li>Skift Research (24.4.2024), <a href="https://skift.com/2024/04/24/skift-research-scraped-20000-google-hotel-listings-heres-what-we-found" target="_blank" rel="noopener">Scraped 20,000 Google hotel listings</a>: κυριαρχία Booking Holdings και Expedia Group στα πληρωμένα αποτελέσματα Google Hotels.</li>
+      <li>Operto (13.10.2026), έρευνα στο Google Ads Transparency Center (22.5–21.6.2026), όπως αναφέρεται από το <a href="https://lodgingmagazine.com/operto-research-highlights-impact-of-predatory-ads-targeting-hotel-branded-searches/" target="_blank" rel="noopener">LODGING Magazine</a>. Η εταιρεία πουλά υπηρεσίες brand protection.</li>
+      <li>Booking.com, επιστολή προς ξενοδόχους (Αύγουστος 2019) για την άρση των περιορισμών πλειοδοσίας: <a href="https://www.phocuswire.com/Booking-brand-bidding-rule-change" target="_blank" rel="noopener">PhocusWire</a>, <a href="https://onlinemarketplaces.com/articles/booking-com-revises-its-terms-for-owners-and-hotel-chains-to-ease-bidding" target="_blank" rel="noopener">Online Marketplaces</a>.</li>
+      <li>Triptease, Hospitality Net: <a href="https://www.hospitalitynet.org/news/4109183.html" target="_blank" rel="noopener">Hotel paid search strategy: the importance of branded keywords</a> (2.3.2022, μερίδιο εμφανίσεων brand 85–90%) και <a href="https://www.hospitalitynet.org/news/4109036.html" target="_blank" rel="noopener">Benchmark your hotel booking engine performance</a> (21.2.2022, κινητό κάτω από το μισό της μετατροπής desktop, τριπλασιασμός μετατροπής metasearch με καλύτερη απευθείας τιμή).</li>
+      <li>WordStream / LocaliQ, <a href="https://wordstream.com/blog/2026-google-ads-benchmarks" target="_blank" rel="noopener">Google Ads Benchmarks 2026</a>: διάμεσοι 13.474 καμπανιών αναζήτησης στις ΗΠΑ, 4.2025–3.2026. Κλάδος Travel: CTR 9,3%, CPC 2,14 $. Η «μετατροπή» εκεί είναι lead, όχι κράτηση.</li>
+      <li>Μετατροπή site ξενοδοχείου 1,5–2,5%: Hotel Tech Report, όπως αναφέρεται από τη <a href="https://www.siteminder.com/r/hotel-conversion/" target="_blank" rel="noopener">SiteMinder</a>.</li>
+      <li>Google Ads Help: <a href="https://support.google.com/google-ads/answer/14280291" target="_blank" rel="noopener">Commission-based bid strategies in hotel ads to sunset</a>, <a href="https://support.google.com/google-ads/answer/9244120" target="_blank" rel="noopener">Bidding overview for hotel ads</a>. Google Hotel Center: <a href="https://support.google.com/hotelprices/answer/10472393?hl=en" target="_blank" rel="noopener">About hotel free booking links</a>. Google (13.5.2026), <a href="https://business.google.com/us/accelerate/announcements/search-campaigns-for-travel/" target="_blank" rel="noopener">Search campaigns for travel</a>. <a href="https://seroundtable.com/google-hotel-campaigns-migration-42566.html" target="_blank" rel="noopener">Search Engine Roundtable</a> (18.11.2026) για τη μετάβαση Q4 2026.</li>
+      <li>Google Analytics Help: <a href="https://support.google.com/analytics/answer/10596866?hl=en" target="_blank" rel="noopener">About attribution and attribution modeling</a>, <a href="https://support.google.com/analytics/answer/10071811?hl=en" target="_blank" rel="noopener">Set up cross-domain measurement</a>, <a href="https://support.google.com/analytics/answer/9267735" target="_blank" rel="noopener">Recommended events</a>, <a href="https://support.google.com/analytics/answer/6367342" target="_blank" rel="noopener">Demo account</a>.</li>
+      <li>Το παράδειγμα των 1.000 € (CPC 1 €, μετατροπή 2%, 330 € ανά κράτηση, engine 3% + πληρωμές 1,5%, OTA 18%) είναι υποθετικό, για να αλλάζει στον υπολογιστή. Οι κατανομές του data-driven μοντέλου στο βήμα 5 είναι ενδεικτικές.</li>
+    </ul>
+    <h3>Τι ακολουθεί</h3>
+    <p>Την επόμενη εβδομάδα το δεύτερο μισό του GA4: Explore (το χωνί της κράτησης), γιατί οι αριθμοί είναι χαμηλότεροι από την πραγματικότητα (cookies, συγκατάθεση, Consent Mode), και πώς σε βρίσκει το Google (SEO, Search Console, δομημένα δεδομένα για ξενοδοχεία). Και οι καμπάνιες στην πράξη: Google Hotel Ads, email στη λίστα μελών, remarketing.</p>
+  </section>
+
+  <div class="nav">
+    <button class="btn outline" id="prevBtn">← Προηγούμενο</button>
+    <button class="btn navy" id="nextBtn">Επόμενο →</button>
+  </div>
+  <footer>Ευάγγελος Καλαμπόκης, Information Systems Lab, Πανεπιστήμιο Μακεδονίας. Οι πηγές κάθε αριθμού στο βήμα 8.</footer>
+</div>
+
+<script>
+(function(){
+  const KEY='mtm-week7-marketing';
+  let state={step:0,quiz:{},check:{},cls:{},model:'last',demo:{},utm:{},plan:{},mon:{}};
+  try{const s=localStorage.getItem(KEY); if(s) state=Object.assign(state,JSON.parse(s));}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  const $=id=>document.getElementById(id);
+  const f1=x=>x.toFixed(1).replace('.',',');
+  const f2=x=>x.toFixed(2).replace('.',',');
+  const fi=x=>Math.round(x).toLocaleString('el-GR');
+
+  const steps=[...document.querySelectorAll('section.step')];
+  const stepper=$('stepper');
+  steps.forEach((s,i)=>{const b=document.createElement('button'); b.innerHTML='<span class="n">'+(i+1)+'</span><span class="l">'+s.dataset.title+'</span>'; b.onclick=()=>go(i); stepper.appendChild(b);});
+  function go(i){state.step=i; save(); steps.forEach((s,j)=>s.classList.toggle('active',j===i)); [...stepper.children].forEach((b,j)=>b.classList.toggle('active',j===i));
+    $('prevBtn').disabled=i===0; $('nextBtn').disabled=i===steps.length-1; window.scrollTo({top:0,behavior:'smooth'});}
+  $('prevBtn').onclick=()=>go(Math.max(0,state.step-1));
+  $('nextBtn').onclick=()=>go(Math.min(steps.length-1,state.step+1));
+
+  // ---- quizzes ----
+  const quizzes=[...document.querySelectorAll('.quiz')];
+  quizzes.forEach((q,qi)=>{
+    const opts=JSON.parse(q.dataset.opts), ans=+q.dataset.ans;
+    q.innerHTML='<div class="q">'+q.dataset.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const box=q.querySelector('.opts'), fb=q.querySelector('.fb');
+    opts.forEach((o,i)=>{const b=document.createElement('button'); b.textContent=o;
+      b.onclick=()=>{[...box.children].forEach(c=>c.classList.remove('ok','bad'));
+        if(i===ans){b.classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why; state.quiz[qi]=true;}
+        else{b.classList.add('bad'); fb.className='fb bad'; fb.textContent='Όχι ακριβώς. '+q.dataset.why; state.quiz[qi]=false;}
+        save(); updateDone(); finalScore();};
+      box.appendChild(b);});
+    if(state.quiz[qi]===true){box.children[ans].classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why;}
+  });
+
+  // ---- checkpoints ----
+  const checks=[...document.querySelectorAll('.check')];
+  function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace(/%|€/g,''); if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s=s.replace(/\./g,'').replace(',','.'); else s=s.replace(',','.'); return parseFloat(s);}
+  checks.forEach((c,ci)=>{
+    const wrap=document.createElement('div');
+    if(c.dataset.select){
+      const opts=JSON.parse(c.dataset.select);
+      wrap.innerHTML='<div class="row"><select><option value="">— διάλεξε —</option>'+opts.map((o,i)=>'<option value="'+i+'">'+o+'</option>').join('')+'</select><button class="btn">✔ Έλεγξε</button></div><div class="result"></div><details><summary>Βοήθεια</summary><div>'+c.dataset.hint+'</div></details>';
+    }else{
+      wrap.innerHTML='<div class="row"><input inputmode="decimal" placeholder="αριθμός"><span class="unit">'+(c.dataset.unit||'')+'</span><button class="btn">✔ Έλεγξε</button></div><div class="result"></div><details><summary>Βοήθεια</summary><div>'+c.dataset.hint+'</div></details>';
+    }
+    c.appendChild(wrap);
+    const res=wrap.querySelector('.result'), btn=wrap.querySelector('button');
+    function check(){
+      let ok;
+      if(c.dataset.select){const v=wrap.querySelector('select').value; if(v==='')return; ok=c.dataset.any? +v>0 : +v===+c.dataset.answer;}
+      else{const v=parseNum(wrap.querySelector('input').value); if(isNaN(v)){res.className='result bad'; res.textContent='Γράψε έναν αριθμό.'; return;} ok=Math.abs(v-+c.dataset.answer)<=+c.dataset.tol+1e-9;}
+      res.className='result '+(ok?'ok':'bad'); res.textContent=ok?(c.dataset.any?'Καταγράφηκε.':'Σωστά! Συνέχισε.'):(c.dataset.any?'Κάν᾽ το πρώτα και ξαναέλα.':'Δεν ταιριάζει με αυτό που περιμένω. Δες τη Βοήθεια και ξαναδοκίμασε.');
+      state.check[ci]=ok; save(); updateDone(); finalScore();
+    }
+    btn.onclick=check; const inp=wrap.querySelector('input'); if(inp) inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+    if(state.check[ci]===true){res.className='result ok'; res.textContent='Ολοκληρωμένο ✓';}
+  });
+  function finalScore(){
+    const n=checks.length, ok=checks.filter((c,i)=>state.check[i]===true).length;
+    const el=$('finalScore');
+    if(ok===n){el.style.display='block'; el.innerHTML='<b>ΟΛΟΚΛΗΡΩΣΗ</b>Και τα '+n+' checkpoints. Μένει να ανεβάσεις το σχέδιο και το screenshot στο eClass.';}
+    else if(ok>0){el.style.display='block'; el.innerHTML='<b>ΠΡΟΟΔΟΣ</b>'+ok+' από '+n+' checkpoints.';}
+  }
+
+  // ---- classifier ----
+  const CLS=[['Το site και το booking engine του ξενοδοχείου','o','Το ελέγχει και το κρατά το ξενοδοχείο. Κοστίζει συνδρομή και χρόνο, όχι ανά κλικ.'],
+    ['Διαφήμιση Google Ads στο όνομα του ξενοδοχείου (brand)','p','Πληρωμή ανά κλικ. Σταματά όταν σταματήσεις να πληρώνεις.'],
+    ['Μια κριτική 9,2 στο Tripadvisor','e','Δεν αγοράζεται. Κερδίζεται με την εμπειρία, και ζει σε ξένη πλατφόρμα.'],
+    ['Η λίστα email των πελατών με συγκατάθεση','o','Το πολυτιμότερο ιδιόκτητο κανάλι: ο μόνος δρόμος προς τον πελάτη χωρίς μεσάζοντα.'],
+    ['Πληρωμένη θέση στο Google Hotels με χρέωση ανά κλικ','p','Metasearch με δημοπρασία. Ο δωρεάν σύνδεσμος (free booking link) είναι άλλη περίπτωση: κατατάσσεται με χρησιμότητα.'],
+    ['Άρθρο εφημερίδας «τα 10 καλύτερα boutique ξενοδοχεία της Θεσσαλονίκης»','e','Δημοσιότητα που κερδήθηκε. Μπορείς να τη βοηθήσεις (δελτίο Τύπου, φιλοξενία δημοσιογράφου), όχι να την αγοράσεις ευθέως.'],
+    ['Το Google Business Profile του ξενοδοχείου (χάρτης, ωράριο, φωτογραφίες)','o','Δωρεάν και ιδιόκτητο: το διαχειρίζεται το ξενοδοχείο, σε πλατφόρμα της Google.'],
+    ['Χορηγούμενο reel στο Instagram σε κοινό 25–45 στο Μάντσεστερ','p','Πληρωμή ανά εμφάνιση ή κλικ, στο στάδιο της έμπνευσης.'],
+    ['Φωτογραφία πελάτη από την πισίνα με tag το ξενοδοχείο','e','Περιεχόμενο χρηστών (UGC): κερδισμένο, και το πιο αξιόπιστο για τον επόμενο πελάτη.'],
+    ['Η προμήθεια 15% στη Booking.com','p','Πληρωμένο κανάλι, με πληρωμή στο τέλος: μόνο αν γίνει η κράτηση. Αυτό το κάνει ακριβό αλλά χωρίς ρίσκο.']];
+  const LAB={o:'Ι',p:'Π',e:'Κ'}, FULL={o:'ιδιόκτητο',p:'πληρωμένο',e:'κερδισμένο'};
+  const clsBox=$('cls');
+  CLS.forEach(([t,a,why],i)=>{
+    const d=document.createElement('div'); d.className='it'; d.innerHTML='<span>'+t+'</span><span class="bs"></span><span class="why"></span>';
+    const bs=d.querySelector('.bs'), w=d.querySelector('.why');
+    ['o','p','e'].forEach(k=>{const b=document.createElement('button'); b.textContent=LAB[k]; b.title=FULL[k];
+      b.onclick=()=>{[...bs.children].forEach(x=>x.classList.remove('ok','bad')); const ok=k===a; b.classList.add(ok?'ok':'bad'); d.classList.add('shown'); w.textContent=(ok?'Σωστά, '+FULL[a]+'. ':'Όχι, είναι '+FULL[a]+'. ')+why; state.cls[i]=ok; save(); updateDone();};
+      bs.appendChild(b);});
+    if(state.cls[i]===true){bs.children[['o','p','e'].indexOf(a)].classList.add('ok'); d.classList.add('shown'); w.textContent='Σωστά, '+FULL[a]+'. '+why;}
+    clsBox.appendChild(d);
+  });
+
+  // ---- calculator ----
+  const DEF={cBud:1000,cCpc:1,cCr:2,cN:3,cAdr:110,cEng:4.5,cOta:18};
+  function calc(){
+    const v={}; for(const k in DEF) v[k]=+$(k).value;
+    $('vBud').textContent=fi(v.cBud)+' €'; $('vCpc').textContent=f2(v.cCpc)+' €'; $('vCr').textContent=f1(v.cCr)+'%'; $('vN').textContent=v.cN; $('vAdr').textContent=fi(v.cAdr)+' €'; $('vEng').textContent=f1(v.cEng)+'%'; $('vOta').textContent=f1(v.cOta)+'%';
+    const clicks=v.cBud/v.cCpc, book=clicks*v.cCr/100, val=v.cN*v.cAdr, rev=book*val, cpa=book>0?v.cBud/book:0, cpaPct=cpa/val*100, tot=cpaPct+v.cEng, roas=rev/v.cBud;
+    $('kClicks').textContent=fi(clicks); $('kBook').textContent=book.toFixed(1).replace('.',','); $('kRev').textContent=fi(rev)+' €'; $('kRevD').textContent=book.toFixed(1).replace('.',',')+' × '+fi(val)+' € (' +v.cN+' × '+fi(v.cAdr)+' €)';
+    $('kRoas').textContent=f1(roas); $('kCpa').textContent=fi(cpa)+' €'; $('kCpaD').textContent=f1(cpaPct)+'% της αξίας της κράτησης'; $('kTot').textContent=f1(tot)+'%';
+    const mx=Math.max(tot,v.cOta)*1.15;
+    $('cBar').innerHTML='<span style="width:'+(cpaPct/mx*100)+'%;background:#E8740F"></span><span style="width:'+(v.cEng/mx*100)+'%;background:#B9C8FC"></span><span style="width:2px;background:#fff"></span><span style="width:'+(Math.max(0,v.cOta-tot)/mx*100)+'%;background:transparent;border-right:3px solid #3F63D6"></span>';
+    const be=v.cOta-v.cEng>0? v.cCpc/((v.cOta-v.cEng)/100*val)*100 : NaN;
+    $('kBe').textContent=isNaN(be)?'—':f2(be)+'%';
+    const d=tot-v.cOta; let txt;
+    if(Math.abs(d)<0.5) txt='<b>Περίπου ίσο με την OTA.</b> Η πληρωμένη direct κράτηση κοστίζει όσο η προμήθεια. Η διαφορά είναι ποιος κρατά τον πελάτη μετά.';
+    else if(d>0) txt='<b>Ακριβότερο από την OTA κατά '+f1(d)+' μονάδες.</b> Με αυτή τη μετατροπή, κάθε πληρωμένη direct κράτηση κοστίζει περισσότερο από την προμήθεια. Πριν αυξήσεις τον προϋπολογισμό, ανέβασε τη μετατροπή ή κατέβασε το CPC (brand αντί για generic).';
+    else txt='<b>Φθηνότερο από την OTA κατά '+f1(-d)+' μονάδες.</b> Και ο πελάτης στο CRM σου. Εδώ αξίζει να αυξήσεις τον προϋπολογισμό μέχρι να ανέβει το CPC ή να πέσει η μετατροπή.';
+    $('cVerdict').innerHTML=txt;
+  }
+  for(const k in DEF) $(k).addEventListener('input',calc);
+  $('cReset').onclick=()=>{for(const k in DEF) $(k).value=DEF[k]; calc();};
+  for(const k in DEF) $(k).value=DEF[k]; calc();
+
+  // ---- attribution ----
+  const TOUCH=[['Δευτέρα','Instagram','reel με την πισίνα, κλικ στο προφίλ'],['Τετάρτη','Google generic','«ξενοδοχείο Χανιά οικογένεια», κλικ σε διαφήμιση'],['Πέμπτη','Google Hotels','σύγκριση τιμών, κλικ στον επίσημο ιστότοπο'],['Σάββατο','Google brand','γράφει το όνομα, κλικ στη διαφήμιση brand'],['Κυριακή','Απευθείας','πληκτρολογεί το site, κλείνει 330 €']];
+  const MODELS={
+    last:{cr:[0,0,0,100,0],note:'<b>LAST CLICK, PAID AND ORGANIC</b>Όλα τα εύσημα στην τελευταία μη απευθείας επαφή: η διαφήμιση brand. Η απευθείας επίσκεψη της Κυριακής αγνοείται (γι᾽ αυτό λέγεται και «last non-direct click»). Το Instagram και το generic φαίνονται «άχρηστα», και αν τα κόψεις, σε λίγους μήνες πέφτει και το brand search.'},
+    gpaid:{cr:[0,0,0,100,0],note:'<b>GOOGLE PAID CHANNELS LAST CLICK</b>Όλα τα εύσημα στο τελευταίο κλικ σε διαφήμιση Google: εδώ πάλι η brand. Αν δεν υπήρχε κλικ σε Google Ads στη διαδρομή, πέφτει πίσω στο Paid and organic last click. Χρήσιμο μόνο για να συγκρίνεις τις καμπάνιες Google μεταξύ τους.'},
+    dda:{cr:[25,20,30,25,0],note:'<b>DATA-DRIVEN (ΠΡΟΕΠΙΛΟΓΗ ΤΟΥ GA4)</b>Μοιράζει τα εύσημα με βάση το πόσο συχνά, στα δικά σου δεδομένα, η παρουσία κάθε επαφής αυξάνει την πιθανότητα κράτησης. Τα ποσοστά εδώ είναι υποθετικά: στην πράξη τα υπολογίζει το μοντέλο ανά λογαριασμό και ανά key event. Χρειάζεται όγκο δεδομένων για να έχει νόημα.'},
+    first:{cr:[100,0,0,0,0],note:'<b>FIRST CLICK: ΔΕΝ ΥΠΑΡΧΕΙ ΠΙΑ ΣΤΟ GA4</b>Θα έδινε όλα τα εύσημα στο Instagram. Αφαιρέθηκε τον Νοέμβριο 2023 μαζί με τα linear, time decay και position-based. Τη «πρώτη επαφή» τη βλέπεις σήμερα μόνο ως διάσταση (First user source / medium) στην αναφορά User acquisition, όχι ως μοντέλο απόδοσης.'},
+    linear:{cr:[25,25,25,25,0],note:'<b>LINEAR: ΔΕΝ ΥΠΑΡΧΕΙ ΠΙΑ ΣΤΟ GA4</b>Θα μοίραζε εξίσου στις τέσσερις μη απευθείας επαφές. Αφαιρέθηκε τον Νοέμβριο 2023. Το data-driven το αντικατέστησε ως το μοντέλο που «μοιράζει».'}};
+  function renderModel(m){
+    state.model=m; save();
+    [...$('models').children].forEach(b=>b.classList.toggle('active',b.dataset.m===m));
+    const cr=MODELS[m].cr;
+    $('path').innerHTML=TOUCH.map((t,i)=>'<div'+(i===4?' class="last"':'')+'><i>'+t[0]+'</i><b>'+t[1]+'</b>'+t[2]+'<span class="cr">'+(i===4?'—':cr[i]+'%')+'</span><span class="eu">'+(i===4?'η κράτηση':fi(330*cr[i]/100)+' €')+'</span></div>').join('');
+    $('mNote').innerHTML=MODELS[m].note;
+  }
+  [...$('models').children].forEach(b=>b.onclick=()=>renderModel(b.dataset.m));
+  renderModel(MODELS[state.model]?state.model:'last');
+
+  // ---- demo form ----
+  const DF=['dPeriod','dQ1','dQ2','dQ3','dQ4','dPara'];
+  DF.forEach(id=>{if(state.demo[id]!==undefined) $(id).value=state.demo[id]; $(id).addEventListener('input',()=>{state.demo[id]=$(id).value; save();});});
+  $('dCopy').onclick=async()=>{
+    const L=['ΑΣΚΗΣΗ GA4 DEMO – Εβδομάδα 7','Περίοδος: '+$('dPeriod').value,'1. Νέοι χρήστες / engagement rate: '+$('dQ1').value,'2. Σελίδες / χρόνος αρχικής: '+$('dQ2').value,'3. Προϊόν / αγορές: '+$('dQ3').value,'4. Τι άλλαξε: '+$('dQ4').value,'Πρόταση: '+$('dPara').value];
+    try{await navigator.clipboard.writeText(L.join('\n')); $('dCopy').textContent='Αντιγράφηκε ✓';}catch(e){$('dCopy').textContent='Επίλεξε και Ctrl+C';} setTimeout(()=>$('dCopy').textContent='Αντιγραφή ευρημάτων',2000);
+  };
+  $('dClear').onclick=()=>{DF.forEach(id=>$(id).value=''); state.demo={}; save();};
+
+  // ---- UTM builder ----
+  const UF=['uUrl','uSrc','uMed','uCmp','uCnt'];
+  const clean=s=>s.trim().toLowerCase().replace(/\s+/g,'_');
+  function utm(){
+    const url=$('uUrl').value.trim(), src=clean($('uSrc').value), med=$('uMed').value, cmp=clean($('uCmp').value), cnt=clean($('uCnt').value);
+    const out=$('uOut'), ga=$('uGa');
+    if(!url||!src||!med){out.textContent='Συμπλήρωσε τη διεύθυνση, το source και το medium.'; ga.textContent=''; return '';}
+    const base=url.replace(/[?#].*$/,''); const sep=base.includes('?')?'&':'?';
+    const q=['utm_source='+encodeURIComponent(src),'utm_medium='+encodeURIComponent(med),cmp?'utm_campaign='+encodeURIComponent(cmp):'',cnt?'utm_content='+encodeURIComponent(cnt):''].filter(Boolean);
+    const full=base+sep+q.join('&');
+    out.innerHTML=base+'<span class="p">'+sep+q.join('&amp;')+'</span>';
+    const CH={email:'Email',social:'Organic Social (ή Paid Social αν το source είναι διαφήμιση)',cpc:'Paid Search (αν το source είναι μηχανή αναζήτησης), αλλιώς Paid Other',qr:'Unassigned, εκτός αν φτιάξεις δικό σου κανάλι',referral:'Referral',affiliate:'Affiliates'};
+    ga.textContent='Στο GA4: source / medium = '+src+' / '+med+(cmp?', campaign = '+cmp:'')+'. Default channel group: '+(CH[med]||'—')+'.';
+    return full;
+  }
+  UF.forEach(id=>{if(state.utm[id]!==undefined) $(id).value=state.utm[id]; $(id).addEventListener('input',()=>{state.utm[id]=$(id).value; save(); utm();});});
+  utm();
+  $('uCopy').onclick=async()=>{const u=utm(); if(!u) return; try{await navigator.clipboard.writeText(u); $('uCopy').textContent='Αντιγράφηκε ✓';}catch(e){$('uCopy').textContent='Επίλεξε και Ctrl+C';} setTimeout(()=>$('uCopy').textContent='Αντιγραφή συνδέσμου',2000);};
+
+  // ---- measurement plan ----
+  const QS=[['— διάλεξε ερώτηση —','',''],
+    ['Από πού ήρθαν οι επισκέπτες;','session_start με source / medium (UTM σε email, social, QR)','Acquisition › Traffic acquisition'],
+    ['Ποια δωμάτια και προσφορές κοιτούν;','view_item στη σελίδα κάθε δωματίου','Engagement › Pages and screens, Events'],
+    ['Πόσοι ψάχνουν διαθεσιμότητα;','begin_checkout (ή search_availability) στο booking engine','Events, χωνί στο Explore'],
+    ['Πόσοι φτάνουν στην πληρωμή;','add_payment_info','Χωνί στο Explore'],
+    ['Πόσες κρατήσεις και πόσα έσοδα, από ποιο κανάλι;','purchase με value, currency, transaction_id (key event)','Monetization › Ecommerce purchases, Traffic acquisition με key events'],
+    ['Πόσοι ζητούν προσφορά ή τηλεφωνούν;','generate_lead στη φόρμα, click στο τηλέφωνο (key events)','Events, Traffic acquisition με key events'],
+    ['Ποια σελίδα χάνει τον επισκέπτη;','page_view, user_engagement (αυτόματα)','Engagement › Landing page με engagement rate'],
+    ['Ξανάρχονται οι παλιοί πελάτες;','Επιστρέφοντες χρήστες, συνεδρίες με medium = email','Retention, Traffic acquisition φιλτραρισμένη σε email'],
+    ['Πόσοι διαβάζουν τις κριτικές / τις φωτογραφίες;','scroll, click σε gallery (enhanced measurement ή custom event)','Events, Pages and screens'],
+    ['Δουλεύει η καμπάνια στο Instagram;','session_start με utm_source=instagram, και purchase στην ίδια συνεδρία','Traffic acquisition με φίλτρο campaign, User acquisition']];
+  const plan=$('plan');
+  for(let r=0;r<5;r++){
+    const sel=document.createElement('select'); QS.forEach((q,i)=>{const o=document.createElement('option'); o.value=i; o.textContent=q[0]; sel.appendChild(o);});
+    const ev=document.createElement('input'); ev.placeholder='γεγονός'; const rp=document.createElement('input'); rp.placeholder='αναφορά';
+    sel.dataset.r=r; ev.dataset.r=r; rp.dataset.r=r;
+    const st=state.plan['r'+r]||{}; sel.value=st.q||0; ev.value=st.ev||''; rp.value=st.rp||'';
+    sel.onchange=()=>{const q=QS[+sel.value]; ev.value=q[1]; rp.value=q[2]; savePlan(r,sel,ev,rp);};
+    ev.oninput=()=>savePlan(r,sel,ev,rp); rp.oninput=()=>savePlan(r,sel,ev,rp);
+    plan.appendChild(sel); plan.appendChild(ev); plan.appendChild(rp);
+  }
+  function savePlan(r,sel,ev,rp){state.plan['r'+r]={q:+sel.value,ev:ev.value,rp:rp.value}; save(); prender();}
+  const PF=['pHotel','pSite','pEng','pProv','pAsk','pUtm','pBe','pBeA'];
+  PF.forEach(id=>{if(state.plan[id]!==undefined) $(id).value=state.plan[id]; $(id).addEventListener('input',()=>{state.plan[id]=$(id).value; save(); prender();});});
+  function planText(){
+    const L=['ΣΧΕΔΙΟ ΜΕΤΡΗΣΗΣ – Εβδομάδα 7','Ξενοδοχείο: '+$('pHotel').value+' – '+$('pSite').value,'Booking engine σε άλλο domain: '+($('pEng').value||'—')+($('pProv').value?' ('+$('pProv').value+')':'')];
+    let n=0;
+    for(let r=0;r<5;r++){const st=state.plan['r'+r]; if(st&&st.q>0){n++; L.push(n+'. '+QS[st.q][0]+' → '+st.ev+' → '+st.rp);}}
+    L.push('Τι ζητάμε από τον πάροχο: '+($('pAsk').value||'—'));
+    L.push('UTM: '+($('pUtm').value||'—').replace(/\n+/g,' | '));
+    L.push('Μετατροπή ισορροπίας: '+($('pBe').value||'—')+'% ('+($('pBeA').value||'υποθέσεις —')+')');
+    return {L,n};
+  }
+  function prender(){
+    const {L,n}=planText(); const out=$('pOut');
+    const eng=$('pEng').value;
+    let v='';
+    if(eng.startsWith('Ναι')) v='<p style="margin:8px 0 0;font-size:14px;color:var(--red)"><b>Προσοχή:</b> άλλο domain σημαίνει cross-domain measurement και το ίδιο Google tag στο booking engine. Χωρίς αυτά, καμία γραμμή με purchase δεν θα δουλέψει.</p>';
+    else if(eng.startsWith('Δεν')) v='<p style="margin:8px 0 0;font-size:14px;color:var(--red)"><b>Χωρίς online κράτηση</b> δεν υπάρχει purchase: τα key events είναι generate_lead και το τηλέφωνο. Και κάθε πελάτης που βρίσκει το ξενοδοχείο καταλήγει σε μεσάζοντα.</p>';
+    out.innerHTML='<div style="font-size:13px;color:var(--gray);margin-bottom:4px">Προεπισκόπηση ('+n+' από 5 ερωτήσεις)</div>'+L.map(x=>'<div>'+x.replace(/</g,'&lt;')+'</div>').join('')+v;
+  }
+  prender();
+  $('pCopy').onclick=async()=>{const {L}=planText(); try{await navigator.clipboard.writeText(L.join('\n')); $('pCopy').textContent='Αντιγράφηκε ✓';}catch(e){$('pCopy').textContent='Επίλεξε και Ctrl+C';} setTimeout(()=>$('pCopy').textContent='Αντιγραφή σχεδίου για το eClass',2000);};
+  $('pClear').onclick=()=>{PF.forEach(id=>$(id).value=''); [...plan.querySelectorAll('select')].forEach(s=>s.value=0); [...plan.querySelectorAll('input')].forEach(i=>i.value=''); state.plan={}; save(); prender();};
+
+  // monday checklist
+  [...document.querySelectorAll('.mon')].forEach((c,i)=>{c.checked=!!state.mon[i]; c.onchange=()=>{state.mon[i]=c.checked; save();};});
+
+  function updateDone(){
+    steps.forEach((s,i)=>{
+      const qs=[...s.querySelectorAll('.quiz')].map(q=>quizzes.indexOf(q));
+      const cs=[...s.querySelectorAll('.check')].map(c=>checks.indexOf(c));
+      let extra=true; if(s.querySelector('#cls')) extra=CLS.every((_,k)=>state.cls[k]===true);
+      const all=qs.every(i=>state.quiz[i]===true)&&cs.every(i=>state.check[i]===true)&&extra&&(qs.length+cs.length>0);
+      stepper.children[i].classList.toggle('done',all);
+    });
+  }
+  updateDone(); finalScore(); go(Math.min(state.step||0,steps.length-1));
+})();
+</script>
+</body>
+</html>
