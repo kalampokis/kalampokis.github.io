@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R7KW3PRQVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-R7KW3PRQVZ');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pandas: merge και γραφήματα με Matplotlib | Εβδομάδα 10</title>
+<meta name="description" content="Διαδραστικός οδηγός μάθησης: merge (inner, left), έλεγχος γραμμών, αλυσίδα merge, γραφήματα bar, barh, hist και line με pandas και Matplotlib. Προγραμματισμός για Επιχειρηματική Αναλυτική, Εβδομάδα 10.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2F6B; --text:#26314F; --gray:#5A6385; --blue:#7895F9; --lblue:#B9C8FC; --pale:#EEF1FE;
+    --orange:#F5821F; --peach:#FDE8D4; --green:#1e7a4c; --lgreen:#E3F3EA; --red:#B23A3A; --lred:#FBE4E4;
+    --code:#141E3C; --codefg:#F4F6FF; --comment:#9FB3E8; --mono:'JetBrains Mono',Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--pale);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+  a{color:var(--green)}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 16px 80px;display:flex;flex-direction:column;gap:22px}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--gray);text-transform:uppercase}
+  h1{margin:6px 0 0;font-family:Georgia,serif;font-weight:700;font-size:38px;line-height:1.1;color:var(--navy)}
+  h2{margin:0;font-family:Georgia,serif;font-size:28px;color:var(--navy)}
+  h3{margin:18px 0 6px;font-family:Georgia,serif;font-size:20px;color:var(--navy)}
+  p{margin:0 0 10px;font-size:17px}
+  .lead{font-size:19px;max-width:800px}
+  .stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+  .stepper button{text-align:left;font:inherit;border:0;border-radius:8px;padding:10px 12px;background:var(--navy);color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:2px;opacity:.55}
+  .stepper button.active{opacity:1;outline:3px solid var(--orange)}
+  .stepper button.done{opacity:.9;background:var(--green)}
+  .stepper button span.n{font-family:var(--mono);font-weight:700;font-size:14px}
+  .stepper button span.l{font-size:13px}
+  section.step{display:none;flex-direction:column;gap:14px;background:#fff;border-radius:12px;padding:22px 22px 26px;box-shadow:0 1px 3px rgba(27,47,107,.08)}
+  section.step.active{display:flex}
+  code{font-family:var(--mono);background:var(--pale);padding:1px 5px;border-radius:4px;color:var(--navy);font-size:.95em}
+  .en{color:var(--gray);font-style:italic}
+  .box{border-radius:8px;padding:12px 16px;font-size:16px}
+  .tip{background:var(--peach)} .tip>b:first-child{color:var(--orange);font-size:12px;letter-spacing:.1em;display:block;margin-bottom:4px}
+  .note{background:var(--pale)} .note>b:first-child{color:var(--navy);font-size:12px;letter-spacing:.1em;display:block;margin-bottom:4px}
+  /* runnable code */
+  .runner{border-radius:10px;overflow:hidden;border:2px solid var(--navy);background:var(--code)}
+  .runner .bar{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#0E1630;color:var(--lblue);font-family:var(--mono);font-size:12px}
+  .runner .bar .spacer{flex:1}
+  .runner textarea{width:100%;display:block;border:0;outline:0;resize:vertical;min-height:120px;padding:12px 14px;background:var(--code);color:var(--codefg);font-family:var(--mono);font-size:16px;line-height:1.5;tab-size:4}
+  .runner .out{background:var(--pale);color:var(--navy);font-family:var(--mono);font-size:14px;padding:10px 14px;white-space:pre-wrap;min-height:34px;border-top:1px solid var(--lblue)}
+  .runner .out.err{color:var(--red);background:var(--lred)}
+  .runner .out:empty::before{content:"— πάτησε «Τρέξε» ή Ctrl+Enter —";color:var(--gray);font-style:italic;font-family:Arial}
+  .btn{font:inherit;font-size:14px;padding:7px 14px;border:0;border-radius:6px;cursor:pointer;background:var(--green);color:#fff;font-weight:bold}
+  .btn.secondary{background:transparent;border:2px solid var(--lblue);color:var(--lblue);font-weight:normal}
+  .btn.navy{background:var(--navy)}
+  .btn.outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+  .btn:disabled{opacity:.5;cursor:default}
+  /* quiz */
+  .quiz{background:var(--pale);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  .quiz .q{font-weight:bold;color:var(--navy)}
+  .quiz pre{margin:0;font-family:var(--mono);font-size:15px;background:var(--code);color:var(--codefg);padding:10px 14px;border-radius:8px;white-space:pre-wrap}
+  .quiz .opts{display:grid;gap:6px}
+  .quiz .opts button{text-align:left;font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--lblue);background:#fff;color:var(--navy);cursor:pointer;font-family:var(--mono);white-space:pre-wrap}
+  .quiz .opts button.ok{background:var(--lgreen);border-color:var(--green)}
+  .quiz .opts button.bad{background:var(--lred);border-color:var(--red)}
+  .quiz .fb{min-height:20px;font-size:15px}
+  .quiz .fb.ok{color:var(--green);font-weight:bold} .quiz .fb.bad{color:var(--red)}
+  /* exercise */
+  .exercise{border:2px dashed var(--orange);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fff}
+  .exercise .title{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--orange);text-transform:uppercase}
+  .exercise .result{font-size:15px;min-height:20px}
+  .exercise .result.ok{color:var(--green);font-weight:bold} .exercise .result.bad{color:var(--red)}
+  .exercise details{font-size:15px} .exercise summary{cursor:pointer;color:var(--navy)}
+  /* visualizers */
+  .viz{display:flex;flex-direction:column;gap:10px;background:var(--pale);border-radius:10px;padding:14px 16px}
+  .viz input{font-family:var(--mono);font-size:20px;padding:8px 12px;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);width:100%;max-width:420px}
+  .cells{display:flex;gap:8px;flex-wrap:wrap}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--mono)}
+  .cell .i{font-size:12px;color:var(--navy);background:var(--lblue);border-radius:10px;padding:1px 10px}
+  .cell .v{width:62px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--code);color:#fff;font-weight:bold;font-size:18px;border-radius:6px}
+  .cell.hit .v{background:var(--orange)}
+  .cell.off .v{opacity:.35}
+  .cell .b{font-size:12px;font-family:var(--mono);color:var(--gray)}
+  .cell.hit .b{color:var(--orange);font-weight:bold}
+  .viz .res{font-family:var(--mono);font-size:17px;color:var(--navy);min-height:24px;white-space:pre-wrap}
+  .grid2d{display:inline-grid;gap:6px;align-items:center;align-self:flex-start;max-width:100%;overflow-x:auto}
+  .grid2d .hd{font-family:var(--mono);font-size:12px;color:var(--navy);background:var(--lblue);border-radius:10px;padding:1px 0;text-align:center}
+  .grid2d .rh{font-family:var(--mono);font-size:12px;color:var(--navy);background:var(--lblue);border-radius:10px;padding:1px 10px;text-align:center}
+  .grid2d .c{width:78px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--code);color:#fff;font-family:var(--mono);font-weight:bold;font-size:17px;border-radius:6px}
+  .grid2d .c.hit{background:var(--orange)}
+  .dfviz table{border-collapse:collapse;font-family:var(--mono);font-size:14px;width:100%}
+  .dfviz th{background:var(--navy);color:#fff;text-align:left;padding:5px 8px;font-weight:bold}
+  .dfviz td{padding:5px 8px;border-bottom:1px solid var(--lblue);color:var(--navy)}
+  .dfviz td.idx{color:var(--gray)}
+  .dfviz tr.hit td{background:var(--peach);font-weight:bold}
+  .dfviz tr.off td{opacity:.4}
+  .dfviz td.b{text-align:center;color:var(--gray)} .dfviz tr.hit td.b{color:var(--orange)}
+  .gbviz .two{display:grid;grid-template-columns:3fr 2fr;gap:14px;align-items:start}
+  .gbviz table{border-collapse:collapse;font-family:var(--mono);font-size:14px;width:100%}
+  .gbviz th{background:var(--navy);color:#fff;text-align:left;padding:5px 8px;font-weight:bold}
+  .gbviz td{padding:5px 8px;border-bottom:1px solid #fff;color:var(--navy)}
+  .gbviz td.idx{color:var(--gray)} .gbviz td.key{font-weight:bold}
+  .gbviz tr.g0 td{background:#FDE8D4} .gbviz tr.g1 td{background:#E3F3EA} .gbviz tr.g2 td{background:#E8EDFB} .gbviz tr.g3 td{background:#F3E8FB} .gbviz tr.g4 td{background:#FFF6CC}
+  .gbviz .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--gray);margin-bottom:4px}
+  @media (max-width:700px){.gbviz .two{grid-template-columns:1fr}}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+  .status{font-family:var(--mono);font-size:12px;color:var(--gray)}
+  .status.ready{color:var(--green)}
+  table.t{border-collapse:collapse;width:100%;font-size:15px}
+  table.t th{background:var(--navy);color:#fff;text-align:left;padding:7px 10px;font-weight:bold}
+  table.t td{padding:7px 10px;border-bottom:1px solid var(--lblue)} table.t td:first-child, table.t td.m{font-family:var(--mono);color:var(--navy)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:700px){.grid2{grid-template-columns:1fr} h1{font-size:30px}}
+  footer{font-size:13px;color:var(--gray);text-align:center}
+  /* figures (matplotlib) */
+  .runner .figs{background:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--lblue)}
+  .runner .figs:empty{display:none}
+  .runner .figs img{width:560px;max-width:100%;height:auto;display:block}
+  .runner .out:empty::before{content:"πάτησε «Τρέξε» ή Ctrl+Enter";color:var(--gray);font-style:italic;font-family:Arial}
+  /* three-table schema */
+  .schema3{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+  .schema3 .tb{flex:1 1 200px;background:var(--pale);border:2px solid var(--navy);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+  .schema3 .tb b{font-family:var(--mono);color:var(--navy);font-size:17px}
+  .schema3 .tb span{font-size:13px;color:var(--gray)}
+  .schema3 .tb i{font-family:var(--mono);font-style:normal;font-size:13px;color:var(--text)}
+  .schema3 .tb u{text-decoration:none;background:var(--peach);border-radius:4px;padding:0 4px;font-weight:bold;color:var(--navy)}
+  .schema3 .ar{align-self:center;font-family:var(--mono);font-size:12px;color:var(--orange);font-weight:bold;text-align:center;line-height:1.2}
+  /* merge visualizer */
+  .mgviz .ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+  .mgviz .seg{display:inline-flex;border:2px solid var(--navy);border-radius:8px;overflow:hidden}
+  .mgviz .seg button{font-family:var(--mono);font-size:14px;border:0;background:#fff;color:var(--navy);padding:6px 14px;cursor:pointer}
+  .mgviz .seg button.on{background:var(--navy);color:#fff}
+  .mgviz label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+  .mgviz input[type=checkbox]{width:18px;height:18px;max-width:none;padding:0;margin:0;flex:none}
+  .mgviz .codeline{font-family:var(--mono);font-size:15px;color:var(--navy)}
+  .mgviz .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .mgviz table{border-collapse:collapse;font-family:var(--mono);font-size:14px;width:100%}
+  .mgviz th{background:var(--navy);color:#fff;text-align:left;padding:5px 8px;font-weight:bold}
+  .mgviz th.key{background:var(--orange)}
+  .mgviz td{padding:5px 8px;border-bottom:1px solid #fff;color:var(--navy);background:#fff}
+  .mgviz td.key{font-weight:bold}
+  .mgviz tr{cursor:default}
+  .mgviz tr.g0 td{background:#FDE8D4} .mgviz tr.g1 td{background:#E3F3EA} .mgviz tr.g2 td{background:#E8EDFB} .mgviz tr.g3 td{background:#F3E8FB} .mgviz tr.g4 td{background:#FFF6CC}
+  .mgviz tr.lost td{background:#fff;color:var(--red);text-decoration:line-through}
+  .mgviz tr.unused td{background:#fff;color:var(--gray)}
+  .mgviz td.nan{color:var(--red);font-style:italic;font-weight:bold}
+  .mgviz tr.hl td{outline:2px solid var(--orange);outline-offset:-2px}
+  .mgviz .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--gray);margin-bottom:4px}
+  @media (max-width:700px){.mgviz .two{grid-template-columns:1fr}}
+</style>
+<style id="site-nav-style">
+  #site-nav{font-family:Arial,Helvetica,sans-serif;font-size:14px;background:#1B2F6B;color:#fff;padding:8px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  #site-nav a{color:#fff;text-decoration:none}
+  #site-nav .sn-home{font-weight:bold} #site-nav .sn-sep{opacity:.5} #site-nav .sn-teach{color:#B9C8FC;margin-left:auto}
+  @media (max-width:700px){
+    #site-nav{font-size:13px;gap:6px 12px;padding:8px 12px}
+    #site-nav .sn-sep{display:none}
+    #site-nav .sn-back{flex-basis:100%;order:3;padding-top:2px}
+    #site-nav .sn-teach{order:2}
+    table.t{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+    .ui,.pill,td.m,.pill.m{white-space:normal}
+    .check input{max-width:100%} .check select{max-width:100%}
+    .calc,pre,code{overflow-wrap:anywhere}
+    .wrap{overflow-x:hidden}
+  }
+</style>
+</head>
+<body>
+<nav id="site-nav"><a class="sn-home" href="../../index.html">Dr. Evangelos Kalampokis</a><span class="sn-sep">|</span><a class="sn-back" href="../../courses/business-analytics-programming.html">&larr; Σελίδα μαθήματος: Προγραμματισμός για Επιχειρηματική Αναλυτική</a><a class="sn-teach" href="../../index.html#teaching">Αρχική</a></nav>
+<div class="wrap">
+  <div>
+    <div class="kicker">Προγραμματισμός για Επιχειρηματική Αναλυτική | Εβδομάδα 10 | <span id="pyStatus" class="status">φόρτωση Python…</span></div>
+    <h1>pandas: merge και γραφήματα</h1>
+    <p class="lead" style="margin-top:10px">Ένας διαδραστικός οδηγός για την τάξη και το σπίτι, σε 9 βήματα. Μέχρι τώρα δουλεύαμε με <b>έναν</b> πίνακα και απαντούσαμε με <b>αριθμούς</b>. Σήμερα δύο πράγματα που χρειάζεται η εργασία σας: πώς ενώνεις <b>πολλούς πίνακες</b> σε έναν (<code>merge</code>) και πώς κάνεις το αποτέλεσμα <b>γράφημα</b> (Matplotlib). Ο κώδικας και τα γραφήματα τρέχουν μέσα στον browser σου. Την πρώτη φορά η φόρτωση του pandas και της Matplotlib θέλει 15 με 30 δευτερόλεπτα.</p>
+    <div class="box note"><b>ΤΑ ΑΡΧΕΙΑ</b><a href="store_orders.csv" download>store_orders.csv</a>: οι 60 παραγγελίες που ξέρεις. <a href="products.csv" download>products.csv</a>: ο κατάλογος, 6 προϊόντα με προμηθευτή και κόστος μονάδας. <a href="suppliers.csv" download>suppliers.csv</a>: 3 προμηθευτές με τη χώρα τους. Κάθε παράδειγμα φορτώνει μόνο του ό,τι χρειάζεται, άρα μπορείς να τα τρέξεις με όποια σειρά θέλεις.</div>
+  </div>
+
+  <div class="stepper" id="stepper"></div>
+
+  <!-- ============ 1 ============ -->
+  <section class="step" data-title="Γιατί πολλοί πίνακες">
+    <h2>1. Γιατί πολλοί πίνακες</h2>
+    <p>Μέχρι τώρα όλα ήταν σε <b>έναν</b> πίνακα, το <code>store_orders.csv</code>. Στις επιχειρήσεις τα δεδομένα δεν είναι ποτέ έτσι. Οι παραγγελίες βρίσκονται σε έναν πίνακα, ο κατάλογος προϊόντων σε άλλον, οι προμηθευτές σε τρίτο. Κάθε πληροφορία γράφεται <b>μία φορά</b>: το κόστος του laptop υπάρχει σε μία γραμμή του καταλόγου, όχι σε κάθε παραγγελία που το περιέχει. Οι πίνακες συνδέονται μεταξύ τους με <b>κλειδιά</b> <span class="en">(keys)</span>, δηλαδή στήλες που υπάρχουν και στους δύο.</p>
+    <div class="schema3">
+      <div class="tb"><b>orders</b><span>60 γραμμές</span><i>order_id, date, <u>item</u>, category, unit_price, quantity, channel, city</i></div>
+      <div class="ar">item<br>→</div>
+      <div class="tb"><b>products</b><span>6 γραμμές</span><i><u>item</u>, <u>supplier_id</u>, unit_cost</i></div>
+      <div class="ar">supplier_id<br>→</div>
+      <div class="tb"><b>suppliers</b><span>3 γραμμές</span><i><u>supplier_id</u>, supplier, country</i></div>
+    </div>
+    <p>Το κατάστημά μας απέκτησε δύο νέα αρχεία. Φόρτωσέ τα και δες τα ολόκληρα, είναι μικρά:</p>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+suppliers = pd.read_csv(&quot;suppliers.csv&quot;)
+
+print(orders.head(3))
+print(products)
+print(suppliers)"></div>
+    <p>Με έναν πίνακα απαντήσαμε «έσοδα ανά προϊόν». Δεν μπορούμε όμως να απαντήσουμε «<b>κέρδος</b> ανά προϊόν», γιατί το κόστος είναι στο <code>products</code>. Ούτε «έσοδα ανά <b>χώρα προμηθευτή</b>», γιατί η χώρα είναι στο <code>suppliers</code>. Πρέπει πρώτα να ενώσουμε τους πίνακες. Αυτό κάνει το <code>merge</code>.</p>
+    <div class="box note"><b>ΤΟ ΚΛΕΙΔΙ</b>Στο <code>products</code> κάθε προϊόν εμφανίζεται <b>μία</b> φορά: η στήλη <code>item</code> είναι μοναδική. Στο <code>orders</code> το ίδιο προϊόν εμφανίζεται <b>πολλές</b> φορές, μία σε κάθε παραγγελία του. Αυτή η σχέση λέγεται <b>πολλά προς ένα</b> <span class="en">(many-to-one)</span> και είναι η πιο συνηθισμένη στην ανάλυση δεδομένων.</div>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+
+# Είναι το item μοναδικό σε κάθε πίνακα;
+print(products[&quot;item&quot;].is_unique)     # κατάλογος: μία γραμμή ανά προϊόν
+print(orders[&quot;item&quot;].is_unique)       # παραγγελίες: το ίδιο προϊόν πολλές φορές
+
+# Πόσα διαφορετικά προϊόντα έχει ο καθένας;
+print(products[&quot;item&quot;].nunique(), orders[&quot;item&quot;].nunique())"></div>
+    <p>Ο κατάλογος έχει 6 προϊόντα, οι παραγγελίες 5: το <code>tablet</code> δεν έχει πουληθεί ακόμη. Κράτησέ το, θα το ξαναδούμε.</p>
+    <div class="box tip"><b>ΤΟ ΙΔΙΟ ΣΤΟ INSTACART</b>Στην εργασία οι πίνακες είναι μεγαλύτεροι, η ιδέα ίδια: το <code>order_products__prior</code> έχει <code>product_id</code>, το <code>products</code> έχει όνομα, <code>aisle_id</code> και <code>department_id</code>, και τα <code>aisles</code>, <code>departments</code> έχουν τα ονόματα των διαδρόμων και των τμημάτων. Ό,τι κάνεις σήμερα με 60 γραμμές, το κάνεις στο Α4 με 32 εκατομμύρια.</div>
+    <div class="quiz" data-q="Ποια στήλη συνδέει το orders με το products;" data-opts="[&quot;item&quot;, &quot;order_id&quot;, &quot;unit_price&quot;, &quot;supplier_id&quot;]" data-ans="0" data-why="Το item υπάρχει και στους δύο πίνακες. Το supplier_id υπάρχει μόνο στο products και στο suppliers."></div>
+    <div class="quiz" data-q="Η εταιρεία αλλάζει τη χώρα ενός προμηθευτή. Σε πόσες γραμμές πρέπει να γίνει η αλλαγή;" data-opts="[&quot;Σε 1 γραμμή του suppliers&quot;, &quot;Σε όλες τις παραγγελίες με προϊόντα του&quot;, &quot;Σε 1 γραμμή του orders&quot;, &quot;Σε κάθε προϊόν του στο products&quot;]" data-ans="0" data-why="Η χώρα γράφεται μία φορά, στο suppliers. Γι&#x27; αυτό χωρίζουμε τα δεδομένα σε πίνακες: κάθε πληροφορία σε ένα σημείο."></div>
+    <div class="quiz" data-q="Τι θα τυπώσει;" data-code="suppliers = pd.read_csv(&quot;suppliers.csv&quot;)
+print(suppliers[&quot;supplier_id&quot;].is_unique)" data-opts="[&quot;True&quot;, &quot;False&quot;, &quot;3&quot;, &quot;KeyError&quot;]" data-ans="0" data-why="Κάθε προμηθευτής έχει τη δική του γραμμή, άρα το supplier_id δεν επαναλαμβάνεται."></div>
+    <div class="exercise" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+suppliers = pd.read_csv(&quot;suppliers.csv&quot;)
+# 1. Τύπωσε το shape του products και το shape του suppliers
+# 2. Τύπωσε τις γραμμές του products που έχουν supplier_id ίσο με 1 (φίλτρο)
+" data-check="assert &#x27;(6, 3)&#x27; in _out and &#x27;(3, 3)&#x27; in _out, &#x27;Τύπωσε το shape και των δύο πινάκων: περιμένω (6, 3) και (3, 3).&#x27;
+assert &#x27;supplier_id&#x27; in _src and &#x27;==&#x27; in _src, &#x27;Χρησιμοποίησε φίλτρο: products[products[&quot;supplier_id&quot;] == 1].&#x27;
+assert &#x27;laptop&#x27; in _out and &#x27;monitor&#x27; in _out and &#x27;webcam&#x27; not in _out, &#x27;Το φίλτρο πρέπει να δείχνει μόνο laptop και monitor (προμηθευτής 1).&#x27; " data-solution="print(products.shape, suppliers.shape)
+print(products[products[&quot;supplier_id&quot;] == 1])">
+      <div class="title">Άσκηση 1</div>
+      <p>Γνώρισε τους δύο νέους πίνακες, με τα εργαλεία των εβδομάδων 5 και 6.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section class="step" data-title="merge">
+    <h2>2. <span class="en">merge</span>: φέρε στήλες από άλλον πίνακα</h2>
+    <p>Το <code>orders.merge(products, on="item")</code> κάνει για κάθε γραμμή του <code>orders</code> το εξής: βρίσκει στο <code>products</code> τη γραμμή με το ίδιο <code>item</code> και κολλάει τις στήλες της δίπλα. Είναι το <span class="en">VLOOKUP</span> του Excel, για όλες τις στήλες μαζί. Πάτησε πάνω σε μια γραμμή για να δεις από πού έρχονται οι τιμές της:</p>
+    <div class="mgviz" data-set="products" data-how="inner"></div>
+    <p>Τώρα στα πραγματικά δεδομένα. Το πιο σημαντικό είναι ο <b>έλεγχος πριν και μετά</b>: οι γραμμές πρέπει να μείνουν 60, οι στήλες να αυξηθούν κατά δύο (το κλειδί <code>item</code> δεν επαναλαμβάνεται).</p>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+
+m = orders.merge(products, on=&quot;item&quot;)
+
+print(orders.shape, &quot;-&gt;&quot;, m.shape)     # πριν και μετά
+print(m.columns.tolist())
+print(m[[&quot;order_id&quot;, &quot;item&quot;, &quot;quantity&quot;, &quot;unit_price&quot;, &quot;unit_cost&quot;]].head())"></div>
+    <p>Με το κόστος δίπλα στην τιμή, το κέρδος είναι μια νέα στήλη, όπως το <code>revenue</code>. Και μετά, το <code>groupby</code> που ξέρεις:</p>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+
+m = orders.merge(products, on=&quot;item&quot;)
+m[&quot;profit&quot;] = (m[&quot;unit_price&quot;] - m[&quot;unit_cost&quot;]) * m[&quot;quantity&quot;]
+
+print(round(m[&quot;profit&quot;].sum(), 1))
+print(m.groupby(&quot;item&quot;)[[&quot;revenue&quot;, &quot;profit&quot;]].sum().sort_values(&quot;profit&quot;, ascending=False))"></div>
+    <p>Το laptop φέρνει πάνω από τα μισά έσοδα (14.384 από 26.873 €) και το μεγαλύτερο κέρδος, αλλά από κάθε ευρώ του μένουν 28 λεπτά. Το mouse έχει τα λιγότερα έσοδα, και από κάθε ευρώ του μένουν 60 λεπτά. Αυτό <b>δεν φαινόταν</b> όσο είχαμε μόνο τον πίνακα των παραγγελιών.</p>
+    <div class="box tip"><b>ΜΕΤΡΑ ΓΡΑΜΜΕΣ ΠΡΙΝ ΚΑΙ ΜΕΤΑ</b>Μετά από κάθε <code>merge</code>, τύπωσε το <code>shape</code>. Αν ενώνεις έναν πίνακα γεγονότων (παραγγελίες) με έναν κατάλογο (προϊόντα), οι γραμμές πρέπει να είναι <b>ακριβώς όσες πριν</b>. Λιγότερες σημαίνει ότι κάποιες δεν βρήκαν ταίρι και χάθηκαν. Περισσότερες σημαίνει ότι ο κατάλογος έχει διπλές γραμμές. Και τα δύο είναι στα επόμενα βήματα.</div>
+    <div class="quiz" data-q="Τι θα τυπώσει;" data-code="left = pd.DataFrame({&quot;k&quot;: [&quot;x&quot;, &quot;y&quot;, &quot;x&quot;, &quot;y&quot;], &quot;a&quot;: [1, 2, 3, 4]})
+right = pd.DataFrame({&quot;k&quot;: [&quot;x&quot;, &quot;y&quot;], &quot;b&quot;: [10, 20]})
+print(left.merge(right, on=&quot;k&quot;).shape)" data-opts="[&quot;(4, 3)&quot;, &quot;(4, 4)&quot;, &quot;(2, 3)&quot;, &quot;(6, 3)&quot;]" data-ans="0" data-why="Τέσσερις γραμμές αριστερά, όλες βρίσκουν ταίρι, άρα 4 γραμμές. Στήλες: k, a και η νέα b. Το κλειδί k μετρά μία φορά."></div>
+    <div class="quiz" data-q="Τι θα τυπώσει;" data-code="left = pd.DataFrame({&quot;k&quot;: [&quot;x&quot;, &quot;y&quot;, &quot;x&quot;, &quot;y&quot;], &quot;a&quot;: [1, 2, 3, 4]})
+right = pd.DataFrame({&quot;k&quot;: [&quot;x&quot;, &quot;y&quot;], &quot;b&quot;: [10, 20]})
+print(left.merge(right, on=&quot;k&quot;)[&quot;b&quot;].tolist())" data-opts="[&quot;[10, 20, 10, 20]&quot;, &quot;[10, 20]&quot;, &quot;[10, 10, 20, 20]&quot;, &quot;[1, 2, 3, 4]&quot;]" data-ans="0" data-why="Κάθε γραμμή του left παίρνει το b του δικού της κλειδιού: x→10, y→20, x→10, y→20. Η σειρά του αριστερού πίνακα διατηρείται."></div>
+    <div class="quiz" data-q="Το orders έχει 9 στήλες και το products 3. Πόσες στήλες έχει το orders.merge(products, on=&quot;item&quot;);" data-opts="[&quot;11&quot;, &quot;12&quot;, &quot;9&quot;, &quot;3&quot;]" data-ans="0" data-why="9 + 3 = 12, αλλά το κλειδί item υπάρχει και στους δύο και εμφανίζεται μία φορά: 11."></div>
+    <div class="exercise" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+# 1. Ένωσε το orders με το products πάνω στο item, σε μια μεταβλητή m
+# 2. Φτιάξε τη στήλη profit = (unit_price - unit_cost) * quantity
+# 3. Τύπωσε το συνολικό κέρδος ανά κανάλι (channel)
+" data-check="assert &#x27;merge&#x27; in _src, &#x27;Χρησιμοποίησε merge.&#x27;
+assert &#x27;m&#x27; in dir() and hasattr(m, &#x27;columns&#x27;) and &#x27;profit&#x27; in m.columns, &#x27;Δεν βρίσκω τη στήλη profit στο m.&#x27;
+assert abs(m[&#x27;profit&#x27;].sum() - 8960.6) &lt; 0.01, &#x27;Το συνολικό κέρδος πρέπει να είναι 8960.6. Έλεγξε τον τύπο του profit.&#x27;
+assert &#x27;online&#x27; in _out and &#x27;5376.9&#x27; in _out and &#x27;3583.7&#x27; in _out, &#x27;Τύπωσε το κέρδος ανά κανάλι με groupby(&quot;channel&quot;)[&quot;profit&quot;].sum() (online 5376.9, store 3583.7).&#x27; " data-solution="m = orders.merge(products, on=&quot;item&quot;)
+m[&quot;profit&quot;] = (m[&quot;unit_price&quot;] - m[&quot;unit_cost&quot;]) * m[&quot;quantity&quot;]
+print(m.groupby(&quot;channel&quot;)[&quot;profit&quot;].sum())">
+      <div class="title">Άσκηση 2</div>
+      <p>Ένωσε, υπολόγισε, ομαδοποίησε. Το συνολικό κέρδος πρέπει να βγει 8960.6.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section class="step" data-title="left ή inner">
+    <h2>3. <span class="en">left</span> ή <span class="en">inner</span>: τι γίνεται όταν δεν υπάρχει ταίρι</h2>
+    <p>Στο προηγούμενο βήμα κάθε προϊόν των παραγγελιών υπήρχε στον κατάλογο. Αυτό δεν ισχύει πάντα. Ας πούμε ότι θέλουμε έσοδα ανά <b>περιφέρεια</b> και κάποιος μας δίνει έναν πίνακα με τρεις πόλεις. Τον φτιάχνουμε από λεξικό, όπως στην εβδομάδα 5. Οι παραγγελίες όμως έχουν και Larisa, και τέσσερις γραμμές χωρίς πόλη.</p>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+regions = pd.DataFrame({&quot;city&quot;: [&quot;Athens&quot;, &quot;Thessaloniki&quot;, &quot;Patras&quot;],
+                        &quot;region&quot;: [&quot;Attica&quot;, &quot;Central Macedonia&quot;, &quot;Western Greece&quot;]})
+
+inner = orders.merge(regions, on=&quot;city&quot;)                # how=&quot;inner&quot; είναι η προεπιλογή
+left  = orders.merge(regions, on=&quot;city&quot;, how=&quot;left&quot;)
+
+print(len(orders), len(inner), len(left))
+print(left[&quot;region&quot;].isna().sum())"></div>
+    <p>Το <code>merge</code> χωρίς <code>how</code> κάνει <b>inner</b>: κρατά μόνο τις γραμμές που βρήκαν ταίρι. Επτά παραγγελίες εξαφανίστηκαν, <b>χωρίς κανένα μήνυμα</b>. Με <code>how="left"</code> μένουν όλες οι γραμμές του αριστερού πίνακα, και όπου δεν υπάρχει ταίρι μπαίνει <code>NaN</code>. Δες τη διαφορά, αλλάζοντας το <code>how</code>:</p>
+    <div class="mgviz" data-set="regions" data-how="inner"></div>
+    <p>Πόσο κοστίζει το λάθος; Σύγκρινε τα συνολικά έσοδα στους δύο πίνακες και δες ποιες γραμμές έμειναν χωρίς περιφέρεια:</p>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+regions = pd.DataFrame({&quot;city&quot;: [&quot;Athens&quot;, &quot;Thessaloniki&quot;, &quot;Patras&quot;],
+                        &quot;region&quot;: [&quot;Attica&quot;, &quot;Central Macedonia&quot;, &quot;Western Greece&quot;]})
+
+inner = orders.merge(regions, on=&quot;city&quot;)
+left  = orders.merge(regions, on=&quot;city&quot;, how=&quot;left&quot;)
+
+print(orders[&quot;revenue&quot;].sum(), inner[&quot;revenue&quot;].sum(), left[&quot;revenue&quot;].sum())
+
+# Ποιες παραγγελίες δεν βρήκαν περιφέρεια;
+print(left[left[&quot;region&quot;].isna()][&quot;city&quot;].value_counts(dropna=False))"></div>
+    <p>Με inner «χάθηκαν» 5.707,4 € έσοδα, το 21% του συνόλου, και κάθε ποσοστό που θα υπολόγιζες μετά θα ήταν λάθος. Με left τα βλέπεις και αποφασίζεις εσύ τι θα κάνεις: εδώ τους δίνουμε ένα όνομα με <code>fillna</code>, για να μη τα αγνοήσει το <code>groupby</code>.</p>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+regions = pd.DataFrame({&quot;city&quot;: [&quot;Athens&quot;, &quot;Thessaloniki&quot;, &quot;Patras&quot;],
+                        &quot;region&quot;: [&quot;Attica&quot;, &quot;Central Macedonia&quot;, &quot;Western Greece&quot;]})
+
+left = orders.merge(regions, on=&quot;city&quot;, how=&quot;left&quot;)
+left[&quot;region&quot;] = left[&quot;region&quot;].fillna(&quot;Unknown&quot;)
+
+print(left.groupby(&quot;region&quot;)[&quot;revenue&quot;].sum().sort_values(ascending=False))"></div>
+    <div class="box tip"><b>Ο ΚΑΝΟΝΑΣ</b>Ξεκίνα από τον πίνακα που <b>δεν θέλεις να χάσεις</b> (τις παραγγελίες), γράψε <code>how="left"</code>, και αμέσως μετά μέτρα τα κενά: <code>m["στήλη"].isna().sum()</code>. Αν είναι 0, όλα βρήκαν ταίρι. Αν όχι, ξέρεις πόσα και ποια.</div>
+    <div class="box note"><b>ΚΑΙ ΤΟ TABLET;</b>Το <code>tablet</code> υπάρχει στον κατάλογο αλλά όχι στις παραγγελίες. Ούτε το inner ούτε το left το φέρνουν, γιατί και τα δύο ξεκινούν από τις γραμμές του αριστερού πίνακα. Υπάρχουν και τα <code>how="right"</code> και <code>how="outer"</code>, αλλά στην εργασία δεν θα τα χρειαστείς.</div>
+    <div class="quiz" data-q="Τι θα τυπώσει;" data-code="left = pd.DataFrame({&quot;k&quot;: [&quot;x&quot;, &quot;y&quot;, &quot;z&quot;], &quot;a&quot;: [1, 2, 3]})
+right = pd.DataFrame({&quot;k&quot;: [&quot;x&quot;, &quot;y&quot;], &quot;b&quot;: [10, 20]})
+print(len(left.merge(right, on=&quot;k&quot;)))" data-opts="[&quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;0&quot;]" data-ans="0" data-why="Το inner κρατά μόνο τις γραμμές με ταίρι: x και y. Το z δεν υπάρχει στο right και χάνεται."></div>
+    <div class="quiz" data-q="Τι θα τυπώσει;" data-code="left = pd.DataFrame({&quot;k&quot;: [&quot;x&quot;, &quot;y&quot;, &quot;z&quot;], &quot;a&quot;: [1, 2, 3]})
+right = pd.DataFrame({&quot;k&quot;: [&quot;x&quot;, &quot;y&quot;], &quot;b&quot;: [10, 20]})
+m = left.merge(right, on=&quot;k&quot;, how=&quot;left&quot;)
+print(len(m), m[&quot;b&quot;].isna().sum())" data-opts="[&quot;3 1&quot;, &quot;2 0&quot;, &quot;3 0&quot;, &quot;2 1&quot;]" data-ans="0" data-why="Το left κρατά και τις 3 γραμμές. Η γραμμή z δεν έχει ταίρι, άρα το b της είναι NaN: ένα κενό."></div>
+    <div class="quiz" data-q="Ένωσες τις παραγγελίες με έναν κατάλογο και οι γραμμές έγιναν από 60, 53. Τι συνέβη;" data-opts="[&quot;7 παραγγελίες δεν βρήκαν ταίρι και το inner τις πέταξε&quot;, &quot;Ο κατάλογος είχε 7 διπλές γραμμές&quot;, &quot;Το merge αφαίρεσε τα διπλότυπα&quot;, &quot;Τίποτα, είναι φυσιολογικό&quot;]" data-ans="0" data-why="Λιγότερες γραμμές μετά από merge σημαίνει πάντα γραμμές χωρίς ταίρι. Με how=&quot;left&quot; θα έμεναν και θα τις έβλεπες ως NaN."></div>
+    <div class="exercise" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+regions = pd.DataFrame({&quot;city&quot;: [&quot;Athens&quot;, &quot;Thessaloniki&quot;, &quot;Patras&quot;],
+                        &quot;region&quot;: [&quot;Attica&quot;, &quot;Central Macedonia&quot;, &quot;Western Greece&quot;]})
+# 1. Ένωσε orders και regions πάνω στο city ΧΩΡΙΣ να χαθούν παραγγελίες, σε μια μεταβλητή m
+# 2. Τύπωσε πόσες γραμμές έχει το m
+# 3. Τύπωσε το πλήθος παραγγελιών ανά περιφέρεια, μαζί με τα κενά: value_counts(dropna=False)
+" data-check="assert &#x27;how&#x27; in _src and &#x27;left&#x27; in _src, &#x27;Χρειάζεσαι how=&quot;left&quot; για να μη χαθούν παραγγελίες.&#x27;
+assert &#x27;m&#x27; in dir() and hasattr(m, &#x27;columns&#x27;) and len(m) == 60, &#x27;Το m πρέπει να έχει και τις 60 παραγγελίες.&#x27;
+assert &#x27;60&#x27; in _out, &#x27;Τύπωσε το πλήθος γραμμών του m (60).&#x27;
+assert &#x27;Central Macedonia&#x27; in _out and &#x27;26&#x27; in _out and &#x27;NaN&#x27; in _out, &#x27;Τύπωσε m[&quot;region&quot;].value_counts(dropna=False): Central Macedonia 26, Attica 17, Western Greece 10, NaN 7.&#x27; " data-solution="m = orders.merge(regions, on=&quot;city&quot;, how=&quot;left&quot;)
+print(len(m))
+print(m[&quot;region&quot;].value_counts(dropna=False))">
+      <div class="title">Άσκηση 3</div>
+      <p>Το ίδιο πρόβλημα, από την αρχή: ένωσε χωρίς να χάσεις παραγγελίες και μέτρα τα κενά.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section class="step" data-title="Αλυσίδα &amp; λάθη">
+    <h2>4. Αλυσίδα από <span class="en">merge</span> και τα συνηθισμένα λάθη</h2>
+    <p>Για να φτάσεις από την παραγγελία στη χώρα του προμηθευτή χρειάζονται <b>δύο</b> βήματα: παραγγελία → προϊόν (με το <code>item</code>) → προμηθευτής (με το <code>supplier_id</code>). Το αποτέλεσμα ενός <code>merge</code> είναι DataFrame, άρα γράφεις το δεύτερο αμέσως μετά το πρώτο:</p>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+suppliers = pd.read_csv(&quot;suppliers.csv&quot;)
+
+full = orders.merge(products, on=&quot;item&quot;, how=&quot;left&quot;)
+full = full.merge(suppliers, on=&quot;supplier_id&quot;, how=&quot;left&quot;)
+
+print(orders.shape, &quot;-&gt;&quot;, full.shape)
+print(full[&quot;supplier&quot;].isna().sum())            # 0: όλα βρήκαν ταίρι
+print(full.groupby(&quot;country&quot;)[&quot;revenue&quot;].sum().sort_values(ascending=False))"></div>
+    <p>Αυτό ακριβώς είναι το Α4 της εργασίας: <code>prior</code> → <code>products</code> → <code>aisles</code> → <code>departments</code>, με έλεγχο γραμμών σε κάθε βήμα. Τρία λάθη εμφανίζονται ξανά και ξανά.</p>
+
+    <h3>Λάθος 1: διπλές γραμμές στον κατάλογο</h3>
+    <p>Αν ο κατάλογος έχει το ίδιο κλειδί δύο φορές, κάθε παραγγελία αυτού του προϊόντος ταιριάζει με <b>δύο</b> γραμμές και διπλασιάζεται. Εδώ η «διπλή γραμμή» είναι ενεργή. Δες τι έπαθαν οι γραμμές του mouse, και απενεργοποίησέ τη για σύγκριση:</p>
+    <div class="mgviz" data-set="products" data-how="inner" data-dup="1"></div>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+
+# Ένας &quot;χαλασμένος&quot; κατάλογος: το mouse υπάρχει δύο φορές
+extra = pd.DataFrame({&quot;item&quot;: [&quot;mouse&quot;], &quot;supplier_id&quot;: [3], &quot;unit_cost&quot;: [10.0]})
+bad = pd.concat([products, extra], ignore_index=True)
+
+m = orders.merge(bad, on=&quot;item&quot;)
+print(orders.shape, &quot;-&gt;&quot;, m.shape)            # 60 -&gt; 80: οι 20 παραγγελίες mouse διπλασιάστηκαν
+print(orders[&quot;revenue&quot;].sum(), m[&quot;revenue&quot;].sum())
+
+# Πώς το προλαβαίνεις: έλεγξε το κλειδί του καταλόγου ΠΡΙΝ το merge
+print(bad[&quot;item&quot;].is_unique)
+print(bad[bad[&quot;item&quot;].duplicated(keep=False)])"></div>
+    <p>Τα έσοδα «αυξήθηκαν» κατά 1.671,6 € χωρίς να πουληθεί τίποτα. Το pandas μπορεί να σε προστατέψει: με <code>validate="many_to_one"</code> το merge σταματά με σφάλμα αν το κλειδί του δεξιού πίνακα δεν είναι μοναδικό.</p>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+
+extra = pd.DataFrame({&quot;item&quot;: [&quot;mouse&quot;], &quot;supplier_id&quot;: [3], &quot;unit_cost&quot;: [10.0]})
+bad = pd.concat([products, extra], ignore_index=True)
+
+m = orders.merge(bad, on=&quot;item&quot;, validate=&quot;many_to_one&quot;)   # MergeError"></div>
+
+    <h3>Λάθος 2: το κλειδί έχει άλλο όνομα</h3>
+    <p>Αν η στήλη λέγεται <code>item</code> στον έναν πίνακα και <code>product</code> στον άλλον, το <code>on="item"</code> δίνει <code>KeyError</code>. Λες στο pandas ποια στήλη είναι το κλειδί σε κάθε πλευρά, με <code>left_on</code> και <code>right_on</code>:</p>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+
+catalog = products.rename(columns={&quot;item&quot;: &quot;product&quot;})      # ίδιος κατάλογος, άλλο όνομα στήλης
+
+m = orders.merge(catalog, left_on=&quot;item&quot;, right_on=&quot;product&quot;)
+print(m.shape)
+print(m[[&quot;order_id&quot;, &quot;item&quot;, &quot;product&quot;, &quot;unit_cost&quot;]].head(3))
+
+m = orders.merge(catalog, on=&quot;item&quot;)                         # KeyError: &#x27;item&#x27;"></div>
+
+    <h3>Λάθος 3: δεν αποθήκευσες το αποτέλεσμα</h3>
+    <p>Το <code>merge</code> <b>δεν αλλάζει</b> το <code>orders</code>. Επιστρέφει νέο DataFrame, όπως το <code>sort_values</code> και το φίλτρο. Αν δεν το βάλεις σε μεταβλητή, χάθηκε.</p>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+
+orders.merge(products, on=&quot;item&quot;)       # το αποτέλεσμα δεν πήγε πουθενά
+print(orders.shape)                     # ακόμη 9 στήλες
+
+orders = orders.merge(products, on=&quot;item&quot;)
+print(orders.shape)                     # τώρα 11"></div>
+    <div class="box note"><b>ΤΡΕΙΣ ΕΛΕΓΧΟΙ ΓΙΑ ΚΑΘΕ MERGE</b>(1) Είναι το κλειδί του καταλόγου μοναδικό; <code>products["item"].is_unique</code>. (2) Έμειναν ίδιες οι γραμμές; <code>shape</code> πριν και μετά. (3) Βρήκαν όλες ταίρι; <code>isna().sum()</code> σε μια στήλη που ήρθε από τον κατάλογο.</div>
+    <div class="quiz" data-q="Τι θα τυπώσει;" data-code="left = pd.DataFrame({&quot;k&quot;: [&quot;x&quot;, &quot;x&quot;, &quot;y&quot;], &quot;a&quot;: [1, 2, 3]})
+right = pd.DataFrame({&quot;k&quot;: [&quot;x&quot;, &quot;x&quot;], &quot;b&quot;: [10, 11]})
+print(len(left.merge(right, on=&quot;k&quot;)))" data-opts="[&quot;4&quot;, &quot;3&quot;, &quot;2&quot;, &quot;6&quot;]" data-ans="0" data-why="Το x υπάρχει δύο φορές στο right. Κάθε μία από τις δύο γραμμές x του left ταιριάζει με δύο γραμμές: 2 + 2 = 4. Η γραμμή y δεν έχει ταίρι και χάνεται."></div>
+    <div class="quiz" data-q="Μετά από merge οι γραμμές έγιναν από 60, 80. Ποια είναι η πιθανότερη αιτία;" data-opts="[&quot;Το κλειδί δεν είναι μοναδικό στον δεξιό πίνακα&quot;, &quot;Χρησιμοποίησες how=\&quot;left\&quot;&quot;, &quot;Κάποιες γραμμές δεν βρήκαν ταίρι&quot;, &quot;Το κλειδί έχει NaN&quot;]" data-ans="0" data-why="Περισσότερες γραμμές σημαίνει ότι κάποιες γραμμές βρήκαν πάνω από ένα ταίρι. Το how=&quot;left&quot; δεν προσθέτει γραμμές από μόνο του."></div>
+    <div class="quiz" data-q="Τι θα τυπώσει;" data-code="left = pd.DataFrame({&quot;k&quot;: [&quot;x&quot;, &quot;y&quot;], &quot;a&quot;: [1, 2]})
+right = pd.DataFrame({&quot;k&quot;: [&quot;x&quot;, &quot;y&quot;], &quot;b&quot;: [10, 20]})
+left.merge(right, on=&quot;k&quot;)
+print(left.shape)" data-opts="[&quot;(2, 2)&quot;, &quot;(2, 3)&quot;, &quot;(4, 3)&quot;, &quot;KeyError&quot;]" data-ans="0" data-why="Το merge επιστρέφει νέο DataFrame. Χωρίς ανάθεση (left = ...), το left μένει όπως ήταν: 2 γραμμές, 2 στήλες."></div>
+    <div class="exercise" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+suppliers = pd.read_csv(&quot;suppliers.csv&quot;)
+# 1. Φτιάξε το full: orders -&gt; products (item) -&gt; suppliers (supplier_id), με how=&quot;left&quot;
+# 2. Τύπωσε το full.shape
+# 3. Τύπωσε το πλήθος παραγγελιών ανά προμηθευτή (supplier), από τον μεγαλύτερο στον μικρότερο
+" data-check="assert _src.count(&#x27;merge&#x27;) &gt;= 2, &#x27;Χρειάζονται δύο merge, το ένα μετά το άλλο.&#x27;
+assert &#x27;full&#x27; in dir() and hasattr(full, &#x27;columns&#x27;) and full.shape == (60, 13), &#x27;Το full πρέπει να έχει shape (60, 13).&#x27;
+assert &#x27;(60, 13)&#x27; in _out, &#x27;Τύπωσε το full.shape.&#x27;
+assert &#x27;Helios Devices&#x27; in _out and &#x27;37&#x27; in _out and &#x27;18&#x27; in _out, &#x27;Τύπωσε το πλήθος ανά supplier (Helios Devices 37, Nordtek 18, Kappa Vision 5).&#x27;
+assert _out.index(&#x27;Helios Devices&#x27;) &lt; _out.index(&#x27;Nordtek&#x27;) &lt; _out.index(&#x27;Kappa Vision&#x27;), &#x27;Ταξινόμησε από τον μεγαλύτερο στον μικρότερο.&#x27; " data-solution="full = orders.merge(products, on=&quot;item&quot;, how=&quot;left&quot;).merge(suppliers, on=&quot;supplier_id&quot;, how=&quot;left&quot;)
+print(full.shape)
+print(full[&quot;supplier&quot;].value_counts())">
+      <div class="title">Άσκηση 4</div>
+      <p>Η αλυσίδα μόνος σου: από την παραγγελία ως τον προμηθευτή, με έλεγχο.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section class="step" data-title="bar &amp; barh">
+    <h2>5. Το πρώτο γράφημα: <span class="en">bar</span> και <span class="en">barh</span></h2>
+    <p>Ένας πίνακας με αριθμούς απαντά στην ερώτηση. Ένα γράφημα την κάνει <b>ορατή</b> σε κάποιον που δεν θα διαβάσει τον πίνακα. Η βιβλιοθήκη είναι η <b>Matplotlib</b>, και το pandas ξέρει να τη χρησιμοποιεί: κάθε Series έχει μια μέθοδο <code>.plot()</code>. Το αποτέλεσμα ενός <code>groupby</code> είναι ήδη έτοιμο για γράφημα: το <b>ευρετήριο</b> (οι ομάδες) γίνεται ο άξονας x, οι <b>τιμές</b> γίνονται το ύψος των ράβδων.</p>
+    <div class="runner" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+
+by_city = orders.groupby(&quot;city&quot;)[&quot;revenue&quot;].sum()
+print(by_city)
+
+by_city.plot(kind=&quot;bar&quot;)
+plt.show()"></div>
+    <p>Δύο νέες γραμμές: <code>import matplotlib.pyplot as plt</code> στην αρχή (το <code>plt</code> είναι σύμβαση, όπως το <code>pd</code>) και <code>plt.show()</code> στο τέλος, που λέει «το γράφημα τελείωσε, δείξ' το». Το γράφημα είναι σωστό αλλά όχι καλό: οι πόλεις είναι με αλφαβητική σειρά και τα ονόματα γυρισμένα. Η σειρά διορθώνεται <b>πριν</b> το γράφημα, με <code>sort_values</code>, και η κλίση με <code>rot=0</code>:</p>
+    <div class="runner" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+
+by_city = orders.groupby(&quot;city&quot;)[&quot;revenue&quot;].sum().sort_values(ascending=False)
+
+by_city.plot(kind=&quot;bar&quot;, rot=0)
+plt.show()"></div>
+    <p>Όταν οι κατηγορίες είναι πολλές ή έχουν μεγάλα ονόματα (σκέψου τα ονόματα προϊόντων του Instacart), γύρνα το γράφημα: <code>kind="barh"</code>. Προσοχή σε μια λεπτομέρεια: το barh σχεδιάζει την <b>πρώτη</b> γραμμή <b>κάτω</b>. Για να είναι ο μεγαλύτερος πάνω, ταξινόμησε από τον μικρότερο στον μεγαλύτερο.</p>
+    <div class="runner" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+
+by_item = orders.groupby(&quot;item&quot;)[&quot;revenue&quot;].sum().sort_values()     # αύξουσα: ο μεγαλύτερος θα βγει πάνω
+print(by_item)
+
+by_item.plot(kind=&quot;barh&quot;)
+plt.show()"></div>
+    <p>Για «top 10» σε μεγάλα δεδομένα το μοτίβο είναι πάντα το ίδιο: μέτρησε, κράτα τους πρώτους, γύρνα τη σειρά, σχεδίασε. Στο Α5 της εργασίας: <code>counts.head(10).sort_values().plot(kind="barh")</code>.</p>
+    <div class="box tip"><b>ΠΡΩΤΑ Ο ΠΙΝΑΚΑΣ, ΜΕΤΑ ΤΟ ΓΡΑΦΗΜΑ</b>Το γράφημα δεν υπολογίζει τίποτα. Σχεδιάζει ό,τι του δώσεις. Γι' αυτό: (1) <code>groupby</code> ή <code>value_counts</code> για να φτιάξεις τον μικρό πίνακα, (2) <code>print</code> για να δεις ότι είναι σωστός, (3) <code>.plot()</code>. Αν δώσεις στο bar τις 60 γραμμές αντί για τις 4 ομάδες, θα πάρεις 60 ράβδους.</div>
+    <div class="box note"><b>ΔΥΟ ΓΡΑΦΗΜΑΤΑ ΣΤΟ ΙΔΙΟ ΚΕΛΙ</b>Κάθε <code>plt.show()</code> κλείνει ένα γράφημα. Αν σχεδιάσεις δύο φορές χωρίς <code>plt.show()</code> ανάμεσα, οι ράβδοι του δεύτερου πέφτουν <b>πάνω</b> στο πρώτο. Ένα γράφημα, ένα <code>plt.show()</code>.</div>
+    <div class="quiz" data-q="Στο s.plot(kind=&quot;bar&quot;), τι μπαίνει στον άξονα x;" data-opts="[&quot;Το ευρετήριο (index) της Series&quot;, &quot;Οι τιμές της Series&quot;, &quot;Οι αριθμοί 0, 1, 2, ...&quot;, &quot;Το όνομα της στήλης&quot;]" data-ans="0" data-why="Το ευρετήριο γίνεται οι ετικέτες του x και οι τιμές το ύψος των ράβδων. Μετά από groupby, ευρετήριο είναι οι ομάδες."></div>
+    <div class="quiz" data-q="Θέλεις barh με τη μεγαλύτερη ράβδο ΠΑΝΩ. Τι γράφεις πριν το .plot(kind=&quot;barh&quot;);" data-opts="[&quot;.sort_values()&quot;, &quot;.sort_values(ascending=False)&quot;, &quot;.sort_index()&quot;, &quot;.head()&quot;]" data-ans="0" data-why="Το barh βάζει την πρώτη γραμμή κάτω και την τελευταία πάνω. Με αύξουσα ταξινόμηση, τελευταία είναι η μεγαλύτερη."></div>
+    <div class="quiz" data-q="Πόσες ράβδους θα έχει το γράφημα orders[&quot;channel&quot;].value_counts().plot(kind=&quot;bar&quot;);" data-opts="[&quot;2&quot;, &quot;60&quot;, &quot;1&quot;, &quot;36&quot;]" data-ans="0" data-why="Το value_counts δίνει μία γραμμή ανά κανάλι: online και store. Δύο γραμμές, δύο ράβδοι."></div>
+    <div class="exercise" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+# Σχεδίασε ραβδόγραμμα (bar) με το ΠΛΗΘΟΣ παραγγελιών ανά προϊόν (item),
+# από το προϊόν με τις περισσότερες στο προϊόν με τις λιγότερες.
+# Μην ξεχάσεις το plt.show()
+" data-check="assert len(_figs) &gt;= 1, &#x27;Δεν βλέπω γράφημα. Χρειάζεσαι .plot(kind=&quot;bar&quot;) και plt.show().&#x27;
+f = _figs[-1]
+assert f[&#x27;n_bars&#x27;] == 5, &#x27;Το γράφημα πρέπει να έχει 5 ράβδους, μία ανά προϊόν. Έχει &#x27; + str(f[&#x27;n_bars&#x27;]) + &#x27;. Μέτρησες πρώτα με value_counts ή groupby;&#x27;
+assert sorted(f[&#x27;heights&#x27;]) == [5, 9, 9, 17, 20], &#x27;Τα ύψη πρέπει να είναι το πλήθος παραγγελιών: 20, 17, 9, 9, 5.&#x27;
+assert f[&#x27;heights&#x27;] == sorted(f[&#x27;heights&#x27;], reverse=True), &#x27;Ταξινόμησε από το μεγαλύτερο στο μικρότερο πριν το plot.&#x27; " data-solution="counts = orders[&quot;item&quot;].value_counts()      # είναι ήδη ταξινομημένο, φθίνουσα
+counts.plot(kind=&quot;bar&quot;, rot=0)
+plt.show()">
+      <div class="title">Άσκηση 5</div>
+      <p>Ένα ραβδόγραμμα από την αρχή. Ο έλεγχος κοιτά το ίδιο το γράφημα: πόσες ράβδους έχει και τι ύψος.</p>
+    </div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section class="step" data-title="hist &amp; line">
+    <h2>6. Κατανομή και χρόνος: <span class="en">hist</span> και <span class="en">line</span></h2>
+    <p>Το ραβδόγραμμα συγκρίνει <b>κατηγορίες</b>. Δύο άλλες ερωτήσεις θέλουν άλλο γράφημα.</p>
+    <h3>«Πώς κατανέμονται οι τιμές;» → ιστόγραμμα</h3>
+    <p>Πόσα ευρώ είναι μια τυπική παραγγελία; Ο μέσος όρος λέει 447,9 €, η διάμεσος 225 €. Η διαφορά σημαίνει ότι κάτι συμβαίνει στην κατανομή, και το <b>ιστόγραμμα</b> <span class="en">(histogram)</span> το δείχνει: χωρίζει το εύρος των τιμών σε διαστήματα <span class="en">(bins)</span> και μετρά πόσες παραγγελίες πέφτουν στο καθένα.</p>
+    <div class="runner" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+
+print(orders[&quot;revenue&quot;].describe())
+
+orders[&quot;revenue&quot;].plot(kind=&quot;hist&quot;, bins=10)
+plt.show()"></div>
+    <p>Οι περισσότερες παραγγελίες είναι κάτω από 300 €, και λίγες μεγάλες (laptop) τραβούν τον μέσο όρο προς τα πάνω. Αυτή η μορφή, με μακριά «ουρά» δεξιά, είναι ο κανόνας στα επιχειρηματικά δεδομένα: θα τη δεις στο μέγεθος καλαθιού και στις παραγγελίες ανά πελάτη του Instacart.</p>
+    <div class="box note"><b>HIST ΧΩΡΙΣ GROUPBY</b>Το bar θέλει πρώτα συγκεντρωτικό πίνακα (μία γραμμή ανά κατηγορία). Το hist παίρνει την <b>αρχική στήλη</b>, με όλες τις τιμές, και κάνει μόνο του το μέτρημα. Το <code>bins</code> ορίζει πόσα διαστήματα: λίγα κρύβουν το σχήμα, πολλά το κάνουν θόρυβο. Δοκίμασε 5, 10 και 30 στο παραπάνω παράδειγμα.</div>
+    <h3>«Πώς αλλάζει στον χρόνο;» → γραμμή</h3>
+    <p>Όταν ο άξονας x έχει <b>σειρά</b> (μήνες, ημέρες, ώρες), η γραμμή δείχνει την πορεία. Ο μήνας βγαίνει από την ημερομηνία όπως στις εβδομάδες 7 και 8.</p>
+    <div class="runner" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+
+orders[&quot;date&quot;] = pd.to_datetime(orders[&quot;date&quot;])
+orders[&quot;month&quot;] = orders[&quot;date&quot;].dt.month
+
+by_month = orders.groupby(&quot;month&quot;)[&quot;revenue&quot;].sum()
+print(by_month)
+
+by_month.plot(kind=&quot;line&quot;, marker=&quot;o&quot;)
+plt.show()"></div>
+    <p>Δύο κορυφές, τον Ιούνιο και τον Σεπτέμβριο, και ένας Απρίλιος σχεδόν άδειος. Εδώ <b>δεν</b> ταξινομούμε κατά τιμή: οι μήνες έχουν τη δική τους σειρά, και το <code>groupby</code> την κρατά.</p>
+    <table class="t">
+      <tr><th>Η ερώτηση</th><th>Το γράφημα</th><th>Τι του δίνεις</th><th>Στην εργασία</th></tr>
+      <tr><td>Σύγκριση κατηγοριών</td><td class="m">kind="bar"</td><td>groupby ή value_counts</td><td>Α2: παραγγελίες ανά ημέρα και ώρα</td></tr>
+      <tr><td>Κατάταξη, top N</td><td class="m">kind="barh"</td><td>ταξινομημένο, head(10)</td><td>Α5: δημοφιλέστερα προϊόντα</td></tr>
+      <tr><td>Κατανομή αριθμών</td><td class="m">kind="hist"</td><td>την αρχική στήλη</td><td>Α3: ημέρες από την προηγούμενη παραγγελία</td></tr>
+      <tr><td>Εξέλιξη στον χρόνο</td><td class="m">kind="line"</td><td>groupby σε χρόνο</td><td>Μέρος Β, ανάλογα με το θέμα</td></tr>
+    </table>
+    <div class="quiz" data-q="Θέλεις να δείξεις πόσα προϊόντα έχει συνήθως ένα καλάθι (μία τιμή ανά παραγγελία). Ποιο γράφημα;" data-opts="[&quot;Ιστόγραμμα (hist)&quot;, &quot;Γραμμή (line)&quot;, &quot;Ραβδόγραμμα ανά παραγγελία (bar)&quot;, &quot;Κανένα, μόνο ο μέσος όρος&quot;]" data-ans="0" data-why="Η ερώτηση είναι για την κατανομή μιας αριθμητικής στήλης. Ο μέσος όρος μόνος του κρύβει το σχήμα."></div>
+    <div class="quiz" data-q="Πότε ΔΕΝ ταιριάζει γράφημα γραμμής;" data-opts="[&quot;Έσοδα ανά πόλη&quot;, &quot;Έσοδα ανά μήνα&quot;, &quot;Παραγγελίες ανά ώρα της ημέρας&quot;, &quot;Πελάτες ανά έτος&quot;]" data-ans="0" data-why="Η γραμμή ενώνει διαδοχικά σημεία και υπονοεί σειρά. Οι πόλεις δεν έχουν σειρά: η γραμμή από την Αθήνα στη Λάρισα δεν σημαίνει τίποτα."></div>
+    <div class="quiz" data-q="Τι δίνεις στο kind=&quot;hist&quot;;" data-opts="[&quot;Μια αριθμητική στήλη όπως είναι, π.χ. orders[\&quot;quantity\&quot;]&quot;, &quot;Το αποτέλεσμα ενός groupby&quot;, &quot;Μια στήλη κειμένου, π.χ. orders[\&quot;city\&quot;]&quot;, &quot;Ολόκληρο το DataFrame&quot;]" data-ans="0" data-why="Το ιστόγραμμα μετρά μόνο του πόσες τιμές πέφτουν σε κάθε διάστημα. Δεν χρειάζεται groupby."></div>
+    <div class="exercise" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+orders[&quot;date&quot;] = pd.to_datetime(orders[&quot;date&quot;])
+orders[&quot;month&quot;] = orders[&quot;date&quot;].dt.month
+# Σχεδίασε γράφημα γραμμής (line) με το ΠΛΗΘΟΣ παραγγελιών ανά μήνα
+" data-check="assert len(_figs) &gt;= 1, &#x27;Δεν βλέπω γράφημα. Χρειάζεσαι .plot(kind=&quot;line&quot;) και plt.show().&#x27;
+f = _figs[-1]
+assert f[&#x27;n_lines&#x27;] &gt;= 1, &#x27;Το γράφημα πρέπει να είναι γραμμή: kind=&quot;line&quot;.&#x27;
+assert [round(v) for v in f[&#x27;line_y&#x27;][0]] == [5, 4, 4, 1, 9, 7, 4, 7, 8, 5, 3, 3], &#x27;Η γραμμή πρέπει να έχει 12 σημεία, το πλήθος παραγγελιών κάθε μήνα: groupby(&quot;month&quot;).size().&#x27; " data-solution="by_month = orders.groupby(&quot;month&quot;).size()
+by_month.plot(kind=&quot;line&quot;, marker=&quot;o&quot;)
+plt.show()">
+      <div class="title">Άσκηση 6</div>
+      <p>Μια γραμμή στον χρόνο. Αυτή τη φορά όχι έσοδα αλλά πλήθος παραγγελιών.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7 ============ -->
+  <section class="step" data-title="Γράφημα που διαβάζεται">
+    <h2>7. Ένα γράφημα που διαβάζεται</h2>
+    <p>Το γράφημα της εργασίας σας θα προβληθεί για δέκα δευτερόλεπτα σε έναν τοίχο. Όποιος το δει πρέπει να καταλάβει <b>τι</b> δείχνει, <b>σε τι μονάδες</b> και <b>ποιο είναι το μήνυμα</b>, χωρίς να ρωτήσει. Δες το ίδιο γράφημα πριν και μετά:</p>
+    <div class="runner" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+
+by_city = orders.groupby(&quot;city&quot;)[&quot;revenue&quot;].sum()
+
+# ΠΡΙΝ: σωστό, αλλά δεν λέει τίποτα σε όποιον δεν έγραψε τον κώδικα
+by_city.plot(kind=&quot;bar&quot;)
+plt.show()
+
+# ΜΕΤΑ: ταξινομημένο, με τίτλο και άξονες
+by_city.sort_values(ascending=False).plot(kind=&quot;bar&quot;, rot=0, figsize=(7, 4), color=&quot;#1B2F6B&quot;)
+plt.title(&quot;Έσοδα ανά πόλη, 2025&quot;)
+plt.xlabel(&quot;Πόλη&quot;)
+plt.ylabel(&quot;Έσοδα (€)&quot;)
+plt.show()"></div>
+    <table class="t">
+      <tr><th>Εντολή</th><th>Τι κάνει</th></tr>
+      <tr><td>plt.title("...")</td><td>Τίτλος: τι μετράμε, ανά τι, πότε</td></tr>
+      <tr><td>plt.xlabel("..."), plt.ylabel("...")</td><td>Ετικέτες αξόνων, με τη μονάδα (€, πλήθος, %)</td></tr>
+      <tr><td>rot=0</td><td>Ίσιες ετικέτες στον x (μέσα στο plot)</td></tr>
+      <tr><td>figsize=(7, 4)</td><td>Πλάτος και ύψος σε ίντσες (μέσα στο plot)</td></tr>
+      <tr><td>color="#1B2F6B"</td><td>Ένα χρώμα για όλες τις ράβδους. Χρώμα αλλάζεις μόνο αν σημαίνει κάτι</td></tr>
+      <tr><td>plt.show()</td><td>Τέλος γραφήματος. Ό,τι αφορά το γράφημα γράφεται πριν από αυτό</td></tr>
+    </table>
+    <p>Και κάτω από κάθε γράφημα, σε κελί Markdown, <b>μία πρόταση με ένα νούμερο</b>: «Η Θεσσαλονίκη φέρνει 10.369 €, όσα σχεδόν η Αθήνα και η Πάτρα μαζί». Το γράφημα δείχνει, η πρόταση λέει τι να κοιτάξει κανείς. Έτσι βαθμολογείται και στη ρουμπρίκα της εργασίας.</p>
+    <h3>Τρία γραφήματα που δεν θέλουμε να δούμε</h3>
+    <div class="runner" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+
+# 1. Γράφημα χωρίς συγκεντρωτικό: 60 ράβδοι, μία ανά παραγγελία
+orders[&quot;revenue&quot;].plot(kind=&quot;bar&quot;)
+plt.show()
+
+# 2. Γραμμή πάνω σε κατηγορίες χωρίς σειρά
+orders.groupby(&quot;city&quot;)[&quot;revenue&quot;].sum().plot(kind=&quot;line&quot;)
+plt.show()
+
+# 3. Δύο γραφήματα χωρίς plt.show() ανάμεσα: το ένα πάνω στο άλλο
+orders.groupby(&quot;city&quot;)[&quot;revenue&quot;].sum().plot(kind=&quot;bar&quot;)
+orders.groupby(&quot;channel&quot;)[&quot;revenue&quot;].sum().plot(kind=&quot;bar&quot;)
+plt.show()"></div>
+    <div class="box tip"><b>ΛΙΣΤΑ ΕΛΕΓΧΟΥ ΓΙΑ ΚΑΘΕ ΓΡΑΦΗΜΑ</b>(1) Έχει τίτλο που λέει τι δείχνει. (2) Οι άξονες έχουν όνομα και μονάδα. (3) Είναι ταξινομημένο, εκτός αν ο x έχει φυσική σειρά (μήνες, ώρες). (4) Ο τύπος ταιριάζει με την ερώτηση. (5) Ακολουθεί μία πρόταση με το εύρημα.</div>
+    <div class="quiz" data-q="Πού γράφεις το plt.title(&quot;...&quot;);" data-opts="[&quot;Μετά το .plot() και πριν το plt.show()&quot;, &quot;Μετά το plt.show()&quot;, &quot;Πριν το .plot()&quot;, &quot;Δεν έχει σημασία&quot;]" data-ans="0" data-why="Το plot φτιάχνει το γράφημα, ο τίτλος προστίθεται σε αυτό, και το show το κλείνει. Μετά το show είναι αργά: ο τίτλος θα πήγαινε σε νέο, άδειο γράφημα."></div>
+    <div class="quiz" data-q="Ποιος τίτλος είναι ο καλύτερος για ραβδόγραμμα εσόδων ανά κανάλι;" data-opts="[&quot;Έσοδα ανά κανάλι πώλησης, 2025 (€)&quot;, &quot;Γράφημα 1&quot;, &quot;revenue by channel groupby&quot;, &quot;Ραβδόγραμμα&quot;]" data-ans="0" data-why="Ο τίτλος λέει τι μετράμε, ανά τι, πότε και σε ποια μονάδα. Όχι τον τύπο του γραφήματος ούτε τον κώδικα."></div>
+    <div class="quiz" data-q="Σε ποιο γράφημα ΔΕΝ ταξινομείς κατά τιμή;" data-opts="[&quot;Παραγγελίες ανά ώρα της ημέρας&quot;, &quot;Έσοδα ανά πόλη&quot;, &quot;Top 10 προϊόντα&quot;, &quot;Κέρδος ανά προμηθευτή&quot;]" data-ans="0" data-why="Οι ώρες έχουν φυσική σειρά (0 έως 23). Αν τις ταξινομήσεις κατά τιμή, χάνεται το σχήμα της ημέρας."></div>
+    <div class="exercise" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+# Σχεδίασε ραβδόγραμμα με τα ΕΣΟΔΑ ανά κατηγορία (category):
+# - ταξινομημένο από τη μεγαλύτερη στη μικρότερη
+# - με τίτλο, ετικέτα στον άξονα x και ετικέτα στον άξονα y
+" data-check="assert len(_figs) &gt;= 1, &#x27;Δεν βλέπω γράφημα. Χρειάζεσαι .plot(kind=&quot;bar&quot;) και plt.show().&#x27;
+f = _figs[-1]
+assert f[&#x27;n_bars&#x27;] == 3, &#x27;Το γράφημα πρέπει να έχει 3 ράβδους, μία ανά κατηγορία. Έχει &#x27; + str(f[&#x27;n_bars&#x27;]) + &#x27;.&#x27;
+assert f[&#x27;heights&#x27;] == [14384.0, 7010.6, 5478.0], &#x27;Τα ύψη πρέπει να είναι τα έσοδα, φθίνουσα: 14384.0, 7010.6, 5478.0. Έβαλες sort_values(ascending=False);&#x27;
+assert f[&#x27;title&#x27;].strip(), &#x27;Λείπει ο τίτλος: plt.title(&quot;...&quot;) πριν το plt.show().&#x27;
+assert f[&#x27;xlabel&#x27;].strip() and f[&#x27;ylabel&#x27;].strip(), &#x27;Λείπει ετικέτα άξονα: plt.xlabel(&quot;...&quot;) και plt.ylabel(&quot;...&quot;).&#x27; " data-solution="by_cat = orders.groupby(&quot;category&quot;)[&quot;revenue&quot;].sum().sort_values(ascending=False)
+by_cat.plot(kind=&quot;bar&quot;, rot=0)
+plt.title(&quot;Έσοδα ανά κατηγορία, 2025&quot;)
+plt.xlabel(&quot;Κατηγορία&quot;)
+plt.ylabel(&quot;Έσοδα (€)&quot;)
+plt.show()">
+      <div class="title">Άσκηση 7</div>
+      <p>Ένα πλήρες γράφημα, όπως θα το παραδώσεις στην εργασία. Ο έλεγχος κοιτά ράβδους, σειρά, τίτλο και άξονες.</p>
+    </div>
+  </section>
+
+  <!-- ============ 8 ============ -->
+  <section class="step" data-title="Μίνι case">
+    <h2>8. Μίνι case: από τα αρχεία στο γράφημα</h2>
+    <p>Η διοίκηση ρωτά: <b>«Με ποιον προμηθευτή βγάζουμε τα περισσότερα χρήματα;»</b> Η απάντηση δεν υπάρχει σε κανένα αρχείο. Χρειάζονται και τα τρία, και η σειρά είναι πάντα η ίδια: <b>ένωσε → ομαδοποίησε → σχεδίασε</b>. Τρία κελιά, όπως θα τα έγραφες στο Kaggle.</p>
+    <h3>Κελί 1: ένωσε και έλεγξε</h3>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+suppliers = pd.read_csv(&quot;suppliers.csv&quot;)
+
+full = orders.merge(products, on=&quot;item&quot;, how=&quot;left&quot;).merge(suppliers, on=&quot;supplier_id&quot;, how=&quot;left&quot;)
+full[&quot;profit&quot;] = (full[&quot;unit_price&quot;] - full[&quot;unit_cost&quot;]) * full[&quot;quantity&quot;]
+
+print(orders.shape, &quot;-&gt;&quot;, full.shape)                          # ίδιες γραμμές;
+print(full[&quot;supplier&quot;].isna().sum())                           # όλα βρήκαν ταίρι;
+print(round(full[&quot;revenue&quot;].sum(), 1), round(full[&quot;profit&quot;].sum(), 1))"></div>
+    <h3>Κελί 2: ομαδοποίησε</h3>
+    <div class="runner" data-code="import pandas as pd
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+suppliers = pd.read_csv(&quot;suppliers.csv&quot;)
+
+full = orders.merge(products, on=&quot;item&quot;, how=&quot;left&quot;).merge(suppliers, on=&quot;supplier_id&quot;, how=&quot;left&quot;)
+full[&quot;profit&quot;] = (full[&quot;unit_price&quot;] - full[&quot;unit_cost&quot;]) * full[&quot;quantity&quot;]
+
+by_sup = full.groupby(&quot;supplier&quot;)[[&quot;revenue&quot;, &quot;profit&quot;]].sum()
+by_sup[&quot;margin&quot;] = (by_sup[&quot;profit&quot;] / by_sup[&quot;revenue&quot;]).round(3)
+print(by_sup.sort_values(&quot;profit&quot;, ascending=False))"></div>
+    <h3>Κελί 3: σχεδίασε</h3>
+    <div class="runner" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+suppliers = pd.read_csv(&quot;suppliers.csv&quot;)
+
+full = orders.merge(products, on=&quot;item&quot;, how=&quot;left&quot;).merge(suppliers, on=&quot;supplier_id&quot;, how=&quot;left&quot;)
+full[&quot;profit&quot;] = (full[&quot;unit_price&quot;] - full[&quot;unit_cost&quot;]) * full[&quot;quantity&quot;]
+
+by_sup = full.groupby(&quot;supplier&quot;)[&quot;profit&quot;].sum().sort_values()
+by_sup.plot(kind=&quot;barh&quot;, figsize=(7, 3), color=&quot;#1B2F6B&quot;)
+plt.title(&quot;Κέρδος ανά προμηθευτή, 2025&quot;)
+plt.xlabel(&quot;Κέρδος (€)&quot;)
+plt.ylabel(&quot;&quot;)
+plt.show()"></div>
+    <div class="box note"><b>ΤΟ ΕΥΡΗΜΑ, ΣΕ ΔΥΟ ΠΡΟΤΑΣΕΙΣ</b>Η Nordtek φέρνει το 74% των εσόδων (19.862 €) και το 61% του κέρδους (5.502 €), με περιθώριο 28%. Οι άλλοι δύο προμηθευτές κρατούν σχεδόν 50 λεπτά κέρδος σε κάθε ευρώ, άρα ένα επιπλέον ευρώ πωλήσεων σε αξεσουάρ αφήνει σχεδόν διπλάσιο κέρδος από ένα ευρώ σε laptop και οθόνες.</div>
+    <p>Αυτή είναι η δομή κάθε ερωτήματος της εργασίας: ένα ερώτημα, λίγος κώδικας, ένας πίνακας ή γράφημα, μία πρόταση.</p>
+    <table class="t">
+      <tr><th>Στην εργασία</th><th>Χρειάζεσαι από σήμερα</th></tr>
+      <tr><td>Α2. Πότε παραγγέλνουν;</td><td>Βήμα 5: bar από value_counts ή groupby, <b>χωρίς</b> ταξινόμηση κατά τιμή (ημέρες, ώρες)</td></tr>
+      <tr><td>Α3. Πόσο συχνά;</td><td>Βήμα 6: hist σε αριθμητική στήλη</td></tr>
+      <tr><td>Α4. Ένωσε τους πίνακες</td><td>Βήματα 2 έως 4: merge σε αλυσίδα, shape πριν και μετά</td></tr>
+      <tr><td>Α5. Δημοφιλέστερα προϊόντα</td><td>Βήμα 5: head(10), sort_values, barh</td></tr>
+      <tr><td>Κάθε γράφημα</td><td>Βήμα 7: τίτλος, άξονες, μία πρόταση</td></tr>
+    </table>
+    <div class="exercise" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+# 1. Ένωσε orders και products (how=&quot;left&quot;) και φτιάξε τη στήλη profit
+# 2. Υπολόγισε το συνολικό κέρδος ανά προϊόν (item)
+# 3. Σχεδίασε το σε barh, με το πιο κερδοφόρο προϊόν ΠΑΝΩ και με τίτλο
+" data-check="assert &#x27;merge&#x27; in _src, &#x27;Ξεκίνα με merge: το κόστος είναι στο products.&#x27;
+assert len(_figs) &gt;= 1, &#x27;Δεν βλέπω γράφημα. Χρειάζεσαι .plot(kind=&quot;barh&quot;) και plt.show().&#x27;
+f = _figs[-1]
+assert f[&#x27;n_bars&#x27;] == 5, &#x27;Το γράφημα πρέπει να έχει 5 ράβδους, μία ανά προϊόν. Έχει &#x27; + str(f[&#x27;n_bars&#x27;]) + &#x27;.&#x27;
+assert all(abs(h - 0.5) &lt; 0.01 for h in f[&#x27;heights&#x27;]), &#x27;Θέλουμε οριζόντιες ράβδους: kind=&quot;barh&quot;.&#x27;
+assert f[&#x27;widths&#x27;] == [899.0, 999.6, 1518.0, 1560.0, 3984.0], &#x27;Τα μήκη πρέπει να είναι το κέρδος ανά προϊόν σε αύξουσα σειρά (899.0, 999.6, 1518.0, 1560.0, 3984.0), ώστε το laptop να βγει πάνω.&#x27;
+assert f[&#x27;title&#x27;].strip(), &#x27;Λείπει ο τίτλος: plt.title(&quot;...&quot;) πριν το plt.show().&#x27; " data-solution="m = orders.merge(products, on=&quot;item&quot;, how=&quot;left&quot;)
+m[&quot;profit&quot;] = (m[&quot;unit_price&quot;] - m[&quot;unit_cost&quot;]) * m[&quot;quantity&quot;]
+
+by_item = m.groupby(&quot;item&quot;)[&quot;profit&quot;].sum().sort_values()
+by_item.plot(kind=&quot;barh&quot;)
+plt.title(&quot;Κέρδος ανά προϊόν, 2025&quot;)
+plt.xlabel(&quot;Κέρδος (€)&quot;)
+plt.show()">
+      <div class="title">Άσκηση 8</div>
+      <p>Η ίδια διαδρομή για άλλη ερώτηση: «Ποιο προϊόν φέρνει το περισσότερο κέρδος;» Ένωσε, υπολόγισε, ομαδοποίησε, σχεδίασε.</p>
+    </div>
+  </section>
+
+  <!-- ============ 9 ============ -->
+  <section class="step" data-title="Τελικό κουίζ">
+    <h2>9. Τελικό κουίζ</h2>
+    <p>Δώδεκα ερωτήσεις από όλη την ενότητα. Σκέψου πρώτα, μετά απάντησε. Αν αμφιβάλλεις, άνοιξε το παράθυρο κώδικα στο τέλος και δοκίμασέ το.</p>
+    <div class="quiz" data-q="1. Τι θα τυπώσει;" data-code="left = pd.DataFrame({&quot;k&quot;: [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;a&quot;], &quot;v&quot;: [1, 2, 3, 4]})
+right = pd.DataFrame({&quot;k&quot;: [&quot;a&quot;, &quot;b&quot;], &quot;w&quot;: [10, 20]})
+print(len(left.merge(right, on=&quot;k&quot;)))" data-opts="[&quot;3&quot;, &quot;4&quot;, &quot;2&quot;, &quot;6&quot;]" data-ans="0" data-why="Inner: οι δύο γραμμές a και η γραμμή b βρίσκουν ταίρι. Η c χάνεται. 3 γραμμές."></div>
+    <div class="quiz" data-q="2. Τι θα τυπώσει;" data-code="left = pd.DataFrame({&quot;k&quot;: [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;a&quot;], &quot;v&quot;: [1, 2, 3, 4]})
+right = pd.DataFrame({&quot;k&quot;: [&quot;a&quot;, &quot;b&quot;], &quot;w&quot;: [10, 20]})
+m = left.merge(right, on=&quot;k&quot;, how=&quot;left&quot;)
+print(len(m), m[&quot;w&quot;].isna().sum())" data-opts="[&quot;4 1&quot;, &quot;3 0&quot;, &quot;4 0&quot;, &quot;3 1&quot;]" data-ans="0" data-why="Left: μένουν και οι 4 γραμμές. Η c δεν έχει ταίρι, άρα ένα NaN στο w."></div>
+    <div class="quiz" data-q="3. Τι θα τυπώσει;" data-code="left = pd.DataFrame({&quot;k&quot;: [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;a&quot;], &quot;v&quot;: [1, 2, 3, 4]})
+right = pd.DataFrame({&quot;k&quot;: [&quot;a&quot;, &quot;b&quot;], &quot;w&quot;: [10, 20]})
+print(left.merge(right, on=&quot;k&quot;).columns.tolist())" data-opts="[&quot;[&#x27;k&#x27;, &#x27;v&#x27;, &#x27;w&#x27;]&quot;, &quot;[&#x27;k&#x27;, &#x27;v&#x27;, &#x27;k&#x27;, &#x27;w&#x27;]&quot;, &quot;[&#x27;v&#x27;, &#x27;w&#x27;]&quot;, &quot;[&#x27;k&#x27;, &#x27;w&#x27;]&quot;]" data-ans="0" data-why="Οι στήλες του αριστερού, μετά οι νέες του δεξιού. Το κλειδί k εμφανίζεται μία φορά."></div>
+    <div class="quiz" data-q="4. Τι θα τυπώσει;" data-code="left = pd.DataFrame({&quot;k&quot;: [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;a&quot;], &quot;v&quot;: [1, 2, 3, 4]})
+right = pd.DataFrame({&quot;k&quot;: [&quot;a&quot;, &quot;b&quot;], &quot;w&quot;: [10, 20]})
+m = left.merge(right, on=&quot;k&quot;)
+m[&quot;x&quot;] = m[&quot;v&quot;] * m[&quot;w&quot;]
+print(m.groupby(&quot;k&quot;)[&quot;x&quot;].sum()[&quot;a&quot;])" data-opts="[&quot;50&quot;, &quot;30&quot;, &quot;10&quot;, &quot;70&quot;]" data-ans="0" data-why="Οι δύο γραμμές a έχουν v 1 και 4 και παίρνουν w = 10, άρα x = 10 και 40. Το άθροισμα για την ομάδα a: 50."></div>
+    <div class="quiz" data-q="5. Ενώνεις 32.434.489 γραμμές παραγγελιών με τον κατάλογο προϊόντων, με how=&quot;left&quot;. Πόσες γραμμές πρέπει να έχει το αποτέλεσμα;" data-opts="[&quot;32.434.489&quot;, &quot;Όσες ο κατάλογος, 49.688&quot;, &quot;Το γινόμενο των δύο&quot;, &quot;Εξαρτάται από τα NaN&quot;]" data-ans="0" data-why="Left merge με κατάλογο που έχει μοναδικό κλειδί: ακριβώς όσες γραμμές είχε ο αριστερός πίνακας. Αυτός είναι ο έλεγχος του Α4."></div>
+    <div class="quiz" data-q="6. Ποιος έλεγχος δείχνει ότι κάποιες παραγγελίες δεν βρήκαν προϊόν μετά από left merge;" data-opts="[&quot;m[\&quot;unit_cost\&quot;].isna().sum()&quot;, &quot;m.shape&quot;, &quot;m[\&quot;item\&quot;].nunique()&quot;, &quot;m.head()&quot;]" data-ans="0" data-why="Στο left merge οι γραμμές χωρίς ταίρι μένουν, με NaN στις στήλες του δεξιού πίνακα. Το shape δεν αλλάζει, άρα δεν το δείχνει."></div>
+    <div class="quiz" data-q="7. Το κλειδί λέγεται item στο orders και product στο catalog. Τι γράφεις;" data-opts="[&quot;orders.merge(catalog, left_on=\&quot;item\&quot;, right_on=\&quot;product\&quot;)&quot;, &quot;orders.merge(catalog, on=\&quot;item\&quot;)&quot;, &quot;orders.merge(catalog, on=[\&quot;item\&quot;, \&quot;product\&quot;])&quot;, &quot;orders.merge(catalog)&quot;]" data-ans="0" data-why="Όταν το όνομα διαφέρει, δηλώνεις το κλειδί κάθε πλευράς με left_on και right_on."></div>
+    <div class="quiz" data-q="8. Ποια γραμμή φτιάχνει οριζόντιο ραβδόγραμμα με τα 10 συχνότερα προϊόντα, το συχνότερο πάνω;" data-opts="[&quot;counts.head(10).sort_values().plot(kind=\&quot;barh\&quot;)&quot;, &quot;counts.head(10).plot(kind=\&quot;barh\&quot;)&quot;, &quot;counts.sort_values().head(10).plot(kind=\&quot;barh\&quot;)&quot;, &quot;counts.plot(kind=\&quot;barh\&quot;).head(10)&quot;]" data-ans="0" data-why="Το value_counts είναι φθίνον: head(10) κρατά τα 10 συχνότερα, sort_values() τα γυρίζει σε αύξουσα, και το barh βάζει το τελευταίο πάνω."></div>
+    <div class="quiz" data-q="9. «Πόσες μέρες περνούν συνήθως ανάμεσα σε δύο παραγγελίες;» Ποιο γράφημα;" data-opts="[&quot;hist της στήλης days_since_prior_order&quot;, &quot;bar με μία ράβδο ανά παραγγελία&quot;, &quot;line με x τον αριθμό παραγγελίας&quot;, &quot;barh των 10 μεγαλύτερων τιμών&quot;]" data-ans="0" data-why="Η ερώτηση είναι για κατανομή μιας αριθμητικής στήλης: ιστόγραμμα."></div>
+    <div class="quiz" data-q="10. Πόσες ράβδους θα έχει το orders[&quot;quantity&quot;].plot(kind=&quot;bar&quot;);" data-opts="[&quot;60&quot;, &quot;8&quot;, &quot;1&quot;, &quot;5&quot;]" data-ans="0" data-why="Χωρίς συγκεντρωτικό, το bar σχεδιάζει μία ράβδο ανά γραμμή: 60 παραγγελίες, 60 ράβδοι. Σχεδόν ποτέ αυτό που θέλεις."></div>
+    <div class="quiz" data-q="11. Έγραψες plt.title(&quot;Έσοδα&quot;) μετά το plt.show(). Τι θα δεις;" data-opts="[&quot;Το γράφημα χωρίς τίτλο&quot;, &quot;Το γράφημα με τίτλο&quot;, &quot;Σφάλμα&quot;, &quot;Δύο ίδια γραφήματα&quot;]" data-ans="0" data-why="Το show κλείνει το γράφημα. Ο τίτλος που ακολουθεί πάει σε ένα νέο, άδειο γράφημα και δεν φαίνεται πουθενά."></div>
+    <div class="quiz" data-q="12. Ποια είναι η σωστή σειρά για «κέρδος ανά προμηθευτή σε γράφημα»;" data-opts="[&quot;merge → groupby → plot&quot;, &quot;plot → merge → groupby&quot;, &quot;groupby → merge → plot&quot;, &quot;groupby → plot → merge&quot;]" data-ans="0" data-why="Πρώτα φέρνεις τις στήλες που λείπουν (merge), μετά συγκεντρώνεις (groupby), και στο τέλος σχεδιάζεις τον μικρό πίνακα."></div>
+    <div class="box note" id="finalScore" style="display:none"></div>
+    <h3>Πειραματίσου ελεύθερα</h3>
+    <div class="runner" data-code="import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv(&quot;store_orders.csv&quot;)
+orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+products = pd.read_csv(&quot;products.csv&quot;)
+suppliers = pd.read_csv(&quot;suppliers.csv&quot;)
+
+# Γράψε ό,τι θέλεις να δοκιμάσεις"></div>
+    <div class="box tip"><b>ΓΙΑ ΤΟ ΣΠΙΤΙ</b>(1) Άνοιξε το notebook της εργασίας στο Kaggle και κάνε το Α4: τρία merge σε αλυσίδα, με το shape πριν και μετά. (2) Φτιάξε το γράφημα του Α2 με τίτλο και άξονες. (3) DataCamp: <i>Joining Data with pandas</i>, κεφάλαιο 1, και <i>Data Manipulation with pandas</i>, κεφάλαιο 4. Την επόμενη Παρασκευή δουλεύουμε το Μέρος Α στην τάξη.</div>
+  </section>
+
+  <div class="nav">
+    <button class="btn outline" id="prevBtn">← Προηγούμενο</button>
+    <button class="btn navy" id="nextBtn">Επόμενο βήμα →</button>
+  </div>
+  <footer>Ευάγγελος Καλαμπόκης | Information Systems Lab | Πανεπιστήμιο Μακεδονίας | Ο κώδικας εκτελείται στον browser με <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a>.</footer>
+</div>
+
+<script>
+(function(){
+  // ---------- storage helpers ----------
+  const KEY='bap-week10-merge-plots';
+  let state={step:0,quiz:{},ex:{}};
+  try{const s=localStorage.getItem(KEY); if(s) state=Object.assign(state,JSON.parse(s));}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+  // ---------- stepper ----------
+  const steps=[...document.querySelectorAll('section.step')];
+  const stepper=document.getElementById('stepper');
+  steps.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span class="l">'+s.dataset.title+'</span>';
+    b.onclick=()=>go(i);
+    stepper.appendChild(b);
+  });
+  function go(i){
+    state.step=i; save();
+    steps.forEach((s,j)=>s.classList.toggle('active',j===i));
+    [...stepper.children].forEach((b,j)=>b.classList.toggle('active',j===i));
+    document.getElementById('prevBtn').disabled=i===0;
+    document.getElementById('nextBtn').disabled=i===steps.length-1;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.getElementById('prevBtn').onclick=()=>go(Math.max(0,state.step-1));
+  document.getElementById('nextBtn').onclick=()=>go(Math.min(steps.length-1,state.step+1));
+
+  // ---------- pyodide ----------
+  let pyodide=null, loading=null, pandasLoaded=false, mplLoaded=false;
+  const statusEl=document.getElementById('pyStatus');
+  function loadPy(){
+    if(pyodide) return Promise.resolve(pyodide);
+    if(loading) return loading;
+    statusEl.textContent='φόρτωση Python…';
+    loading=new Promise((res,rej)=>{
+      const s=document.createElement('script');
+      s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+      s.onload=async()=>{
+        try{
+          pyodide=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});
+          statusEl.textContent='φόρτωση pandas και Matplotlib (15–30 δευτ.)…';
+          try{
+            await pyodide.loadPackage(['numpy','pandas','matplotlib']);
+            // the week's data files, written into the browser's file system so read_csv("...") works as in a notebook
+            for(const f of ['store_orders.csv','products.csv','suppliers.csv']){
+              const csv=await (await fetch(f)).text();
+              pyodide.FS.writeFile(f, csv);
+            }
+            await pyodide.runPythonAsync("import pandas as pd\npd.set_option('display.width', 120)\npd.set_option('display.max_columns', 20)");
+            pandasLoaded=true;
+            // matplotlib: draw off-screen, hand every finished figure to the page as a PNG
+            await pyodide.runPythonAsync(`
+import matplotlib
+matplotlib.use("AGG")
+import matplotlib.pyplot as plt
+import io, base64, json
+_pending = []
+_last_infos = []
+def _fig_info(f):
+    ax = f.get_axes()[0]
+    bars = [p for p in ax.patches if type(p).__name__ == "Rectangle"]
+    return {"title": ax.get_title(), "xlabel": ax.get_xlabel(), "ylabel": ax.get_ylabel(),
+            "n_bars": len(bars),
+            "heights": [round(float(p.get_height()), 2) for p in bars],
+            "widths": [round(float(p.get_width()), 2) for p in bars],
+            "xticks": [t.get_text() for t in ax.get_xticklabels()],
+            "yticks": [t.get_text() for t in ax.get_yticklabels()],
+            "n_lines": len(ax.lines),
+            "line_y": [[float(v) for v in l.get_ydata()] for l in ax.lines]}
+def _flush_figs(*args, **kwargs):
+    for n in plt.get_fignums():
+        f = plt.figure(n)
+        if not f.get_axes():
+            continue
+        buf = io.BytesIO()
+        f.savefig(buf, format="png", dpi=130, bbox_inches="tight", facecolor="white")
+        _pending.append((base64.b64encode(buf.getvalue()).decode(), _fig_info(f)))
+    plt.close("all")
+plt.show = _flush_figs          # plt.show() ends the current figure, as in a notebook
+def _take_figs():
+    global _last_infos
+    _flush_figs()               # figures left open at the end of the cell are shown too
+    _last_infos = [i for _, i in _pending]
+    pngs = [p for p, _ in _pending]
+    _pending.clear()
+    return json.dumps(pngs)
+`);
+            mplLoaded=true;
+          }catch(e){ console.error(e); }
+          statusEl.textContent=mplLoaded?'Python, pandas και Matplotlib έτοιμα ✓':pandasLoaded?'Python και pandas έτοιμα ✓ (η Matplotlib δεν φορτώθηκε)':'Python έτοιμη ✓ (το pandas δεν φορτώθηκε)'; statusEl.classList.add('ready');
+          res(pyodide);
+        }catch(e){statusEl.textContent='η Python δεν φορτώθηκε'; rej(e);}
+      };
+      s.onerror=()=>{statusEl.textContent='η Python δεν φορτώθηκε (έλεγξε τη σύνδεση)'; rej(new Error('load'));};
+      document.head.appendChild(s);
+    });
+    return loading;
+  }
+  let chain=Promise.resolve();
+  function runPython(src){
+    // serialise runs: stdout capture is global in Pyodide
+    const p=chain.then(()=>runPythonNow(src));
+    chain=p.catch(()=>{});
+    return p;
+  }
+  async function runPythonNow(src){
+    const py=await loadPy();
+    let out='';
+    py.setStdout({batched:(t)=>{out+=t+'\n';}});
+    py.setStderr({batched:(t)=>{out+=t+'\n';}});
+    const ns=py.globals.get('dict')();
+    let err=null;
+    try{ await py.runPythonAsync(src,{globals:ns}); }
+    catch(e){ err=String(e.message||e); }
+    let figs=[], infos=null;
+    if(mplLoaded){
+      try{ const take=py.globals.get('_take_figs'); figs=JSON.parse(take()); take.destroy(); infos=py.globals.get('_last_infos'); }
+      catch(e){ console.error(e); }
+    }
+    return {out,err,ns,figs,infos};
+  }
+  function showFigs(el,figs){
+    el.innerHTML='';
+    figs.forEach((b64,i)=>{ const im=document.createElement('img'); im.src='data:image/png;base64,'+b64; im.alt='Γράφημα '+(i+1); el.appendChild(im); });
+  }
+  function fmtErr(e){
+    // show where (line in the user's code) and what (the last Error line)
+    const lines=e.trim().split('\n');
+    const where=lines.filter(l=>/File "<exec>", line \d+/.test(l)).map(l=>l.replace(/.*line (\d+).*/,'γραμμή $1')).pop();
+    let what='';
+    for(let i=lines.length-1;i>=0;i--){ if(/^[A-Za-z]*(Error|Exception|Warning)\b/.test(lines[i])){ what=lines[i]; break; } }
+    if(!what) what=lines[lines.length-1];
+    return (where?'Σφάλμα στη '+where+':\n':'')+what;
+  }
+
+  // ---------- runners ----------
+  document.querySelectorAll('.runner').forEach(r=>{
+    const code=r.dataset.code;
+    r.innerHTML='<div class="bar"><span>script.py</span><span class="spacer"></span><button class="btn secondary reset">Επαναφορά</button><button class="btn run">▶ Τρέξε</button></div><textarea spellcheck="false"></textarea><div class="out"></div><div class="figs"></div>';
+    const ta=r.querySelector('textarea'), out=r.querySelector('.out'), figsEl=r.querySelector('.figs');
+    ta.value=code; ta.rows=Math.max(4,code.split('\n').length+1);
+    ta.addEventListener('keydown',e=>{
+      if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();}
+      if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.value=ta.value.slice(0,s)+'    '+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}
+    });
+    r.querySelector('.reset').onclick=()=>{ta.value=code;out.textContent='';out.classList.remove('err');figsEl.innerHTML='';};
+    const btn=r.querySelector('.run');
+    async function run(){
+      btn.disabled=true; out.classList.remove('err'); out.textContent='…'; figsEl.innerHTML='';
+      try{
+        const res=await runPython(ta.value);
+        out.textContent=(res.out+(res.err?fmtErr(res.err):'')).trimEnd();
+        if(res.err) out.classList.add('err');
+        showFigs(figsEl,res.figs);
+        if(!out.textContent) out.textContent=res.figs.length?(res.figs.length===1?'(1 γράφημα)':'('+res.figs.length+' γραφήματα)'):'(καμία έξοδος. Μήπως ξέχασες το print ή το plt.show();)';
+      }catch(e){out.textContent='Η Python δεν είναι διαθέσιμη: '+e; out.classList.add('err');}
+      btn.disabled=false;
+    }
+    btn.onclick=run;
+  });
+
+  // ---------- quizzes ----------
+  const quizzes=[...document.querySelectorAll('.quiz')];
+  quizzes.forEach((q,qi)=>{
+    const opts=JSON.parse(q.dataset.opts), ans=+q.dataset.ans;
+    q.innerHTML='<div class="q">'+q.dataset.q+'</div>'+(q.dataset.code?'<pre></pre>':'')+'<div class="opts"></div><div class="fb"></div>';
+    if(q.dataset.code) q.querySelector('pre').textContent=q.dataset.code;
+    const box=q.querySelector('.opts'), fb=q.querySelector('.fb');
+    const order=opts.map((_,i)=>i); let seed=(qi+7)*2654435761%4294967296;
+    for(let i=order.length-1;i>0;i--){ seed=(seed*1664525+1013904223)%4294967296; const j=Math.floor(seed/65536)%(i+1); [order[i],order[j]]=[order[j],order[i]]; }
+    order.forEach(i=>{ const o=opts[i];
+      const b=document.createElement('button'); b.textContent=o; b.dataset.i=i;
+      b.onclick=()=>{
+        [...box.children].forEach(c=>c.classList.remove('ok','bad'));
+        if(i===ans){b.classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why; state.quiz[qi]=true;}
+        else{b.classList.add('bad'); fb.className='fb bad'; fb.textContent='Όχι ακριβώς. '+q.dataset.why; state.quiz[qi]=false;}
+        save(); updateDone(); finalScore();
+      };
+      box.appendChild(b);
+    });
+    if(state.quiz[qi]===true){[...box.children].find(c=>+c.dataset.i===ans).classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why;}
+  });
+  function finalScore(){
+    const sec=steps[steps.length-1]; const qs=[...sec.querySelectorAll('.quiz')];
+    const idx=qs.map(q=>quizzes.indexOf(q)); const done=idx.filter(i=>state.quiz[i]!==undefined).length;
+    const ok=idx.filter(i=>state.quiz[i]===true).length;
+    const el=document.getElementById('finalScore');
+    if(done===qs.length){el.style.display='block'; el.innerHTML='<b>ΑΠΟΤΕΛΕΣΜΑ</b>Σωστές απαντήσεις: '+ok+' / '+qs.length+(ok===qs.length?'. Άψογα!':ok>=9?'. Πολύ καλά, ξαναδές τις λάθος.':'. Ξαναδιάβασε τα βήματα 1 έως 8 και ξαναπροσπάθησε.');}
+  }
+  finalScore();
+
+  // ---------- exercises ----------
+  const exs=[...document.querySelectorAll('.exercise')];
+  exs.forEach((ex,ei)=>{
+    const code=ex.dataset.code, check=ex.dataset.check, sol=ex.dataset.solution;
+    const wrap=document.createElement('div');
+    wrap.innerHTML='<div class="runner"><div class="bar"><span>script.py</span><span class="spacer"></span><button class="btn secondary reset">Επαναφορά</button><button class="btn run">✔ Έλεγξε</button></div><textarea spellcheck="false"></textarea><div class="out"></div><div class="figs"></div></div><div class="result"></div><details><summary>Δείξε μια λύση</summary><pre class="solpre"></pre></details>';
+    ex.appendChild(wrap);
+    const ta=wrap.querySelector('textarea'), out=wrap.querySelector('.out'), res=wrap.querySelector('.result'), btn=wrap.querySelector('.run'), figsEl=wrap.querySelector('.figs');
+    ta.value=code; ta.rows=Math.max(5,code.split('\n').length+2);
+    wrap.querySelector('.solpre').textContent=sol;
+    Object.assign(wrap.querySelector('.solpre').style,{fontFamily:'var(--mono)',fontSize:'14px',background:'var(--pale)',padding:'10px 12px',borderRadius:'8px',whiteSpace:'pre-wrap',margin:'6px 0 0'});
+    ta.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();}
+      if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.value=ta.value.slice(0,s)+'    '+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}});
+    wrap.querySelector('.reset').onclick=()=>{ta.value=code;out.textContent='';out.classList.remove('err');res.textContent='';res.className='result';figsEl.innerHTML='';};
+    async function run(){
+      btn.disabled=true; out.classList.remove('err'); out.textContent='…'; res.className='result'; res.textContent=''; figsEl.innerHTML='';
+      try{
+        const py=await loadPy();
+        const src=ta.value;
+        const r=await runPython(src);
+        out.textContent=(r.out+(r.err?fmtErr(r.err):'')).trimEnd();
+        showFigs(figsEl,r.figs);
+        if(r.err){out.classList.add('err'); res.className='result bad'; res.textContent='Ο κώδικας έβγαλε σφάλμα. Διάβασε το μήνυμα και διόρθωσέ τον.'; state.ex[ei]=false;}
+        else{
+          r.ns.set('_out',r.out); r.ns.set('_src',src); r.ns.set('_figs', r.infos||py.toPy([]));
+          try{ await py.runPythonAsync(check,{globals:r.ns}); res.className='result ok'; res.textContent='Σωστά! Η άσκηση ολοκληρώθηκε.'; state.ex[ei]=true; }
+          catch(e){ const m=String(e.message||e); const am=m.match(/AssertionError: ([^\n]*)/); res.className='result bad'; res.textContent=am?am[1]:'Δεν είναι ακόμη σωστό: '+fmtErr(m); state.ex[ei]=false; }
+        }
+      }catch(e){out.textContent='Η Python δεν είναι διαθέσιμη: '+e; out.classList.add('err');}
+      save(); updateDone(); btn.disabled=false;
+    }
+    btn.onclick=run;
+    if(state.ex[ei]===true){res.className='result ok'; res.textContent='Ολοκληρωμένη ✓ (μπορείς την ξανακάνεις)';}
+  });
+
+  function updateDone(){
+    steps.forEach((s,i)=>{
+      const qs=[...s.querySelectorAll('.quiz')].map(q=>quizzes.indexOf(q));
+      const es=[...s.querySelectorAll('.exercise')].map(e=>exs.indexOf(e));
+      const all=qs.every(i=>state.quiz[i]===true)&&es.every(i=>state.ex[i]===true)&&(qs.length+es.length)>0;
+      stepper.children[i].classList.toggle('done',all);
+    });
+  }
+
+  // ---------- merge visualizer ----------
+  const MG={
+    products:{lname:'orders',rname:'products',key:'item',lcols:['order_id','item','quantity'],rcols:['item','unit_cost'],
+      left:[[1001,'keyboard',1],[1003,'mouse',6],[1004,'mouse',3],[1005,'laptop',2],[1015,'webcam',4],[1023,'monitor',2]],
+      right:[['keyboard','25.0'],['mouse','8.0'],['laptop','650.0'],['monitor','180.0'],['webcam','30.0'],['tablet','210.0']],
+      dup:['mouse','10.0'], note:'6 από τις 60 γραμμές'},
+    regions:{lname:'orders',rname:'regions',key:'city',lcols:['order_id','city','revenue'],rcols:['city','region'],
+      left:[[1001,'Athens','45.0'],[1003,'Thessaloniki','119.4'],[1008,null,'899.0'],[1013,'Patras','159.2'],[1022,'Larisa','99.5'],[1005,'Thessaloniki','1798.0']],
+      right:[['Athens','Attica'],['Thessaloniki','Central Macedonia'],['Patras','Western Greece']],
+      dup:['Athens','Attica (ξανά)'], note:'6 από τις 60 γραμμές'}
+  };
+  document.querySelectorAll('.mgviz').forEach(v=>{
+    const D=MG[v.dataset.set]; let how=v.dataset.how||'inner', dup=v.dataset.dup==='1';
+    const ki=D.lcols.indexOf(D.key), kj=D.rcols.indexOf(D.key);
+    const fmt=x=>x===null?'NaN':(typeof x==='number'&&!Number.isInteger(x)?x.toFixed(1):x);
+    v.className='viz mgviz';
+    v.innerHTML='<div class="codeline"></div>'
+      +'<div class="ctl"><span>how:</span><span class="seg"><button data-h="inner">inner</button><button data-h="left">left</button></span>'
+      +'<label><input type="checkbox"> διπλή γραμμή στο '+D.rname+' ('+D.dup[0]+')</label></div>'
+      +'<div class="two"><div><div class="lbl">ΑΡΙΣΤΕΡΑ: '+D.lname+' ('+D.note+')</div><table class="L"><thead></thead><tbody></tbody></table></div>'
+      +'<div><div class="lbl">ΔΕΞΙΑ: '+D.rname+'</div><table class="R"><thead></thead><tbody></tbody></table></div></div>'
+      +'<div><div class="lbl">ΑΠΟΤΕΛΕΣΜΑ</div><div style="overflow-x:auto"><table class="M"><thead></thead><tbody></tbody></table></div></div><div class="res"></div>';
+    const cb=v.querySelector('input'); cb.checked=dup;
+    const T=c=>v.querySelector('table.'+c), res=v.querySelector('.res'), codeEl=v.querySelector('.codeline');
+    function upd(){
+      v.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.h===how));
+      codeEl.textContent=D.lname+'.merge('+D.rname+', on="'+D.key+'"'+(how==='left'?', how="left"':'')+')';
+      const right=dup?D.right.concat([D.dup]):D.right;
+      const keys=[...new Set(D.left.map(r=>r[ki]).filter(k=>k!==null))];
+      const g=k=>k===null?-1:keys.indexOf(k)%5;
+      const match=D.left.map(l=>right.map((r,j)=>r[kj]===l[ki]&&l[ki]!==null?j:-1).filter(j=>j>=0));
+      const usedR=new Set(match.flat());
+      T('L').tHead.innerHTML='<tr>'+D.lcols.map((c,i)=>'<th'+(i===ki?' class="key"':'')+'>'+c+'</th>').join('')+'</tr>';
+      T('R').tHead.innerHTML='<tr>'+D.rcols.map((c,i)=>'<th'+(i===kj?' class="key"':'')+'>'+c+'</th>').join('')+'</tr>';
+      const extra=D.rcols.filter((c,i)=>i!==kj);
+      T('M').tHead.innerHTML='<tr>'+D.lcols.map((c,i)=>'<th'+(i===ki?' class="key"':'')+'>'+c+'</th>').join('')+extra.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+      T('L').tBodies[0].innerHTML=D.left.map((l,i)=>'<tr data-l="'+i+'" class="'+(match[i].length?'g'+g(l[ki]):(how==='inner'?'lost':''))+'">'+l.map((x,c)=>'<td class="'+(c===ki?'key':'')+(x===null?' nan':'')+'">'+fmt(x)+'</td>').join('')+'</tr>').join('');
+      T('R').tBodies[0].innerHTML=right.map((r,j)=>'<tr data-r="'+j+'" class="'+(usedR.has(j)?'g'+g(r[kj]):'unused')+'">'+r.map((x,c)=>'<td class="'+(c===kj?'key':'')+'">'+fmt(x)+'</td>').join('')+'</tr>').join('');
+      let rows='', n=0, lost=0, nan=0;
+      D.left.forEach((l,i)=>{
+        if(match[i].length){ match[i].forEach(j=>{ n++; rows+='<tr data-l="'+i+'" data-r="'+j+'" class="g'+g(l[ki])+'">'+l.map((x,c)=>'<td class="'+(c===ki?'key':'')+'">'+fmt(x)+'</td>').join('')+right[j].filter((x,c)=>c!==kj).map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>'; }); }
+        else if(how==='left'){ n++; nan++; rows+='<tr data-l="'+i+'">'+l.map((x,c)=>'<td class="'+(c===ki?'key':'')+(x===null?' nan':'')+'">'+fmt(x)+'</td>').join('')+extra.map(()=>'<td class="nan">NaN</td>').join('')+'</tr>'; }
+        else lost++;
+      });
+      T('M').tBodies[0].innerHTML=rows;
+      let msg='→ '+D.left.length+' γραμμές πριν, '+n+' μετά, '+(D.lcols.length+extra.length)+' στήλες. ';
+      if(lost) msg+=lost+' γραμμές του '+D.lname+' δεν βρήκαν ταίρι και χάθηκαν (οι διαγραμμένες). ';
+      if(nan) msg+='Όλες οι γραμμές του '+D.lname+' έμειναν, '+nan+' με NaN στο '+extra.join(', ')+'. ';
+      if(dup&&D.left.some(l=>l[ki]===D.dup[0])) msg+='Το '+D.dup[0]+' υπάρχει δύο φορές στο '+D.rname+': κάθε γραμμή του έγινε δύο. ';
+      if(!lost&&!nan&&!dup) msg+='Κάθε γραμμή βρήκε ακριβώς ένα ταίρι. ';
+      const unused=right.filter((r,j)=>!usedR.has(j)).map(r=>r[kj]);
+      if(unused.length) msg+='Από το '+D.rname+' δεν χρησιμοποιήθηκε: '+unused.join(', ')+'.';
+      res.textContent=msg.trim();
+      // hover: show which rows belong together
+      v.querySelectorAll('tbody tr').forEach(tr=>{
+        tr.onmouseenter=tr.onclick=()=>{
+          const ls=new Set(), rs=new Set();
+          if(tr.dataset.l!==undefined&&tr.dataset.r!==undefined){ ls.add(tr.dataset.l); rs.add(tr.dataset.r); }
+          else if(tr.dataset.l!==undefined){ ls.add(tr.dataset.l); match[+tr.dataset.l].forEach(j=>rs.add(String(j))); }
+          else { rs.add(tr.dataset.r); match.forEach((m,i)=>{ if(m.includes(+tr.dataset.r)) ls.add(String(i)); }); }
+          v.querySelectorAll('tbody tr').forEach(x=>{
+            const inM=x.closest('table').classList.contains('M');
+            const on=inM?(ls.has(x.dataset.l)&&(x.dataset.r===undefined||rs.has(x.dataset.r))):(x.dataset.l!==undefined?ls.has(x.dataset.l):rs.has(x.dataset.r));
+            x.classList.toggle('hl',on);
+          });
+        };
+      });
+      v.onmouseleave=()=>v.querySelectorAll('tr.hl').forEach(x=>x.classList.remove('hl'));
+    }
+    v.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{how=b.dataset.h;upd();});
+    cb.onchange=()=>{dup=cb.checked;upd();};
+    upd();
+  });
+
+  updateDone();
+  go(Math.min(state.step||0,steps.length-1));
+  // warm up python (and pandas) in the background
+  loadPy().catch(()=>{});
+})();
+</script>
+</body>
+</html>
