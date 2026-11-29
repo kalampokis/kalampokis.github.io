@@ -568,8 +568,11 @@ total = 100" data-opts='["100","NameError: name &#39;total&#39; is not defined",
     q.innerHTML='<div class="q">'+q.dataset.q+'</div>'+(q.dataset.code?'<pre></pre>':'')+'<div class="opts"></div><div class="fb"></div>';
     if(q.dataset.code) q.querySelector('pre').textContent=q.dataset.code;
     const box=q.querySelector('.opts'), fb=q.querySelector('.fb');
-    opts.forEach((o,i)=>{
-      const b=document.createElement('button'); b.textContent=o;
+    // deterministic shuffle: same order on every visit, but the correct answer is not always first
+    const order=opts.map((_,i)=>i); let seed=(qi+7)*2654435761%4294967296;
+    for(let i=order.length-1;i>0;i--){ seed=(seed*1664525+1013904223)%4294967296; const j=Math.floor(seed/65536)%(i+1); [order[i],order[j]]=[order[j],order[i]]; }
+    order.forEach(i=>{ const o=opts[i];
+      const b=document.createElement('button'); b.textContent=o; b.dataset.i=i;
       b.onclick=()=>{
         [...box.children].forEach(c=>c.classList.remove('ok','bad'));
         if(i===ans){b.classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why; state.quiz[qi]=true;}
@@ -578,7 +581,7 @@ total = 100" data-opts='["100","NameError: name &#39;total&#39; is not defined",
       };
       box.appendChild(b);
     });
-    if(state.quiz[qi]===true){box.children[ans].classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why;}
+    if(state.quiz[qi]===true){[...box.children].find(c=>+c.dataset.i===ans).classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why;}
   });
 
   // ---------- static code (Kaggle-only snippets: shown, not run) ----------
