@@ -420,7 +420,7 @@ assert 'revenue' in orders.columns, 'Δεν βρήκα στήλη revenue στο
 assert abs(orders['revenue'].sum() - 26872.6) &lt; 0.01, 'Η στήλη revenue δεν είναι σωστή (unit_price * quantity).'
 lines = _out.strip().split('\n')
 assert lines[0] in ('5478.0', '5478'), 'Πρώτη γραμμή: έσοδα displays = 5478.0'
-assert '1042' in _out and '1012' in _out and '1028' in _out, 'Περίμενα τα order_id 1042, 1012, 1028 (οι 3 μεγαλύτερες παραγγελίες).'" data-solution="orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
+assert '1042' in _out and sum(t in _out for t in ('1005', '1012', '1028', '1046', '1052')) &gt;= 2, 'Περίμενα το order_id 1042 και δύο από τις πέντε παραγγελίες των 1798 € (1005, 1012, 1028, 1046, 1052): είναι ισόπαλες, άρα όποιες δύο βγάλει η ταξινόμηση είναι σωστές.'" data-solution="orders[&quot;revenue&quot;] = orders[&quot;unit_price&quot;] * orders[&quot;quantity&quot;]
 print(orders[orders[&quot;category&quot;] == &quot;displays&quot;][&quot;revenue&quot;].sum())
 print(orders.sort_values(&quot;revenue&quot;, ascending=False).head(3)[&quot;order_id&quot;])">
       <div class="title">Άσκηση 6</div>
@@ -635,8 +635,11 @@ print(orders[orders[&quot;quantity&quot;] == 1][&quot;item&quot;].value_counts()
     q.innerHTML='<div class="q">'+q.dataset.q+'</div>'+(q.dataset.code?'<pre></pre>':'')+'<div class="opts"></div><div class="fb"></div>';
     if(q.dataset.code) q.querySelector('pre').textContent=q.dataset.code;
     const box=q.querySelector('.opts'), fb=q.querySelector('.fb');
-    opts.forEach((o,i)=>{
-      const b=document.createElement('button'); b.textContent=o;
+    // deterministic shuffle: same order on every visit, but the correct answer is not always first
+    const order=opts.map((_,i)=>i); let seed=(qi+7)*2654435761%4294967296;
+    for(let i=order.length-1;i>0;i--){ seed=(seed*1664525+1013904223)%4294967296; const j=Math.floor(seed/65536)%(i+1); [order[i],order[j]]=[order[j],order[i]]; }
+    order.forEach(i=>{ const o=opts[i];
+      const b=document.createElement('button'); b.textContent=o; b.dataset.i=i;
       b.onclick=()=>{
         [...box.children].forEach(c=>c.classList.remove('ok','bad'));
         if(i===ans){b.classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why; state.quiz[qi]=true;}
@@ -645,7 +648,7 @@ print(orders[orders[&quot;quantity&quot;] == 1][&quot;item&quot;].value_counts()
       };
       box.appendChild(b);
     });
-    if(state.quiz[qi]===true){box.children[ans].classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why;}
+    if(state.quiz[qi]===true){[...box.children].find(c=>+c.dataset.i===ans).classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why;}
   });
   function finalScore(){
     const sec=steps[steps.length-1]; const qs=[...sec.querySelectorAll('.quiz')];
