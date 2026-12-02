@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R7KW3PRQVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R7KW3PRQVZ');
+</script>
+<title>Google Analytics 4: διαδραστικός οδηγός, Μέρος 2ο | Ηλεκτρονικό Επιχειρείν</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Διαδραστικός οδηγός για το Google Analytics 4, δεύτερο μέρος: engaged sessions και bounce rate, η χοάνη της αγοράς, τεχνικές του Explore, συγκατάθεση και γιατί τα νούμερα είναι λιγότερα, ασκήσεις στο demo account. Ηλεκτρονικό Επιχειρείν, Πανεπιστήμιο Μακεδονίας.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2F6B;--navy2:#26314F;--muted:#5A6385;--tint:#EEF1FE;--ice:#B9C8FC;--green:#1e7a4c;--greenbg:#E6F4EC;--red:#b3261e;--redbg:#FBEAEA;--hl:#ffe27a;--line:#C9D0EE;--bg:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:Arial,Helvetica,sans-serif}
+a{color:var(--green)}a:hover{color:#15513d}
+.wrap{min-height:100vh;padding:40px 32px 64px}
+.col{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+h1{margin:8px 0 0;font-family:Georgia,serif;font-weight:700;font-size:40px;line-height:1.1}
+.stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.stepper button{text-align:left;font:inherit;border:0;border-radius:8px;padding:9px 12px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.stepper .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px}
+.stepper .l{font-size:13px;line-height:1.25}
+.task{margin:0;font-size:20px;line-height:1.4;max-width:800px}
+.sub{font-size:16px;line-height:1.5;max-width:800px;margin:0}
+.lab{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+.box{display:flex;flex-direction:column;gap:14px}
+.sep{border-top:2px solid var(--navy);padding-top:20px}
+input.num{font-family:'JetBrains Mono',monospace;font-size:18px;width:96px;padding:8px 10px;border:2px solid var(--navy);border-radius:8px;background:var(--tint);color:var(--navy)}
+select{font:inherit;font-size:15px;padding:8px 10px;border:2px solid var(--navy);border-radius:8px;background:var(--tint);color:var(--navy);max-width:100%}
+input[type=range]{width:100%;accent-color:var(--navy)}
+.status{min-height:22px;font-size:15px;font-weight:500;line-height:1.45}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.row{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:#fff;flex-wrap:wrap}
+.mono{font-family:'JetBrains Mono',monospace}
+.small{font-size:13px;color:var(--muted);line-height:1.45}
+.btn{font:inherit;font-size:15px;padding:10px 18px;border:2px solid var(--navy);border-radius:8px;background:transparent;cursor:pointer;color:var(--navy)}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy);font-size:16px;padding:12px 22px}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{font-size:16px;background:var(--tint);border:1px dashed var(--navy);border-radius:8px;padding:9px 14px;line-height:1.45}
+.opt{text-align:left;font:inherit;font-size:17px;line-height:1.4;padding:13px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;width:100%}
+.opt.right{background:var(--greenbg);border-color:var(--green)}.opt.wrong{background:var(--redbg);border-color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fff;min-width:0}
+.card.pass{background:var(--greenbg);border-color:var(--green)}.card.fail{background:var(--redbg);border-color:var(--red)}
+.card.case{background:var(--tint);border-color:var(--tint)}
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
+th{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:500}
+td.r,th.r{text-align:right}
+table.kv td{padding:4px 6px;border-bottom:0;font-size:14px;vertical-align:top}
+.stat{display:flex;gap:28px;flex-wrap:wrap}
+.stat div{font-size:13px;color:var(--muted)}
+.stat div b{display:block;font-family:Georgia,serif;font-size:32px;color:var(--navy)}
+.seg{font:inherit;font-size:14px;padding:7px 12px;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer}
+.seg.on{background:var(--navy);color:#fff}
+.bar{display:inline-block;height:12px;border-radius:3px;background:var(--navy);vertical-align:middle}
+.bar.neg{background:var(--red)}.bar.pos{background:var(--green)}
+.narrow{display:none}.nw{white-space:nowrap}
+@media(max-width:640px){.wide{display:none}.narrow{display:block}table.ord td,table.ord th{padding:7px 5px}table.ord input.num{width:72px;padding:8px 6px}}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px}
+.pill.yes{background:var(--greenbg);color:var(--green)}.pill.no{background:var(--redbg);color:var(--red)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:16px;line-height:1.5}
+.done{font-size:18px;font-weight:700;color:var(--green)}
+svg text{font-family:Arial,Helvetica,sans-serif;fill:#1B2F6B}
+svg .mn{font-family:'JetBrains Mono',monospace}
+.pager{display:flex;align-items:center;justify-content:center;gap:6px;align-self:center;background:var(--navy);color:#fff;border-radius:999px;padding:6px 10px;margin-top:8px}
+.pager button{font:inherit;font-size:22px;line-height:1;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.pager span{font-family:'JetBrains Mono',monospace;font-size:15px;min-width:64px;text-align:center}
+.narrow{display:none}
+@media (max-width:600px){.wrap{padding:24px 16px 48px}h1{font-size:30px}.task{font-size:18px}}
+@media (max-width:860px){.narrow{display:block}}
+</style>
+<style id="site-nav-style">
+  #site-nav{font-family:Arial,Helvetica,sans-serif;font-size:14px;background:#1B2F6B;color:#fff;padding:8px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  #site-nav a{color:#fff;text-decoration:none}
+  #site-nav .sn-home{font-weight:bold} #site-nav .sn-sep{opacity:.5} #site-nav .sn-teach{color:#B9C8FC;margin-left:auto}
+  @media (max-width:700px){
+    #site-nav{font-size:13px;gap:6px 12px;padding:8px 12px}
+    #site-nav .sn-sep{display:none}
+    #site-nav .sn-back{flex-basis:100%;order:3;padding-top:2px}
+    #site-nav .sn-teach{order:2}
+    .wrap{overflow-x:hidden}
+  }
+</style>
+</head>
+<body>
+<nav id="site-nav"><a class="sn-home" href="../../index.html">Dr. Evangelos Kalampokis</a><span class="sn-sep">|</span><a class="sn-back" href="../../courses/ebusiness.html">&larr; Σελίδα μαθήματος: Ηλεκτρονικό Επιχειρείν</a><a class="sn-teach" href="../../index.html#teaching">Αρχική</a></nav>
+<div class="wrap"><div class="col">
+  <div>
+    <div class="kicker">Ηλεκτρονικό Επιχειρείν | Google Analytics 4 | Μέρος 2ο</div>
+    <h1 id="title"></h1>
+  </div>
+  <div class="stepper" id="stepper"></div>
+  <div id="stage"></div>
+  <div class="pager">
+    <button id="prev" aria-label="Προηγούμενο βήμα">‹</button>
+    <span id="pos"></span>
+    <button id="next" aria-label="Επόμενο βήμα">›</button>
+  </div>
+</div></div>
+
+<script>
+const DATA = {"meta":{"features":[]}};
+
+/* ---------- helpers ---------- */
+const D = DATA;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N = n => Number(n).toLocaleString('en-US');
+const F1 = x => (+x).toFixed(1), F3 = x => (+x).toFixed(3), F4 = x => (+x).toFixed(4);
+const P1 = x => (100 * x).toFixed(1) + '%';
+const sgn = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1);
+const num = v => { const x = parseFloat(String(v === undefined ? '' : v).replace(',', '.').replace('%', '')); return isNaN(x) ? null : x; };
+const near = (v, t, tol) => num(v) !== null && Math.abs(num(v) - t) <= tol + 1e-9;
+const S = { step: 0, max: 0, done: {} };
+const mark = (shown, ok) => shown ? `<span class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'}</span>` : '';
+
+/* multiple-choice block */
+function mcq(id, q, opts, right, why) {
+  const st = S[id] || {};
+  let h = `<div class="box"><div style="font-size:16px;line-height:1.5">${q}</div>`;
+  opts.forEach((o, i) => {
+    let cls = '';
+    if (st.pick === i) cls = i === right ? 'right' : 'wrong';
+    h += `<button class="opt ${cls}" data-mcq="${id}" data-i="${i}">${o}</button>`;
+  });
+  if (st.pick !== undefined) h += `<div class="status ${st.pick === right ? 'ok' : 'bad'}">${st.pick === right ? 'Σωστά. ' + why : 'Όχι ακριβώς. Διάβασε ξανά τις άλλες επιλογές.'}</div>`;
+  return h + '</div>';
+}
+const mcqOk = (id, right) => !!(S[id] && S[id].pick === right);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mcq]');
+  if (b) { S[b.dataset.mcq] = { pick: +b.dataset.i }; render(); return; }
+  const h = e.target.closest('[data-hint]');
+  if (h) { S[h.dataset.hint] = !S[h.dataset.hint]; render(); }
+});
+const hint = (id, text) => `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" data-hint="${id}">${S[id] ? 'Απόκρυψη υπόδειξης' : 'Υπόδειξη'}</button>${S[id] ? `<span class="hint">${text}</span>` : ''}</div>`;
+const nextBtn = () => S.step + 1 < STEPS.length ? `<div><button class="btn primary" onclick="go(S.step + 1)">Επόμενο βήμα →</button></div>` : '';
+const sel = (key, options, ph = 'επίλεξε…') => `<select data-sel="${key}"><option value="">${ph}</option>${options.map(o => `<option ${S[key] === String(o) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+const inp = (key, ph = '') => `<input class="num" data-in="${key}" inputmode="decimal" autocomplete="off" placeholder="${ph}" value="${esc(S[key] === undefined ? '' : S[key])}">`;
+function wireInputs() {
+  $$('[data-in]').forEach(el => el.addEventListener('input', () => { S[el.dataset.in] = el.value; }));
+  $$('[data-sel]').forEach(el => el.addEventListener('change', () => { S[el.dataset.sel] = el.value; if (el.dataset.rerender !== undefined) render(); }));
+}
+const FEATS = D.meta.features;
+const val = (p, k) => k.startsWith('Capital') ? '$' + N(p[k]) : p[k];
+const kv = (p, keys = FEATS) => `<table class="kv">${keys.map(k => `<tr><td class="small" style="white-space:nowrap">${k}</td><td>${esc(val(p, k))}</td></tr>`).join('')}</table>`;
+
+const G1 = v => String(Math.round(v * 10) / 10).replace('.', ',');
+const TH = v => Math.round(v).toLocaleString('el-GR');
+
+/* ---------- βήμα 1: engaged ή όχι ---------- */
+const SESS = [
+  [6, 1, null], [45, 1, null], [4, 2, null], [8, 1, 'sign_up'], [9, 1, null], [180, 5, 'purchase'], [2, 1, null], [12, 1, null],
+];
+const isEng = s => s[0] > 10 || s[1] >= 2 || !!s[2];
+const dur = t => t >= 60 ? `${t / 60} λεπτά` : `${t} δευτ.`;
+const ENG = ['engaged', 'όχι engaged'];
+function s1() {
+  const n = SESS.length, e = SESS.filter(isEng).length, er = 100 * e / n;
+  const okRow = i => S['e1' + i] === (isEng(SESS[i]) ? ENG[0] : ENG[1]);
+  const okE = near(S.er1, er, 0.06), okB = near(S.br1, 100 - er, 0.06);
+  let h = `<div class="box"><p class="task">Στο πρώτο μέρος είδαμε ότι το GA4 μετρά <b>engaged sessions</b>. Ένα session είναι engaged όταν ισχύει <b>τουλάχιστον ένα</b> από τα τρία: διαρκεί πάνω από 10 δευτερόλεπτα, ή έχει key event, ή έχει 2 ή περισσότερες προβολές σελίδας.</p>
+  <div class="card"><div class="lab">Οκτώ sessions ενός e-shop</div><table class="ord">
+    <tr><th>Session</th><th class="r">Είναι</th></tr>
+    ${SESS.map((s, i) => `<tr><td><b>${i + 1}.</b> ${dur(s[0])}, ${s[1]} ${s[1] === 1 ? 'προβολή σελίδας' : 'προβολές σελίδας'}, ${s[2] ? `key event <span class="mono">${s[2]}</span>` : 'χωρίς key event'}</td><td class="r nw">${sel('e1' + i, ENG)} ${mark(S.c1, okRow(i))}</td></tr>`).join('')}</table>
+    <div><button class="btn" id="c1">Έλεγχος</button></div></div>`;
+  if (S.c1 && !S.ok1) h += `<div class="status bad">Όχι ακόμη. Αρκεί να ισχύει ένα από τα τρία κριτήρια. Πρόσεξε τα sessions που είναι σύντομα αλλά έχουν δεύτερη προβολή ή key event.</div>`;
+  if (S.ok1) {
+    h += `<div class="box sep"><div class="status ok">Σωστά. Τα sessions 3 και 4 κράτησαν λίγα δευτερόλεπτα, αλλά το ένα είχε δεύτερη προβολή σελίδας και το άλλο key event.</div>
+    <div class="q">Engagement rate = engaged sessions ÷ sessions = ${inp('er1')} % ${mark(S.c1b, okE)}</div>
+    <div class="q">Bounce rate = 100% − engagement rate = ${inp('br1')} % ${mark(S.c1b, okB)} <button class="btn" id="c1b">Έλεγχος</button></div>`;
+    if (S.c1b && !S.ok1b) h += `<div class="status bad">Όχι ακόμη. Μέτρησε πόσα από τα οκτώ sessions χαρακτήρισες engaged.</div>`;
+    h += hint('h1', `${e} engaged στα ${n}.`);
+    if (S.ok1b) h += `${mcq('q1', 'Εξήγησέ το: ένας επισκέπτης ανοίγει ένα άρθρο του blog σου, το διαβάζει 4 λεπτά και φεύγει χωρίς να δει άλλη σελίδα. Τι είναι για το GA4;', [
+      'Engaged session, γιατί κράτησε πάνω από 10 δευτερόλεπτα. Δεν είναι bounce, παρότι είδε μόνο μία σελίδα.',
+      'Bounce, γιατί είδε μόνο μία σελίδα.',
+      'Δεν μετρά καθόλου ως session, γιατί δεν έγινε κλικ.'], 0,
+      'Στο παλιό Universal Analytics αυτή η επίσκεψη θα ήταν bounce, γιατί εκεί bounce ήταν το session με μία σελίδα. Στο GA4 το bounce rate είναι απλώς το αντίθετο του engagement rate. Γι’ αυτό δεν συγκρίνουμε τα bounce rates των δύο εργαλείων.')}
+    ${mcqOk('q1', 0) ? nextBtn() : ''}`;
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function s1wire() {
+  $('#c1').onclick = () => { S.c1 = true; if (SESS.every((s, i) => S['e1' + i] === (isEng(s) ? ENG[0] : ENG[1]))) S.ok1 = true; render(); };
+  const b = $('#c1b'); if (b) b.onclick = () => { S.c1b = true; const er = 100 * SESS.filter(isEng).length / SESS.length; if (near(S.er1, er, 0.06) && near(S.br1, 100 - er, 0.06)) S.ok1b = true; render(); };
+}
+
+/* ---------- βήμα 2: η χοάνη της αγοράς ---------- */
+const FSTEPS = ['view_item', 'add_to_cart', 'begin_checkout', 'purchase'];
+const FUN = { d: [4000, 1000, 500, 300], m: [6000, 900, 360, 90] };
+const pass = (k, i) => 100 * FUN[k][i + 1] / FUN[k][i];
+const TRANS = ['view_item → add_to_cart', 'add_to_cart → begin_checkout', 'begin_checkout → purchase'];
+function s2() {
+  const opts = FSTEPS.slice().sort();
+  const okO = i => S['o2' + i] === FSTEPS[i];
+  let h = `<div class="box"><p class="task">Για το GA4 η αγορά είναι μια <b>ακολουθία από events</b>. Βάλε τα τέσσερα e-commerce events στη σειρά που τα στέλνει ένας πελάτης, από την πρώτη ματιά στο προϊόν μέχρι την πληρωμή.</p>
+  <div class="card"><div class="q"><span class="mono">session_start</span>${FSTEPS.map((x, i) => `<span>→</span>${sel('o2' + i, opts)} ${mark(S.c2, okO(i))}`).join('')}</div>
+    <div><button class="btn" id="c2">Έλεγχος</button></div></div>`;
+  if (S.c2 && !S.ok2) h += `<div class="status bad">Όχι ακόμη. Σκέψου τι κάνεις εσύ σε ένα e-shop: βλέπεις το προϊόν, το βάζεις στο καλάθι, ξεκινάς την ολοκλήρωση της παραγγελίας, πληρώνεις.</div>`;
+  if (S.ok2) {
+    const okA = near(S.a2, pass('d', 1), 0.06), okB = near(S.b2, pass('m', 2), 0.06), okC = near(S.c2v, 100 * FUN.m[3] / FUN.m[0], 0.06);
+    h += `<div class="box sep"><p class="task">Από αυτά τα events το GA4 χτίζει τη χοάνη. Οι αριθμοί είναι οι χρήστες ενός μήνα σε ένα υποθετικό e-shop, χωριστά για υπολογιστή και κινητό.</p>
+    <div class="card"><table><tr><th>Event</th><th class="r">Υπολογιστής</th><th class="r">Κινητό</th></tr>
+      ${FSTEPS.map((x, i) => `<tr><td class="mono">${x}</td><td class="r mono">${TH(FUN.d[i])}</td><td class="r mono">${TH(FUN.m[i])}</td></tr>`).join('')}</table></div>
+    <div class="q">Στον υπολογιστή, από όσους έβαλαν προϊόν στο καλάθι ξεκίνησε το checkout το ${inp('a2')} % ${mark(S.c2b, okA)}</div>
+    <div class="q">Στο κινητό, από όσους ξεκίνησαν το checkout αγόρασε το ${inp('b2')} % ${mark(S.c2b, okB)}</div>
+    <div class="q">Στο κινητό, από όσους είδαν προϊόν αγόρασε το ${inp('c2v')} % ${mark(S.c2b, okC)} <button class="btn" id="c2b">Έλεγχος</button></div>`;
+    if (S.c2b && !S.ok2b) h += `<div class="status bad">Όχι ακόμη. Κάθε ποσοστό είναι οι χρήστες του δεύτερου event διά τους χρήστες του πρώτου, επί 100.</div>`;
+    h += hint('h2', `${TH(FUN.d[2])} ÷ ${TH(FUN.d[1])}, ${TH(FUN.m[3])} ÷ ${TH(FUN.m[2])} και ${TH(FUN.m[3])} ÷ ${TH(FUN.m[0])}.`);
+    if (S.ok2b) {
+      h += `<div class="card"><div class="lab">Πόσοι περνούν στο επόμενο βήμα</div><table><tr><th>Από → προς</th><th class="r">Υπολογιστής</th><th class="r">Κινητό</th></tr>
+        ${TRANS.map((t, i) => `<tr><td class="mono">${t}</td><td class="r mono">${G1(pass('d', i))}%</td><td class="r mono">${G1(pass('m', i))}%</td></tr>`).join('')}
+        <tr><td><b>Από το προϊόν στην αγορά</b></td><td class="r mono"><b>${G1(100 * FUN.d[3] / FUN.d[0])}%</b></td><td class="r mono"><b>${G1(100 * FUN.m[3] / FUN.m[0])}%</b></td></tr></table>
+        <div class="small">Η μεγαλύτερη απώλεια είναι παντού στο πρώτο βήμα. Αυτό είναι αναμενόμενο: οι περισσότεροι απλώς κοιτούν.</div></div>
+      <div class="q">Σε ποιο βήμα υστερεί περισσότερο το κινητό σε σχέση με τον υπολογιστή; ${sel('w2', TRANS)} <button class="btn" id="c2c">Έλεγχος</button> ${mark(S.c2c, S.w2 === TRANS[2])}</div>`;
+      if (S.c2c && S.w2 !== TRANS[2]) h += `<div class="status bad">Όχι ακόμη. Σύγκρινε τις δύο στήλες γραμμή προς γραμμή και βρες τη μεγαλύτερη διαφορά.</div>`;
+      if (S.ok2c) h += `${mcq('q2', 'Εξήγησέ το: το κινητό φέρνει περισσότερους επισκέπτες αλλά πολύ λιγότερες αγορές από τον υπολογιστή. Τι θα έλεγχες πρώτα;', [
+        'Τη σελίδα του checkout και της πληρωμής στο κινητό: τη φόρμα, τους τρόπους πληρωμής, την ταχύτητα. Εκεί χάνονται τρεις στους τέσσερις που ήταν έτοιμοι να αγοράσουν.',
+        'Περισσότερη διαφήμιση στο κινητό, για να έρθουν ακόμη περισσότεροι επισκέπτες.',
+        'Τις φωτογραφίες των προϊόντων, γιατί η μεγαλύτερη απώλεια είναι στο πρώτο βήμα.'], 0,
+        'Η διαφήμιση θα έφερνε κι άλλους σε μια χοάνη που έχει τρύπα στο τέλος. Η χοάνη δεν λέει γιατί φεύγουν οι πελάτες, δείχνει όμως σε ποια σελίδα να ψάξεις. Στο τελευταίο βήμα θα φτιάξεις την ίδια χοάνη με πραγματικά δεδομένα.')}
+      ${mcqOk('q2', 0) ? nextBtn() : ''}`;
+    }
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function s2wire() {
+  $('#c2').onclick = () => { S.c2 = true; if (FSTEPS.every((x, i) => S['o2' + i] === x)) S.ok2 = true; render(); };
+  const b = $('#c2b'); if (b) b.onclick = () => { S.c2b = true; if (near(S.a2, pass('d', 1), 0.06) && near(S.b2, pass('m', 2), 0.06) && near(S.c2v, 100 * FUN.m[3] / FUN.m[0], 0.06)) S.ok2b = true; render(); };
+  const c = $('#c2c'); if (c) c.onclick = () => { S.c2c = true; if (S.w2 === TRANS[2]) S.ok2c = true; render(); };
+}
+
+/* ---------- βήμα 3: ποια τεχνική του Explore ---------- */
+const TECH = ['Free-form', 'Funnel exploration', 'Path exploration'];
+const ASK = [
+  ['Τα έσοδα ανά χώρα και συσκευή τις τελευταίες 90 ημέρες, σε έναν πίνακα.', 0],
+  ['Από όσους είδαν προϊόν, πόσοι έφτασαν στην αγορά, και πόσος χρόνος πέρασε ανάμεσα στα βήματα;', 1],
+  ['Πού πηγαίνουν οι χρήστες αμέσως μετά την αρχική σελίδα;', 2],
+  ['Μια χοάνη με δικά μου βήματα (view_item, add_to_wishlist, purchase), μόνο για χρήστες από κινητό.', 1],
+  ['Τι έκαναν οι χρήστες ακριβώς πριν από το purchase;', 2],
+  ['Το engagement rate ανά landing page και κανάλι, με φίλτρο μόνο την Ελλάδα.', 0],
+];
+function s3() {
+  const okRow = i => S['t3' + i] === TECH[ASK[i][1]];
+  let h = `<div class="box"><p class="task">Οι έτοιμες αναφορές απαντούν στις συνηθισμένες ερωτήσεις. Για τις δικές σου ερωτήσεις υπάρχει το <b>Explore</b>, με τρεις βασικές τεχνικές. Διάλεξε την τεχνική που ταιριάζει σε κάθε ερώτηση.</p>
+  <div class="card"><div style="font-size:16px;line-height:1.55"><b>Free-form.</b> Δικός σου πίνακας ή γράφημα, με όποιες διαστάσεις, μετρικές, segments και φίλτρα θέλεις.<br>
+    <b>Funnel exploration.</b> Μια ακολουθία βημάτων που ορίζεις εσύ, με την απώλεια σε κάθε βήμα.<br>
+    <b>Path exploration.</b> Τι έκαναν οι χρήστες πριν ή μετά από ένα event ή μια σελίδα.</div></div>
+  <div class="card"><table class="ord"><tr><th>Η ερώτηση της επιχείρησης</th><th class="r">Τεχνική</th></tr>
+    ${ASK.map((a, i) => `<tr><td>${a[0]}</td><td class="r nw">${sel('t3' + i, TECH)} ${mark(S.c3, okRow(i))}</td></tr>`).join('')}</table>
+    <div><button class="btn" id="c3">Έλεγχος</button></div></div>`;
+  if (S.c3 && !S.ok3) h += `<div class="status bad">Όχι ακόμη. Ρώτα τον εαυτό σου: θέλω έναν πίνακα, μια σειρά βημάτων που ξέρω από πριν, ή να ανακαλύψω τι έγινε πριν και μετά;</div>`;
+  if (S.ok3) h += `<div class="box sep">${mcq('q3', 'Εξήγησέ το: θέλεις να συγκρίνεις τη χοάνη του φετινού Δεκεμβρίου με τη χοάνη του Δεκεμβρίου πριν από δύο χρόνια. Μπορείς να το κάνεις στο Explore;', [
+      'Όχι. Οι explorations δουλεύουν πάνω στα ακατέργαστα events, και αυτά κρατιούνται το πολύ 14 μήνες.',
+      'Ναι. Το Explore έχει όλο το ιστορικό της property, όπως οι έτοιμες αναφορές.',
+      'Ναι, αλλά μόνο με την τεχνική Path exploration.'], 0,
+      'Η διάρκεια ορίζεται στο Admin, στο Data retention, και η αρχική ρύθμιση είναι μόλις 2 μήνες. Άλλαξέ τη σε 14 την πρώτη μέρα που στήνεις το GA4. Οι έτοιμες αναφορές δεν έχουν αυτό το όριο.')}
+    ${mcqOk('q3', 0) ? nextBtn() : ''}</div>`;
+  return h + '</div>';
+}
+function s3wire() {
+  $('#c3').onclick = () => { S.c3 = true; if (ASK.every((a, i) => S['t3' + i] === TECH[a[1]])) S.ok3 = true; render(); };
+}
+
+/* ---------- βήμα 4: γιατί τα νούμερα είναι λιγότερα ---------- */
+const REAL = 1000, ORD = 40, REF = 35, BLK = 10;
+const seen = (r, b) => REAL * (1 - r / 100) * (1 - b / 100);
+function play4() {
+  const r = S.r4 === undefined ? REF : S.r4, b = S.b4 === undefined ? BLK : S.b4, k = seen(r, b) / REAL;
+  const bar = (lab, real, ga, fmt) => `<tr><td style="width:34%">${lab}</td><td><div style="display:flex;align-items:center;gap:8px"><span class="bar" style="width:62%;background:#1B2F6B"></span><span class="mono" style="font-size:14px">${fmt(real)}</span></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span class="bar" style="width:${Math.max(0.5, 62 * k)}%;background:#D9690F"></span><span class="mono" style="font-size:14px;font-weight:700">${fmt(ga)}</span></div></td></tr>`;
+  return `<table>${bar('Επισκέπτες', REAL, REAL * k, TH)}${bar('Αγορές', ORD, ORD * k, v => G1(v))}</table>
+    <div class="q small"><span><span class="bar" style="width:14px;background:#1B2F6B"></span> πραγματικά</span><span><span class="bar" style="width:14px;background:#D9690F"></span> όσα βλέπει το GA4</span></div>
+    <div class="stat"><div><b>${G1(100 * k)}%</b>των επισκεπτών φτάνει στο GA4</div><div><b>${G1(100 * ORD / REAL)}%</b>conversion rate στην πραγματικότητα</div><div><b>${G1(100 * (ORD * k) / (REAL * k))}%</b>conversion rate στο GA4</div></div>`;
+}
+function s4() {
+  const v = seen(REF, BLK), o = ORD * v / REAL;
+  const okV = near(S.v4, v, 0.6), okO = near(S.o4, o, 0.65), okR = near(S.cr4, 100 * ORD / REAL, 0.06), okG = near(S.cg4, 100 * ORD / REAL, 0.16);
+  let h = `<div class="box"><p class="task">Το GA4 δεν βλέπει όλους τους επισκέπτες. Στην ΕΕ τα cookies του analytics θέλουν συγκατάθεση, και μερικοί browsers μπλοκάρουν το tag. Υπολόγισε πόσο μεγάλο είναι το κενό.</p>
+  <div class="card case"><div class="lab">Μια μέρα στο e-shop σου</div><div style="font-size:16px;line-height:1.55">Μπήκαν <b>${TH(REAL)}</b> πραγματικοί επισκέπτες και το σύστημα παραγγελιών έγραψε <b>${ORD}</b> παραγγελίες.<br>
+    Το <b>${REF}%</b> των επισκεπτών πάτησε «Απόρριψη» στο cookie banner. Το site δουλεύει με Consent Mode σε λειτουργία Basic, άρα γι’ αυτούς το tag δεν φορτώνει καθόλου.<br>
+    Από όσους αποδέχθηκαν, το <b>${BLK}%</b> έχει ad blocker που κόβει το tag.<br>
+    Υπόθεσε ότι όσοι λείπουν αγοράζουν όσο συχνά και οι υπόλοιποι.</div></div>
+  <div class="q">Το GA4 βλέπει ${inp('v4')} επισκέπτες ${mark(S.c4, okV)} και περίπου ${inp('o4')} αγορές ${mark(S.c4, okO)}</div>
+  <div class="q">Conversion rate στην πραγματικότητα ${inp('cr4')} % ${mark(S.c4, okR)} και μέσα στο GA4 ${inp('cg4')} % ${mark(S.c4, okG)} <button class="btn" id="c4">Έλεγχος</button></div>`;
+  if (S.c4 && !S.ok4) h += `<div class="status bad">Όχι ακόμη. Πρώτα αφαίρεσε όσους αρνήθηκαν, και από όσους μένουν αφαίρεσε όσους έχουν ad blocker. Το conversion rate είναι αγορές ÷ επισκέπτες.</div>`;
+  h += hint('h4', `${TH(REAL)} × ${G1((100 - REF) / 100)} × ${G1((100 - BLK) / 100)} για τους επισκέπτες. Οι αγορές μειώνονται με την ίδια αναλογία.`);
+  if (S.ok4) {
+    h += `<div class="box sep"><div class="status ok">Το GA4 βλέπει ${TH(v)} από τους ${TH(REAL)} επισκέπτες και περίπου ${Math.round(o)} από τις ${ORD} αγορές. Το conversion rate όμως βγαίνει ίδιο, ${G1(100 * ORD / REAL)}%, γιατί λείπουν με την ίδια αναλογία και επισκέπτες και αγορές.</div>
+    <div class="card"><div class="lab">Δοκίμασε άλλα ποσοστά</div>
+      <label class="small">Αρνούνται τα cookies: <b id="r4v">${S.r4 === undefined ? REF : S.r4}%</b><br><input type="range" min="0" max="70" step="5" value="${S.r4 === undefined ? REF : S.r4}" data-rng="r4" style="width:100%"></label>
+      <label class="small">Έχουν ad blocker, από όσους αποδέχονται: <b id="b4v">${S.b4 === undefined ? BLK : S.b4}%</b><br><input type="range" min="0" max="30" step="5" value="${S.b4 === undefined ? BLK : S.b4}" data-rng="b4" style="width:100%"></label>
+      <div id="play4" class="box" style="gap:10px">${play4()}</div>
+      <div class="small">Τα πλήθη αλλάζουν πολύ, η αναλογία μένει. Αυτό ισχύει μόνο όσο όσοι λείπουν μοιάζουν με όσους φαίνονται, κάτι που δεν είναι πάντα αλήθεια. Σε μεγάλα sites το GA4 καλύπτει μέρος του κενού με behavioral modeling, όταν το Consent Mode είναι σε λειτουργία Advanced.</div></div>
+    ${mcq('q4', `Εξήγησέ το: στο τέλος του μήνα το GA4 δείχνει πολύ λιγότερες αγορές από το σύστημα παραγγελιών. Ποιο νούμερο δίνεις στον λογιστή, και σε τι χρησιμεύει το άλλο;`, [
+      'Το σύστημα παραγγελιών για τα έσοδα. Το GA4 για τάσεις και αναλογίες: ποιο κανάλι αποδίδει, σε ποιο βήμα της χοάνης χάνονται οι πελάτες.',
+      'Το GA4, γιατί είναι εργαλείο της Google και μετρά με μεγαλύτερη ακρίβεια.',
+      'Τον μέσο όρο των δύο, για να μοιραστεί το σφάλμα.'], 0,
+      'Τα νούμερα του GA4 είναι δείγμα. Τα διαβάζουμε ως τάσεις και αναλογίες, και τα διασταυρώνουμε πάντα με τις παραγγελίες.')}
+    ${mcqOk('q4', 0) ? nextBtn() : ''}</div>`;
+  }
+  return h + '</div>';
+}
+function s4wire() {
+  $('#c4').onclick = () => {
+    S.c4 = true; const v = seen(REF, BLK), o = ORD * v / REAL;
+    if (near(S.v4, v, 0.6) && near(S.o4, o, 0.65) && near(S.cr4, 100 * ORD / REAL, 0.06) && near(S.cg4, 100 * ORD / REAL, 0.16)) S.ok4 = true; render();
+  };
+  $$('[data-rng]').forEach(el => el.addEventListener('input', () => { S[el.dataset.rng] = +el.value; $('#' + el.dataset.rng + 'v').textContent = el.value + '%'; $('#play4').innerHTML = play4(); }));
+}
+
+/* ---------- βήμα 5: στο demo account ---------- */
+const DEMO = [
+  ['Ποιες τρεις σελίδες έχουν τις περισσότερες προβολές; Ποιος είναι ο μέσος χρόνος εμπλοκής στην αρχική;', 'Reports → Engagement → Pages and screens. Όρισε την περίοδο στις τελευταίες 28 ημέρες. Οι προβολές είναι στη στήλη Views και ο χρόνος στη στήλη Average engagement time.', 2],
+  ['Ποιο προϊόν έχει τα περισσότερα έσοδα; Πόσα τεμάχιά του πουλήθηκαν;', 'Reports → Monetization → Ecommerce purchases. Πάτησε στην επικεφαλίδα της στήλης Item revenue για ταξινόμηση και διάβασε δίπλα τη στήλη Items purchased.', 2],
+  ['Φτιάξε τη χοάνη view_item → add_to_cart → begin_checkout → purchase. Πού είναι η μεγαλύτερη απώλεια;', 'Explore → Funnel exploration. Στο Steps πάτησε το μολύβι και όρισε ένα βήμα για κάθε event. Η έτοιμη εκδοχή βρίσκεται στο Reports → Monetization → Purchase journey.', 2],
+  ['Είναι η απώλεια μεγαλύτερη στο κινητό ή στον υπολογιστή; Σε ποιο βήμα διαφέρουν περισσότερο;', 'Στην ίδια χοάνη, σύρε τη διάσταση Device category στο πεδίο Breakdown.', 2],
+  ['Γράψε μία παράγραφο: τι θα πρότεινες στον υπεύθυνο μάρκετινγκ του καταστήματος;', 'Στήριξε την πρότασή σου σε έναν αριθμό από τις προηγούμενες απαντήσεις.', 4],
+];
+function loadNotes() { try { const d = JSON.parse(localStorage.getItem('ga4guide2') || '{}'); DEMO.forEach((x, i) => { if (S['n5' + i] === undefined && d[i]) S['n5' + i] = d[i]; }); } catch (e) {} }
+function saveNotes() { try { localStorage.setItem('ga4guide2', JSON.stringify(DEMO.map((x, i) => S['n5' + i] || ''))); } catch (e) {} }
+const filled5 = () => DEMO.every((x, i) => (S['n5' + i] || '').trim().length > 1);
+function s5() {
+  loadNotes();
+  let h = `<div class="box"><p class="task">Τώρα στα πραγματικά δεδομένα. Άνοιξε το demo account του Google Merchandise Store σε άλλη καρτέλα και απάντησε στις πέντε ερωτήσεις, για τις τελευταίες 28 ημέρες.</p>
+  <div class="card case"><div class="lab">Πριν ξεκινήσεις</div><div style="font-size:16px;line-height:1.5">Συνδέσου με λογαριασμό Google, άνοιξε το άρθρο <a href="https://support.google.com/analytics/answer/6367342" target="_blank" rel="noopener">Demo account</a> και πάτησε τον σύνδεσμο για το Google Merchandise Store. Τα δεδομένα είναι ζωντανά και αλλάζουν κάθε μέρα, γι’ αυτό η σελίδα δεν ελέγχει τις απαντήσεις σου. Τα ονόματα των στηλών μπορεί να διαφέρουν λίγο από όσα γράφει εδώ. Οι σημειώσεις σου αποθηκεύονται μόνο σε αυτόν τον browser.</div></div>`;
+  DEMO.forEach(([q, how, rows], i) => {
+    h += `<div class="card"><div style="font-size:17px;line-height:1.45"><b>${i + 1}.</b> ${q}</div><div class="small">${how}</div><textarea data-note="${i}" rows="${rows}" style="font:inherit;font-size:15px;padding:8px 10px;border:2px solid var(--navy);border-radius:8px;background:var(--tint);color:var(--navy);width:100%;resize:vertical" placeholder="Η απάντησή σου">${esc(S['n5' + i] || '')}</textarea></div>`;
+  });
+  h += `<div class="q"><button class="btn" id="c5">Τελείωσα</button><button class="btn" id="copy5">Αντιγραφή απαντήσεων</button><span class="small" id="copied5"></span></div>`;
+  if (S.c5 && !filled5()) h += `<div class="status bad">Λείπουν απαντήσεις. Συμπλήρωσε και τα πέντε πεδία.</div>`;
+  if (S.c5 && filled5()) h += `<div class="done">Ολοκλήρωσες τον οδηγό. Φέρε τις απαντήσεις σου στο μάθημα.</div>`;
+  return h + '</div>';
+}
+function s5wire() {
+  $$('[data-note]').forEach(el => el.addEventListener('input', () => { S['n5' + el.dataset.note] = el.value; saveNotes(); }));
+  $('#c5').onclick = () => { S.c5 = true; render(); };
+  $('#copy5').onclick = () => {
+    const txt = DEMO.map(([q], i) => `${i + 1}. ${q}\n${S['n5' + i] || ''}`).join('\n\n');
+    const done = () => { $('#copied5').textContent = 'Αντιγράφηκαν.'; };
+    try { navigator.clipboard.writeText(txt).then(done, () => { $('#copied5').textContent = 'Η αντιγραφή δεν επιτράπηκε. Επίλεξε το κείμενο με το χέρι.'; }); } catch (e) { $('#copied5').textContent = 'Η αντιγραφή δεν επιτράπηκε. Επίλεξε το κείμενο με το χέρι.'; }
+  };
+}
+
+/* ---------- βήματα ---------- */
+const STEPS = [
+  { label: 'Engaged ή όχι;', title: '1. Engaged ή όχι;', html: s1, wire: s1wire, ok: () => mcqOk('q1', 0) },
+  { label: 'Η χοάνη', title: '2. Η χοάνη της αγοράς', html: s2, wire: s2wire, ok: () => mcqOk('q2', 0) },
+  { label: 'Explore', title: '3. Ποια τεχνική του Explore;', html: s3, wire: s3wire, ok: () => mcqOk('q3', 0) },
+  { label: 'Τα νούμερα', title: '4. Γιατί τα νούμερα είναι λιγότερα;', html: s4, wire: s4wire, ok: () => mcqOk('q4', 0) },
+  { label: 'Demo account', title: '5. Στο demo account', html: s5, wire: s5wire, ok: () => !!S.c5 && filled5() },
+];
+
+function drawStepper() {
+  $('#stepper').innerHTML = STEPS.map((s, i) => {
+    const bg = i === S.step ? '#1B2F6B' : STEPS[i].ok() ? '#26314F' : '#5A6385';
+    return `<button data-go="${i}" style="background:${bg}"><span class="n">${i + 1} ${STEPS[i].ok() ? '✓' : ''}</span><span class="l">${s.label}</span></button>`;
+  }).join('');
+  $$('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+}
+function render() {
+  const st = STEPS[S.step];
+  $('#title').textContent = st.title;
+  $('#stage').innerHTML = st.html();
+  wireInputs();
+  st.wire();
+  drawStepper();
+  $('#pos').textContent = `${S.step + 1} / ${STEPS.length}`;
+  $('#prev').style.opacity = S.step > 0 ? 1 : .4;
+  $('#next').style.opacity = S.step < STEPS.length - 1 ? 1 : .4;
+}
+function go(i) {
+  if (i < 0 || i >= STEPS.length) return;
+  S.step = i; S.max = Math.max(S.max, i);
+  try { history.replaceState(null, '', '#step' + (i + 1)); } catch (e) {}
+  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('#prev').onclick = () => go(S.step - 1);
+$('#next').onclick = () => go(S.step + 1);
+const m = location.hash.match(/step(\d)/);
+S.step = m ? Math.min(Math.max(+m[1] - 1, 0), STEPS.length - 1) : 0;
+render();
+</script>
+</body>
+</html>
