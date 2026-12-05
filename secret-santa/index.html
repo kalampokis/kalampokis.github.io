@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Secret Santa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123F33'/%3E%3Cpath d='M11 5h10l5 5v17H6V10z' fill='%23DDBE90'/%3E%3Ccircle cx='16' cy='10' r='2.4' fill='%23123F33'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,800;1,500;1,800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --spruce:#123F33;
+  --spruce-deep:#0C2E25;
+  --snow:#F2F7F3;
+  --mist:#B8CCC2;
+  --gold:#E7B84B;
+  --red:#C8102E;
+  --kraft:#DDBE90;
+  --kraft-light:#EAD3AD;
+  --ink:#231A10;
+  --display:"Alegreya",Georgia,"Times New Roman",serif;
+  --text:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;overflow-x:hidden;
+  color:var(--snow);
+  font:400 1.0625rem/1.5 var(--text);
+  background-color:var(--spruce);
+  background-image:
+    radial-gradient(circle,rgba(231,184,75,.24) 1.5px,transparent 2.2px),
+    radial-gradient(circle,rgba(231,184,75,.12) 1.5px,transparent 2.2px);
+  background-size:36px 36px;
+  background-position:0 0,18px 18px;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* language bar */
+.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.1rem;padding:1rem 1rem 0}
+.langs button{background:none;border:0;padding:.25rem 0;color:var(--mist);cursor:pointer;border-bottom:2px solid transparent}
+.langs button[aria-current="true"]{color:var(--snow);border-bottom-color:var(--gold)}
+
+main{width:min(100% - 2.5rem,34rem);margin:0 auto;padding:1.5rem 0 4rem}
+h1{font:800 clamp(2.5rem,10vw,3.75rem)/1.02 var(--display);margin:1.25rem 0 .75rem;letter-spacing:-.01em}
+h2{font:800 1.6rem/1.15 var(--display);margin:2.5rem 0 .4rem}
+h3{font:800 1.3rem/1.2 var(--display);margin:2.25rem 0 .3rem}
+p{margin:0 0 1rem}
+.lede{font-size:1.2rem;max-width:30rem}
+.help{color:var(--mist);max-width:32rem}
+
+/* form */
+.fam{display:flex;gap:.5rem;margin-bottom:.6rem}
+.fam input{flex:1;min-width:0}
+input[type=text],textarea,select{
+  background:var(--snow);color:var(--ink);border:0;border-radius:8px;padding:.7rem .85rem;
+}
+input[type=text],textarea{width:100%}
+textarea{min-height:5rem;resize:vertical;display:block}
+::placeholder{color:#6f7f77;opacity:1}
+.field{display:block;margin-top:1.25rem}
+.field > span{display:block;margin-bottom:.35rem;font-weight:500}
+.check{display:flex;gap:.7rem;align-items:flex-start;margin:1.5rem 0 0;cursor:pointer}
+.check input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;accent-color:var(--gold);flex:none}
+
+button.btn{
+  border:1.5px solid transparent;border-radius:10px;padding:.8rem 1.4rem;
+  font-weight:700;cursor:pointer;line-height:1.2;
+}
+.btn.primary{background:var(--red);color:#fff;margin-top:2rem;font-size:1.15rem}
+.btn.solid{background:var(--snow);color:var(--ink)}
+.btn.ghost{background:transparent;border-color:var(--mist);color:var(--snow)}
+.btn.small{padding:.5rem .9rem;font-size:1rem}
+.btn.primary + .help{margin-top:.75rem}
+.error{background:var(--snow);color:#8E0B20;border-left:6px solid var(--red);border-radius:6px;padding:.75rem 1rem;margin:1.5rem 0 0;font-weight:500}
+
+/* results */
+.results{margin-top:3rem;border-top:2px solid var(--gold);padding-top:.5rem}
+.links{list-style:none;margin:1rem 0 0;padding:0}
+.links li{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.65rem 0;border-bottom:1px solid rgba(242,247,243,.2)}
+.links .who{flex:1 1 7rem;font:500 1.3rem/1.2 var(--display);overflow-wrap:anywhere}
+.links select{padding:.5rem .6rem;max-width:11rem}
+.group-row{display:flex;gap:.5rem;margin-top:1rem}
+.group-row input{flex:1;min-width:0}
+
+/* the gift tag */
+.reveal{text-align:center;padding-top:0}
+.hang{position:relative;width:min(76vw,310px);margin:104px auto 0;transform-origin:50% -76px}
+.hang::before{ /* twine */
+  content:"";position:absolute;left:50%;top:-76px;width:3px;margin-left:-1.5px;
+  height:calc(76px + 5% + 11px);background:var(--red);border-radius:2px;z-index:2;pointer-events:none;
+}
+.hang::after{ /* pin */
+  content:"";position:absolute;left:50%;top:-84px;width:16px;height:16px;margin-left:-8px;
+  border-radius:50%;background:var(--gold);box-shadow:0 2px 0 rgba(4,20,15,.35);z-index:3;
+}
+.hang.swing{animation:swing 2.6s cubic-bezier(.3,.1,.3,1) both}
+@keyframes swing{
+  0%{transform:rotate(-7deg)}
+  28%{transform:rotate(4.5deg)}
+  52%{transform:rotate(-2.6deg)}
+  74%{transform:rotate(1.2deg)}
+  100%{transform:rotate(0)}
+}
+.tag{
+  display:block;width:100%;aspect-ratio:10/14;padding:0;border:0;background:none;cursor:pointer;
+  color:var(--ink);perspective:1100px;filter:drop-shadow(0 14px 18px rgba(4,20,15,.5));
+  -webkit-tap-highlight-color:transparent;
+}
+.tag:focus-visible{outline-offset:8px}
+.tag-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tag.shown .tag-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24% 10% 9%;text-align:center;background:var(--kraft);
+  clip-path:polygon(27% 0,73% 0,100% 15%,100% 100%,0 100%,0 15%);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.face.back{background:var(--kraft-light);transform:rotateY(180deg)}
+.face::before{ /* punched hole */
+  content:"";position:absolute;top:5%;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;
+  background:var(--spruce-deep);box-shadow:0 0 0 5px #F5E7CB;
+}
+.lbl{font:500 1.05rem/1.2 var(--text);color:rgba(35,26,16,.72)}
+.giver{font:italic 500 1.8rem/1.15 var(--display);overflow-wrap:anywhere;max-width:100%}
+.dash{width:64%;border-top:2px dashed rgba(35,26,16,.4);margin:1rem 0}
+.q{font:800 5.5rem/1 var(--display);color:var(--red)}
+.rcv{font:800 clamp(2.2rem,11vw,3.3rem)/1.05 var(--display);overflow-wrap:anywhere;max-width:100%;margin-top:.15rem}
+.back .giver{font-size:1.35rem}
+.hint{margin:2rem auto 0;max-width:20rem;font-size:1.15rem}
+.facts{margin:1.75rem auto 0;max-width:22rem;color:var(--mist)}
+.facts b{color:var(--snow);font-weight:700}
+.facts p{margin:0 0 .25rem}
+.facts .note{margin-top:1rem;font:italic 500 1.25rem/1.4 var(--display);color:var(--snow)}
+.linkish{background:none;border:0;padding:.5rem;margin-top:1.5rem;color:var(--mist);text-decoration:underline;cursor:pointer}
+
+/* group link: pick your name */
+.who-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:1.5rem;text-align:left}
+.who-grid button{
+  position:relative;background:var(--kraft);color:var(--ink);border:0;border-radius:6px;cursor:pointer;
+  padding:.85rem .8rem .85rem 2.3rem;font:500 1.25rem/1.2 var(--display);text-align:left;overflow-wrap:anywhere;
+}
+.who-grid button::before{content:"";position:absolute;left:.8rem;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--spruce-deep)}
+.confirm{margin-top:2.5rem}
+.confirm .btn.primary{margin-top:.5rem}
+
+@media (prefers-reduced-motion:reduce){
+  .hang.swing{animation:none}
+  .tag-inner{transition:none}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:2rem;text-align:center">This page needs JavaScript.</p></noscript>
+<div id="app"></div>
+<script>
+(function(){
+"use strict";
+
+var LANGS=[["el","Ελληνικά"],["en","English"],["es","Español"],["it","Italiano"]];
+
+var L={
+en:{
+  title:"Secret Santa",
+  subtitle:"Draw names for your group. Each person gets a link that shows only who they give to.",
+  families_h:"Who's taking part",
+  families_help:"One box per family. Separate names with commas. Someone on their own gets a box to themselves.",
+  family_ph:"Names, separated by commas",
+  family_n:"Family {n}",
+  add_family:"Add a family",
+  remove:"Remove",
+  rule:"Nobody gives to someone in their own family",
+  budget:"Budget per gift",budget_ph:"e.g. 20 €",
+  date:"When you exchange gifts",date_ph:"e.g. 24 December",
+  note:"Message for everyone (optional)",
+  draw:"Draw names",redraw:"Draw again",
+  redraw_warn:"Drawing again changes every match. Links you already sent keep showing the old draw.",
+  err_few:"Add at least 3 people.",
+  err_dup:"Two people are called {name}. Add an initial so they can be told apart.",
+  err_rule:"No draw fits the family rule with these names. Turn the rule off or split the largest family.",
+  done_h:"Names are drawn",
+  done_p:"{n} people. Nobody has seen who got whom, including you.",
+  personal_h:"A private link for each person",
+  personal_p:"Send each person their own link. It shows only their match, in the language you pick.",
+  group_h:"One link for everyone",
+  group_p:"Post it in the group chat and each person taps their own name. It relies on everyone opening only their own.",
+  copy:"Copy link",copied:"Copied",copy_fail:"Couldn't copy",share:"Share",
+  lang_auto:"Phone's language",lang_for:"Language for {name}",
+  saved_note:"The draw is saved on this device, so you can come back to this page for the links.",
+  share_text:"{name}, this is your Secret Santa link. It's only for you.",
+  from:"From",to:"To",
+  tap:"Tap the tag to see who you give to",
+  secret:"Don't tell anyone. That's the whole game.",
+  show_a:"Show the name",hide_a:"Hide the name",
+  budget_l:"Budget",date_l:"Gift exchange",
+  who:"Who are you?",who_p:"Tap your own name. Please don't open anyone else's.",
+  confirm_p:"You picked {name}.",confirm:"I'm {name}, show my match",not_me:"That's not me",
+  bad_link:"This link is incomplete. Ask for it again."
+},
+el:{
+  title:"Μυστικός Άγιος Βασίλης",
+  subtitle:"Κάντε κλήρωση για την παρέα σας. Ο καθένας παίρνει έναν σύνδεσμο που δείχνει μόνο σε ποιον κάνει δώρο.",
+  families_h:"Ποιοι συμμετέχουν",
+  families_help:"Ένα πλαίσιο για κάθε οικογένεια. Χωρίστε τα ονόματα με κόμμα. Όποιος είναι μόνος του μπαίνει σε δικό του πλαίσιο.",
+  family_ph:"Ονόματα, χωρισμένα με κόμμα",
+  family_n:"Οικογένεια {n}",
+  add_family:"Προσθήκη οικογένειας",
+  remove:"Αφαίρεση",
+  rule:"Κανείς δεν κάνει δώρο σε μέλος της οικογένειάς του",
+  budget:"Ποσό ανά δώρο",budget_ph:"π.χ. 20 €",
+  date:"Πότε ανταλλάσσουμε δώρα",date_ph:"π.χ. 24 Δεκεμβρίου",
+  note:"Μήνυμα για όλους (προαιρετικό)",
+  draw:"Κλήρωση",redraw:"Νέα κλήρωση",
+  redraw_warn:"Η νέα κλήρωση αλλάζει όλα τα ζευγάρια. Οι σύνδεσμοι που έχετε ήδη στείλει θα δείχνουν την παλιά.",
+  err_few:"Προσθέστε τουλάχιστον 3 άτομα.",
+  err_dup:"Δύο άτομα έχουν το όνομα {name}. Προσθέστε ένα αρχικό για να ξεχωρίζουν.",
+  err_rule:"Δεν βγαίνει κλήρωση με τον κανόνα της οικογένειας. Απενεργοποιήστε τον ή χωρίστε τη μεγαλύτερη οικογένεια.",
+  done_h:"Η κλήρωση έγινε",
+  done_p:"{n} άτομα. Κανείς δεν έχει δει ποιος έχει ποιον, ούτε εσείς.",
+  personal_h:"Προσωπικός σύνδεσμος για τον καθένα",
+  personal_p:"Στείλτε στον καθένα τον δικό του σύνδεσμο. Δείχνει μόνο σε ποιον κάνει δώρο, στη γλώσσα που θα επιλέξετε.",
+  group_h:"Ένας σύνδεσμος για όλους",
+  group_p:"Στείλτε τον στην ομαδική συνομιλία και ο καθένας πατά το δικό του όνομα. Προϋποθέτει ότι κανείς δεν θα ανοίξει το όνομα άλλου.",
+  copy:"Αντιγραφή",copied:"Αντιγράφηκε",copy_fail:"Δεν αντιγράφηκε",share:"Αποστολή",
+  lang_auto:"Γλώσσα κινητού",lang_for:"Γλώσσα για: {name}",
+  saved_note:"Η κλήρωση αποθηκεύεται σε αυτή τη συσκευή, ώστε να βρείτε ξανά τους συνδέσμους σε αυτή τη σελίδα.",
+  share_text:"{name}, αυτός είναι ο σύνδεσμός σου για τον Μυστικό Άγιο Βασίλη. Είναι μόνο για σένα.",
+  from:"Από",to:"Για",
+  tap:"Πάτησε την ετικέτα για να δεις σε ποιον κάνεις δώρο",
+  secret:"Μην το πεις σε κανέναν. Αυτό είναι όλο το παιχνίδι.",
+  show_a:"Δείξε το όνομα",hide_a:"Κρύψε το όνομα",
+  budget_l:"Ποσό",date_l:"Ανταλλαγή δώρων",
+  who:"Ποιος είσαι;",who_p:"Πάτησε το δικό σου όνομα. Μην ανοίξεις το όνομα κάποιου άλλου.",
+  confirm_p:"Διάλεξες: {name}.",confirm:"Το όνομά μου είναι {name}, δείξε μου",not_me:"Δεν είμαι εγώ",
+  bad_link:"Ο σύνδεσμος δεν είναι ολόκληρος. Ζήτησέ τον ξανά."
+},
+es:{
+  title:"Amigo invisible",
+  subtitle:"Haz el sorteo de tu grupo. Cada persona recibe un enlace que solo muestra a quién le regala.",
+  families_h:"Quién participa",
+  families_help:"Una casilla por familia. Separa los nombres con comas. Quien va solo tiene su propia casilla.",
+  family_ph:"Nombres, separados por comas",
+  family_n:"Familia {n}",
+  add_family:"Añadir una familia",
+  remove:"Quitar",
+  rule:"Nadie regala a alguien de su propia familia",
+  budget:"Presupuesto por regalo",budget_ph:"p. ej. 20 €",
+  date:"Cuándo intercambiamos los regalos",date_ph:"p. ej. 24 de diciembre",
+  note:"Mensaje para todos (opcional)",
+  draw:"Hacer el sorteo",redraw:"Repetir el sorteo",
+  redraw_warn:"Repetir el sorteo cambia todas las parejas. Los enlaces ya enviados seguirán mostrando el sorteo anterior.",
+  err_few:"Añade al menos 3 personas.",
+  err_dup:"Hay dos personas llamadas {name}. Añade una inicial para distinguirlas.",
+  err_rule:"No hay sorteo posible con la regla de familia. Desactívala o divide la familia más grande.",
+  done_h:"Sorteo hecho",
+  done_p:"{n} personas. Nadie ha visto a quién le ha tocado cada uno, tú tampoco.",
+  personal_h:"Un enlace privado para cada persona",
+  personal_p:"Envía a cada persona su enlace. Solo muestra a quién le regala, en el idioma que elijas.",
+  group_h:"Un solo enlace para todos",
+  group_p:"Ponlo en el chat del grupo y cada persona toca su propio nombre. Depende de que nadie abra el de otro.",
+  copy:"Copiar",copied:"Copiado",copy_fail:"No se pudo copiar",share:"Enviar",
+  lang_auto:"Idioma del móvil",lang_for:"Idioma para {name}",
+  saved_note:"El sorteo se guarda en este dispositivo, así puedes volver a esta página a por los enlaces.",
+  share_text:"{name}, este es tu enlace del amigo invisible. Es solo para ti.",
+  from:"De",to:"Para",
+  tap:"Toca la etiqueta para ver a quién le regalas",
+  secret:"No se lo digas a nadie. En eso consiste el juego.",
+  show_a:"Mostrar el nombre",hide_a:"Ocultar el nombre",
+  budget_l:"Presupuesto",date_l:"Intercambio de regalos",
+  who:"¿Quién eres?",who_p:"Toca tu propio nombre. No abras el de otra persona.",
+  confirm_p:"Has elegido: {name}.",confirm:"Soy {name}, enséñamelo",not_me:"No soy yo",
+  bad_link:"El enlace está incompleto. Pídelo de nuevo."
+},
+it:{
+  title:"Babbo Natale segreto",
+  subtitle:"Fai il sorteggio per il tuo gruppo. Ognuno riceve un link che mostra solo a chi fa il regalo.",
+  families_h:"Chi partecipa",
+  families_help:"Una casella per famiglia. Separa i nomi con le virgole. Chi è da solo ha una casella tutta sua.",
+  family_ph:"Nomi, separati da virgole",
+  family_n:"Famiglia {n}",
+  add_family:"Aggiungi una famiglia",
+  remove:"Rimuovi",
+  rule:"Nessuno fa il regalo a qualcuno della propria famiglia",
+  budget:"Budget per regalo",budget_ph:"es. 20 €",
+  date:"Quando ci scambiamo i regali",date_ph:"es. 24 dicembre",
+  note:"Messaggio per tutti (facoltativo)",
+  draw:"Fai il sorteggio",redraw:"Rifai il sorteggio",
+  redraw_warn:"Un nuovo sorteggio cambia tutti gli abbinamenti. I link già inviati continueranno a mostrare quello vecchio.",
+  err_few:"Aggiungi almeno 3 persone.",
+  err_dup:"Due persone si chiamano {name}. Aggiungi un'iniziale per distinguerle.",
+  err_rule:"Con la regola della famiglia non esiste un sorteggio valido. Disattivala o dividi la famiglia più numerosa.",
+  done_h:"Sorteggio fatto",
+  done_p:"{n} persone. Nessuno ha visto gli abbinamenti, nemmeno tu.",
+  personal_h:"Un link privato per ogni persona",
+  personal_p:"Manda a ognuno il suo link. Mostra solo a chi fa il regalo, nella lingua che scegli.",
+  group_h:"Un solo link per tutti",
+  group_p:"Mettilo nella chat di gruppo e ognuno tocca il proprio nome. Funziona solo se nessuno apre quello di un altro.",
+  copy:"Copia",copied:"Copiato",copy_fail:"Copia non riuscita",share:"Invia",
+  lang_auto:"Lingua del telefono",lang_for:"Lingua per {name}",
+  saved_note:"Il sorteggio resta salvato su questo dispositivo, così puoi tornare su questa pagina per i link.",
+  share_text:"{name}, questo è il tuo link per il Babbo Natale segreto. È solo per te.",
+  from:"Da",to:"Per",
+  tap:"Tocca l'etichetta per vedere a chi fai il regalo",
+  secret:"Non dirlo a nessuno. Il gioco è tutto qui.",
+  show_a:"Mostra il nome",hide_a:"Nascondi il nome",
+  budget_l:"Budget",date_l:"Scambio dei regali",
+  who:"Chi sei?",who_p:"Tocca il tuo nome. Non aprire quello di un altro.",
+  confirm_p:"Hai scelto: {name}.",confirm:"Sono {name}, fammi vedere",not_me:"Non sono io",
+  bad_link:"Il link è incompleto. Chiedilo di nuovo."
+}
+};
+
+/* ---------- state ---------- */
+var S={
+  lang:"en",view:"setup",
+  families:["","",""],rule:true,budget:"",date:"",note:"",
+  langs:{},          // name -> language of that person's link
+  result:null,       // {names:[...], a:[...]}  a[i] = index of the person i gives to
+  error:null,
+  payload:null,who:null,confirmed:false,shown:false,swung:false
+};
+
+function tl(lang,key,params){
+  var s=(L[lang]&&L[lang][key])||L.en[key]||key;
+  return s.replace(/\{(\w+)\}/g,function(m,k){return params&&params[k]!=null?params[k]:m;});
+}
+function t(key,params){return tl(S.lang,key,params);}
+
+/* ---------- storage (best effort) ---------- */
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+
+/* ---------- link payloads: scrambled so a match can't be read off the URL ---------- */
+function enc(obj){
+  var data=new TextEncoder().encode(JSON.stringify(obj));
+  var key=crypto.getRandomValues(new Uint8Array(4));
+  var out=new Uint8Array(data.length+4);
+  out.set(key);
+  for(var i=0;i<data.length;i++) out[i+4]=data[i]^key[i%4]^((i*31)&255);
+  var s="";
+  for(var j=0;j<out.length;j++) s+=String.fromCharCode(out[j]);
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function dec(str){
+  try{
+    var b64=str.replace(/-/g,"+").replace(/_/g,"/");
+    while(b64.length%4) b64+="=";
+    var s=atob(b64);
+    var key=[s.charCodeAt(0),s.charCodeAt(1),s.charCodeAt(2),s.charCodeAt(3)];
+    var d=new Uint8Array(s.length-4);
+    for(var i=0;i<d.length;i++) d[i]=s.charCodeAt(i+4)^key[i%4]^((i*31)&255);
+    return JSON.parse(new TextDecoder().decode(d));
+  }catch(e){return null;}
+}
+
+/* ---------- the draw ---------- */
+function randInt(n){ // unbiased integer in [0, n)
+  var lim=Math.floor(4294967296/n)*n,x=new Uint32Array(1);
+  do{crypto.getRandomValues(x);}while(x[0]>=lim);
+  return x[0]%n;
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){var j=randInt(i+1),tmp=a[i];a[i]=a[j];a[j]=tmp;}
+  return a;
+}
+// people: [{name, fam}] -> array a where a[i] is who person i gives to, or null if impossible
+function drawNames(people,blockFamily){
+  var n=people.length,i;
+  if(blockFamily){
+    var count={},max=0;
+    for(i=0;i<n;i++){count[people[i].fam]=(count[people[i].fam]||0)+1;max=Math.max(max,count[people[i].fam]);}
+    if(max>n-max) return null; // the largest family has nobody left to give to
+  }
+  var base=[];for(i=0;i<n;i++) base.push(i);
+  for(var tries=0;tries<200000;tries++){
+    var p=shuffle(base.slice()),ok=true;
+    for(i=0;i<n;i++){
+      if(p[i]===i||(blockFamily&&people[p[i]].fam===people[i].fam)){ok=false;break;}
+    }
+    if(ok) return p;
+  }
+  return null;
+}
+function parsePeople(){
+  var people=[];
+  S.families.forEach(function(line,fi){
+    line.split(/[,;\n]+/).forEach(function(x){
+      var name=x.trim().replace(/\s+/g," ");
+      if(name) people.push({name:name,fam:fi});
+    });
+  });
+  return people;
+}
+function doDraw(){
+  var people=parsePeople(),seen={},i;
+  if(people.length<3){S.error={key:"err_few"};return render();}
+  for(i=0;i<people.length;i++){
+    var k=people[i].name.toLocaleLowerCase();
+    if(seen[k]){S.error={key:"err_dup",params:{name:people[i].name}};return render();}
+    seen[k]=true;
+  }
+  var a=drawNames(people,S.rule);
+  if(!a){S.error={key:"err_rule"};return render();}
+  S.error=null;
+  S.result={names:people.map(function(p){return p.name;}),a:a};
+  save();render();
+  var r=document.getElementById("results");
+  if(r){r.focus();r.scrollIntoView({behavior:"smooth",block:"start"});}
+}
+
+/* ---------- links ---------- */
+function baseUrl(){return location.origin+location.pathname;}
+function common(o){
+  if(S.budget.trim()) o.b=S.budget.trim();
+  if(S.date.trim()) o.d=S.date.trim();
+  if(S.note.trim()) o.n=S.note.trim();
+  return o;
+}
+function personalLink(i){
+  var r=S.result,o=common({f:r.names[i],t:r.names[r.a[i]]});
+  if(S.langs[r.names[i]]) o.l=S.langs[r.names[i]];
+  return baseUrl()+"#p="+enc(o);
+}
+function groupLink(){
+  return baseUrl()+"#g="+enc(common({p:S.result.names,a:S.result.a}));
+}
+function save(){
+  lsSet("ss-draw",JSON.stringify({
+    setup:{families:S.families,rule:S.rule,budget:S.budget,date:S.date,note:S.note},
+    langs:S.langs,
+    g:S.result?enc({p:S.result.names,a:S.result.a}):null
+  }));
+}
+function loadSetup(prefill){
+  var saved=null;
+  try{saved=JSON.parse(lsGet("ss-draw")||"null");}catch(e){}
+  if(saved&&saved.setup&&Array.isArray(saved.setup.families)){
+    S.families=saved.setup.families.map(String);
+    S.rule=saved.setup.rule!==false;
+    S.budget=saved.setup.budget||"";S.date=saved.setup.date||"";S.note=saved.setup.note||"";
+    S.langs=saved.langs||{};
+    var g=saved.g?dec(saved.g):null;
+    S.result=(g&&Array.isArray(g.p)&&Array.isArray(g.a)&&g.p.length===g.a.length)?{names:g.p,a:g.a}:null;
+  }else if(prefill&&Array.isArray(prefill.f)){
+    S.families=prefill.f.map(function(x){return Array.isArray(x)?x.join(", "):String(x);});
+    S.langs=prefill.l||{};
+    S.rule=prefill.r!==false;
+    S.budget=prefill.b||"";S.date=prefill.d||"";S.note=prefill.n||"";
+  }
+  if(!S.families.length) S.families=[""];
+}
+
+function copyText(text){
+  if(navigator.clipboard&&window.isSecureContext){
+    return navigator.clipboard.writeText(text).then(function(){return true;},function(){return legacyCopy(text);});
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  var ta=document.createElement("textarea");
+  ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+  ta.remove();return ok;
+}
+
+/* ---------- rendering ---------- */
+function h(tag,props){
+  var e=document.createElement(tag),k;
+  for(k in (props||{})){
+    var v=props[k];
+    if(v==null||v===false) continue;
+    if(k==="class") e.className=v;
+    else if(k==="value") e.value=v;
+    else if(k==="checked"||k==="selected") e[k]=!!v;
+    else if(k.slice(0,2)==="on") e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v===true?"":v);
+  }
+  for(var i=2;i<arguments.length;i++) add(e,arguments[i]);
+  return e;
+}
+function add(e,c){
+  if(c==null||c===false) return;
+  if(Array.isArray(c)) return c.forEach(function(x){add(e,x);});
+  e.appendChild(c.nodeType?c:document.createTextNode(String(c)));
+}
+
+function langBar(){
+  return h("nav",{class:"langs","aria-label":"Language"},LANGS.map(function(l){
+    return h("button",{type:"button",lang:l[0],"aria-current":S.lang===l[0]?"true":null,onclick:function(){
+      S.lang=l[0];lsSet("ss-lang",l[0]);render();
+    }},l[1]);
+  }));
+}
+
+function copyBtn(getLink,cls){
+  var b=h("button",{type:"button",class:"btn small "+cls},t("copy"));
+  b.addEventListener("click",function(){
+    copyText(getLink()).then(function(ok){
+      b.textContent=t(ok?"copied":"copy_fail");
+      setTimeout(function(){b.textContent=t("copy");},1600);
+    });
+  });
+  return b;
+}
+
+function field(key,multiline){
+  var props={value:S[key],oninput:function(e){S[key]=e.target.value;if(S.result) save();}};
+  if(!multiline){props.type="text";props.placeholder=t(key+"_ph");}
+  return h("label",{class:"field"},h("span",null,t(key)),h(multiline?"textarea":"input",props));
+}
+
+function viewSetup(){
+  return h("main",{class:"setup"},
+    h("h1",null,t("title")),
+    h("p",{class:"lede"},t("subtitle")),
+    h("h2",null,t("families_h")),
+    h("p",{class:"help"},t("families_help")),
+    h("div",null,S.families.map(function(v,i){
+      return h("div",{class:"fam"},
+        h("input",{type:"text",value:v,placeholder:t("family_ph"),"aria-label":t("family_n",{n:i+1}),autocomplete:"off",
+          oninput:function(e){S.families[i]=e.target.value;}}),
+        S.families.length>1&&h("button",{type:"button",class:"btn ghost small","aria-label":t("remove")+": "+t("family_n",{n:i+1}),title:t("remove"),onclick:function(){S.families.splice(i,1);render();}},"×")
+      );
+    })),
+    h("button",{type:"button",class:"btn ghost small",onclick:function(){
+      S.families.push("");render();
+      var inputs=document.querySelectorAll(".fam input");inputs[inputs.length-1].focus();
+    }},t("add_family")),
+    h("label",{class:"check"},
+      h("input",{type:"checkbox",checked:S.rule,onchange:function(e){S.rule=e.target.checked;}}),
+      h("span",null,t("rule"))),
+    field("budget"),field("date"),field("note",true),
+    S.error&&h("p",{class:"error",role:"alert"},t(S.error.key,S.error.params)),
+    h("button",{type:"button",class:"btn primary",onclick:doDraw},t(S.result?"redraw":"draw")),
+    S.result&&h("p",{class:"help"},t("redraw_warn")),
+    S.result&&viewResults()
+  );
+}
+
+function viewResults(){
+  var r=S.result;
+  var groupInput=h("input",{type:"text",readonly:true,value:groupLink(),"aria-label":t("group_h"),onfocus:function(e){e.target.select();}});
+  return h("section",{class:"results",id:"results",tabindex:"-1"},
+    h("h2",null,t("done_h")),
+    h("p",null,t("done_p",{n:r.names.length})),
+    h("h3",null,t("personal_h")),
+    h("p",{class:"help"},t("personal_p")),
+    h("ul",{class:"links"},r.names.map(function(name,i){
+      return h("li",null,
+        h("span",{class:"who"},name),
+        h("select",{"aria-label":t("lang_for",{name:name}),onchange:function(e){
+          if(e.target.value) S.langs[name]=e.target.value; else delete S.langs[name];
+          save();
+        }},
+          h("option",{value:""},t("lang_auto")),
+          LANGS.map(function(l){return h("option",{value:l[0],selected:S.langs[name]===l[0]},l[1]);})),
+        copyBtn(function(){return personalLink(i);},"solid"),
+        navigator.share&&h("button",{type:"button",class:"btn ghost small",onclick:function(){
+          navigator.share({text:tl(S.langs[name]||S.lang,"share_text",{name:name}),url:personalLink(i)}).catch(function(){});
+        }},t("share"))
+      );
+    })),
+    h("h3",null,t("group_h")),
+    h("p",{class:"help"},t("group_p")),
+    h("div",{class:"group-row"},groupInput,copyBtn(function(){var l=groupLink();groupInput.value=l;return l;},"solid")),
+    h("p",{class:"help",style:"margin-top:2rem"},t("saved_note"))
+  );
+}
+
+function tagView(giver,receiver,p,backFn){
+  var hint=h("p",{class:"hint","aria-live":"polite"},t(S.shown?"secret":"tap"));
+  var front=h("span",{class:"face front","aria-hidden":"true"},
+    h("span",{class:"lbl"},t("from")),h("span",{class:"giver"},giver),
+    h("span",{class:"dash"}),
+    h("span",{class:"lbl"},t("to")),h("span",{class:"q"},"?"));
+  var back=h("span",{class:"face back","aria-hidden":"true"},
+    h("span",{class:"lbl"},t("to")),h("span",{class:"rcv"},receiver),
+    h("span",{class:"dash"}),
+    h("span",{class:"lbl"},t("from")),h("span",{class:"giver"},giver));
+  var tag=h("button",{type:"button",class:"tag"+(S.shown?" shown":"")},h("span",{class:"tag-inner"},front,back));
+  function label(){
+    tag.setAttribute("aria-label",S.shown?t("to")+": "+receiver+". "+t("hide_a"):t("from")+": "+giver+". "+t("show_a"));
+  }
+  label();
+  tag.addEventListener("click",function(){
+    S.shown=!S.shown;
+    tag.classList.toggle("shown",S.shown);
+    hint.textContent=t(S.shown?"secret":"tap");
+    label();
+  });
+  var hang=h("div",{class:"hang"+(S.swung?"":" swing")},tag);
+  S.swung=true;
+  var facts=(p.b||p.d||p.n)&&h("div",{class:"facts"},
+    p.b&&h("p",null,t("budget_l")+": ",h("b",null,p.b)),
+    p.d&&h("p",null,t("date_l")+": ",h("b",null,p.d)),
+    p.n&&h("p",{class:"note"},p.n));
+  return h("main",{class:"reveal"},hang,hint,facts,
+    backFn&&h("button",{type:"button",class:"linkish",onclick:backFn},t("not_me")));
+}
+
+function viewGroup(){
+  var p=S.payload;
+  function back(){S.who=null;S.confirmed=false;S.shown=false;S.swung=false;render();}
+  if(S.who!=null&&S.confirmed) return tagView(p.p[S.who],p.p[p.a[S.who]],p,back);
+  if(S.who!=null){
+    var name=p.p[S.who];
+    return h("main",{class:"reveal"},
+      h("h1",null,name),
+      h("div",{class:"confirm"},
+        h("p",null,t("who_p")),
+        h("button",{type:"button",class:"btn primary",onclick:function(){S.confirmed=true;render();}},t("confirm",{name:name})),
+        h("div",null,h("button",{type:"button",class:"linkish",onclick:back},t("not_me")))));
+  }
+  return h("main",{class:"reveal"},
+    h("h1",null,t("who")),
+    h("p",null,t("who_p")),
+    h("div",{class:"who-grid"},p.p.map(function(name,i){
+      return h("button",{type:"button",onclick:function(){S.who=i;render();window.scrollTo(0,0);}},name);
+    })));
+}
+
+function render(){
+  document.documentElement.lang=S.lang;
+  document.title=t("title");
+  var app=document.getElementById("app"),view;
+  if(S.view==="personal") view=tagView(S.payload.f,S.payload.t,S.payload,null);
+  else if(S.view==="group") view=viewGroup();
+  else if(S.view==="bad") view=h("main",{class:"reveal"},h("h1",null,t("title")),h("p",{class:"lede",style:"margin:0 auto"},t("bad_link")));
+  else view=viewSetup();
+  app.replaceChildren(langBar(),view);
+}
+
+function pickLang(){
+  var codes=LANGS.map(function(l){return l[0];});
+  var stored=lsGet("ss-lang");
+  if(codes.indexOf(stored)>=0) return stored;
+  if(S.payload&&codes.indexOf(S.payload.l)>=0) return S.payload.l;
+  var prefs=navigator.languages||[navigator.language||"en"];
+  for(var i=0;i<prefs.length;i++){
+    var c=String(prefs[i]).slice(0,2).toLowerCase();
+    if(codes.indexOf(c)>=0) return c;
+  }
+  return "en";
+}
+
+function validIndex(d){
+  return d&&Array.isArray(d.p)&&Array.isArray(d.a)&&d.p.length===d.a.length&&
+    d.a.every(function(x){return Number.isInteger(x)&&x>=0&&x<d.p.length;});
+}
+function route(){
+  var m=location.hash.slice(1).match(/^([pgs])=(.+)$/),d=m?dec(m[2]):null;
+  S.payload=null;S.who=null;S.confirmed=false;S.shown=false;S.swung=false;
+  if(m&&m[1]==="p"){
+    if(d&&typeof d.f==="string"&&typeof d.t==="string"){S.view="personal";S.payload=d;}else S.view="bad";
+  }else if(m&&m[1]==="g"){
+    if(validIndex(d)){S.view="group";S.payload=d;}else S.view="bad";
+  }else{
+    S.view="setup";loadSetup(m&&m[1]==="s"?d:null);
+  }
+  S.lang=pickLang();
+  render();
+}
+
+window.addEventListener("hashchange",route);
+window.__ss={enc:enc,dec:dec,drawNames:drawNames}; // used by the page's own tests
+route();
+})();
+</script>
+</body>
+</html>
