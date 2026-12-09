@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R7KW3PRQVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R7KW3PRQVZ');
+</script>
+<title>Dropshipping: υπολογιστής περιθωρίου | Ηλεκτρονικό Επιχειρείν</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Διαδραστικός οδηγός για το dropshipping: από την τιμή στο περιθώριο, προμηθευτής από Κίνα ή Ευρώπη και ο δασμός των 3 ευρώ, κόστος διαφήμισης ανά παραγγελία, υπολογιστής περιθωρίου και ευθύνη του πωλητή. Ηλεκτρονικό Επιχειρείν, Πανεπιστήμιο Μακεδονίας.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2F6B;--navy2:#26314F;--muted:#5A6385;--tint:#EEF1FE;--ice:#B9C8FC;--green:#1e7a4c;--greenbg:#E6F4EC;--red:#b3261e;--redbg:#FBEAEA;--hl:#ffe27a;--line:#C9D0EE;--bg:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:Arial,Helvetica,sans-serif}
+a{color:var(--green)}a:hover{color:#15513d}
+.wrap{min-height:100vh;padding:40px 32px 64px}
+.col{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+h1{margin:8px 0 0;font-family:Georgia,serif;font-weight:700;font-size:40px;line-height:1.1}
+.stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.stepper button{text-align:left;font:inherit;border:0;border-radius:8px;padding:9px 12px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.stepper .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px}
+.stepper .l{font-size:13px;line-height:1.25}
+.task{margin:0;font-size:20px;line-height:1.4;max-width:800px}
+.sub{font-size:16px;line-height:1.5;max-width:800px;margin:0}
+.lab{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+.box{display:flex;flex-direction:column;gap:14px}
+.sep{border-top:2px solid var(--navy);padding-top:20px}
+input.num{font-family:'JetBrains Mono',monospace;font-size:18px;width:96px;padding:8px 10px;border:2px solid var(--navy);border-radius:8px;background:var(--tint);color:var(--navy)}
+select{font:inherit;font-size:15px;padding:8px 10px;border:2px solid var(--navy);border-radius:8px;background:var(--tint);color:var(--navy);max-width:100%}
+input[type=range]{width:100%;accent-color:var(--navy)}
+.status{min-height:22px;font-size:15px;font-weight:500;line-height:1.45}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.row{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:#fff;flex-wrap:wrap}
+.mono{font-family:'JetBrains Mono',monospace}
+.small{font-size:13px;color:var(--muted);line-height:1.45}
+.btn{font:inherit;font-size:15px;padding:10px 18px;border:2px solid var(--navy);border-radius:8px;background:transparent;cursor:pointer;color:var(--navy)}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy);font-size:16px;padding:12px 22px}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{font-size:16px;background:var(--tint);border:1px dashed var(--navy);border-radius:8px;padding:9px 14px;line-height:1.45}
+.opt{text-align:left;font:inherit;font-size:17px;line-height:1.4;padding:13px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;width:100%}
+.opt.right{background:var(--greenbg);border-color:var(--green)}.opt.wrong{background:var(--redbg);border-color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fff;min-width:0}
+.card.pass{background:var(--greenbg);border-color:var(--green)}.card.fail{background:var(--redbg);border-color:var(--red)}
+.card.case{background:var(--tint);border-color:var(--tint)}
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
+th{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:500}
+td.r,th.r{text-align:right}
+table.kv td{padding:4px 6px;border-bottom:0;font-size:14px;vertical-align:top}
+.stat{display:flex;gap:28px;flex-wrap:wrap}
+.stat div{font-size:13px;color:var(--muted)}
+.stat div b{display:block;font-family:Georgia,serif;font-size:32px;color:var(--navy)}
+.seg{font:inherit;font-size:14px;padding:7px 12px;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer}
+.seg.on{background:var(--navy);color:#fff}
+.bar{display:inline-block;height:12px;border-radius:3px;background:var(--navy);vertical-align:middle}
+.bar.neg{background:var(--red)}.bar.pos{background:var(--green)}
+.narrow{display:none}.nw{white-space:nowrap}
+@media(max-width:640px){.wide{display:none}.narrow{display:block}table.ord td,table.ord th{padding:7px 5px}table.ord input.num{width:72px;padding:8px 6px}}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px}
+.pill.yes{background:var(--greenbg);color:var(--green)}.pill.no{background:var(--redbg);color:var(--red)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:16px;line-height:1.5}
+.done{font-size:18px;font-weight:700;color:var(--green)}
+svg text{font-family:Arial,Helvetica,sans-serif;fill:#1B2F6B}
+svg .mn{font-family:'JetBrains Mono',monospace}
+.pager{display:flex;align-items:center;justify-content:center;gap:6px;align-self:center;background:var(--navy);color:#fff;border-radius:999px;padding:6px 10px;margin-top:8px}
+.pager button{font:inherit;font-size:22px;line-height:1;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.pager span{font-family:'JetBrains Mono',monospace;font-size:15px;min-width:64px;text-align:center}
+.narrow{display:none}
+@media (max-width:600px){.wrap{padding:24px 16px 48px}h1{font-size:30px}.task{font-size:18px}}
+@media (max-width:860px){.narrow{display:block}}
+</style>
+<style id="site-nav-style">
+  #site-nav{font-family:Arial,Helvetica,sans-serif;font-size:14px;background:#1B2F6B;color:#fff;padding:8px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  #site-nav a{color:#fff;text-decoration:none}
+  #site-nav .sn-home{font-weight:bold} #site-nav .sn-sep{opacity:.5} #site-nav .sn-teach{color:#B9C8FC;margin-left:auto}
+  @media (max-width:700px){
+    #site-nav{font-size:13px;gap:6px 12px;padding:8px 12px}
+    #site-nav .sn-sep{display:none}
+    #site-nav .sn-back{flex-basis:100%;order:3;padding-top:2px}
+    #site-nav .sn-teach{order:2}
+    .wrap{overflow-x:hidden}
+  }
+</style>
+</head>
+<body>
+<nav id="site-nav"><a class="sn-home" href="../../index.html">Dr. Evangelos Kalampokis</a><span class="sn-sep">|</span><a class="sn-back" href="../../courses/ebusiness.html">&larr; Σελίδα μαθήματος: Ηλεκτρονικό Επιχειρείν</a><a class="sn-teach" href="../../index.html#teaching">Αρχική</a></nav>
+<div class="wrap"><div class="col">
+  <div>
+    <div class="kicker">Ηλεκτρονικό Επιχειρείν | Dropshipping | Εβδομάδα 10</div>
+    <h1 id="title"></h1>
+  </div>
+  <div class="stepper" id="stepper"></div>
+  <div id="stage"></div>
+  <div class="pager">
+    <button id="prev" aria-label="Προηγούμενο βήμα">‹</button>
+    <span id="pos"></span>
+    <button id="next" aria-label="Επόμενο βήμα">›</button>
+  </div>
+</div></div>
+
+<script>
+const DATA = {"meta":{"features":[]}};
+
+/* ---------- helpers ---------- */
+const D = DATA;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N = n => Number(n).toLocaleString('en-US');
+const F1 = x => (+x).toFixed(1), F3 = x => (+x).toFixed(3), F4 = x => (+x).toFixed(4);
+const P1 = x => (100 * x).toFixed(1) + '%';
+const sgn = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1);
+const num = v => { const x = parseFloat(String(v === undefined ? '' : v).replace(',', '.').replace('%', '')); return isNaN(x) ? null : x; };
+const near = (v, t, tol) => num(v) !== null && Math.abs(num(v) - t) <= tol + 1e-9;
+const S = { step: 0, max: 0, done: {} };
+const mark = (shown, ok) => shown ? `<span class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'}</span>` : '';
+
+/* multiple-choice block */
+function mcq(id, q, opts, right, why) {
+  const st = S[id] || {};
+  let h = `<div class="box"><div style="font-size:16px;line-height:1.5">${q}</div>`;
+  opts.forEach((o, i) => {
+    let cls = '';
+    if (st.pick === i) cls = i === right ? 'right' : 'wrong';
+    h += `<button class="opt ${cls}" data-mcq="${id}" data-i="${i}">${o}</button>`;
+  });
+  if (st.pick !== undefined) h += `<div class="status ${st.pick === right ? 'ok' : 'bad'}">${st.pick === right ? 'Σωστά. ' + why : 'Όχι ακριβώς. Διάβασε ξανά τις άλλες επιλογές.'}</div>`;
+  return h + '</div>';
+}
+const mcqOk = (id, right) => !!(S[id] && S[id].pick === right);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mcq]');
+  if (b) { S[b.dataset.mcq] = { pick: +b.dataset.i }; render(); return; }
+  const h = e.target.closest('[data-hint]');
+  if (h) { S[h.dataset.hint] = !S[h.dataset.hint]; render(); }
+});
+const hint = (id, text) => `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" data-hint="${id}">${S[id] ? 'Απόκρυψη υπόδειξης' : 'Υπόδειξη'}</button>${S[id] ? `<span class="hint">${text}</span>` : ''}</div>`;
+const nextBtn = () => S.step + 1 < STEPS.length ? `<div><button class="btn primary" onclick="go(S.step + 1)">Επόμενο βήμα →</button></div>` : '';
+const sel = (key, options, ph = 'επίλεξε…') => `<select data-sel="${key}"><option value="">${ph}</option>${options.map(o => `<option ${S[key] === String(o) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+const inp = (key, ph = '') => `<input class="num" data-in="${key}" inputmode="decimal" autocomplete="off" placeholder="${ph}" value="${esc(S[key] === undefined ? '' : S[key])}">`;
+function wireInputs() {
+  $$('[data-in]').forEach(el => el.addEventListener('input', () => { S[el.dataset.in] = el.value; }));
+  $$('[data-sel]').forEach(el => el.addEventListener('change', () => { S[el.dataset.sel] = el.value; if (el.dataset.rerender !== undefined) render(); }));
+}
+const FEATS = D.meta.features;
+const val = (p, k) => k.startsWith('Capital') ? '$' + N(p[k]) : p[k];
+const kv = (p, keys = FEATS) => `<table class="kv">${keys.map(k => `<tr><td class="small" style="white-space:nowrap">${k}</td><td>${esc(val(p, k))}</td></tr>`).join('')}</table>`;
+
+const E2 = v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
+const G1 = v => String(Math.round(v * 10) / 10).replace('.', ',');
+const TH = v => Math.round(v).toLocaleString('el-GR');
+const X = { P: 29.90, vat: 0.24, feePct: 0.015, feeFix: 0.25, cpc: 0.30, cr: 2, eu: { C: 11.00, S: 4.50 }, cn: { C: 6.00, S: 2.50, duty: 3.00 }, low: { P: 9.90, C: 2.50, S: 1.50 } };
+X.net = X.P / (1 + X.vat); X.fee = X.feePct * X.P + X.feeFix;
+X.mEU = X.net - X.eu.C - X.eu.S - X.fee; X.mCNold = X.net - X.cn.C - X.cn.S - X.fee; X.mCN = X.mCNold - X.cn.duty;
+X.lowFee = X.feePct * X.low.P + X.feeFix; X.lowOld = X.low.P / (1 + X.vat) - X.low.C - X.low.S - X.lowFee; X.lowNow = X.lowOld - 3;
+X.ad = X.cpc / (X.cr / 100);
+const note = t => `<div class="small">${t}</div>`;
+
+/* ---------- βήμα 1: από την τιμή στο περιθώριο ---------- */
+function s1() {
+  const okN = near(S.n1, X.net, 0.02), okF = near(S.f1, X.fee, 0.011), okM = near(S.m1, X.mEU, 0.03);
+  let h = `<div class="box"><p class="task">Το PrestaShop σου θα πουλήσει ένα προϊόν με dropshipping. Πριν το ανεβάσεις, υπολόγισε τι σου μένει από <b>μία παραγγελία</b>.</p>
+  <div class="card case"><div class="lab">Το παράδειγμα: ευρωπαίος χονδρέμπορος</div><table class="kv">
+    <tr><td>Τιμή πώλησης στο κατάστημά σου, με ΦΠΑ 24%</td><td class="r mono">${E2(X.P)} €</td></tr>
+    <tr><td>Τιμή χονδρικής του προμηθευτή, χωρίς ΦΠΑ</td><td class="r mono">${E2(X.eu.C)} €</td></tr>
+    <tr><td>Μεταφορικά που σου χρεώνει ο προμηθευτής</td><td class="r mono">${E2(X.eu.S)} €</td></tr>
+    <tr><td>Προμήθεια πληρωμής με κάρτα</td><td class="r mono">1,5% της τιμής + ${E2(X.feeFix)} €</td></tr></table>
+    ${note('Υποθετικές τιμές. Ο πελάτης πληρώνει ο ίδιος τα μεταφορικά προς το σπίτι του μόνο αν το ορίσεις. Εδώ τα καλύπτεις εσύ.')}</div>
+  <div class="q">Καθαρά έσοδα, χωρίς τον ΦΠΑ: ${inp('n1')} € ${mark(S.c1, okN)}</div>
+  <div class="q">Προμήθεια πληρωμής: ${inp('f1')} € ${mark(S.c1, okF)}</div>
+  <div class="q">Περιθώριο της παραγγελίας: ${inp('m1')} € ${mark(S.c1, okM)} <button class="btn" id="c1">Έλεγχος</button></div>`;
+  if (S.c1 && !S.ok1) h += `<div class="status bad">Όχι ακόμη. Η τιμή των ${E2(X.P)} € περιέχει ΦΠΑ 24%, άρα τα καθαρά έσοδα είναι η τιμή διά 1,24. Η προμήθεια υπολογίζεται πάνω στην τιμή που πληρώνει ο πελάτης. Το περιθώριο είναι καθαρά έσοδα μείον χονδρική, μεταφορικά και προμήθεια.</div>`;
+  h += hint('h1', `${E2(X.P)} ÷ 1,24 για τα καθαρά έσοδα. Μετά 0,015 × ${E2(X.P)} + ${E2(X.feeFix)} για την προμήθεια.`);
+  if (S.ok1) h += `<div class="box sep"><div class="status ok">Από τα ${E2(X.P)} € σου μένουν ${E2(X.mEU)} €, πριν από διαφήμιση, επιστροφές και πάγια έξοδα.</div>
+    ${mcq('q1', 'Εξήγησέ το: γιατί αφαιρούμε πρώτα τον ΦΠΑ, πριν από κάθε άλλο κόστος;', [
+      'Ο ΦΠΑ δεν είναι έσοδο του καταστήματος. Τον εισπράττεις από τον πελάτη για λογαριασμό του κράτους και τον αποδίδεις.',
+      'Γιατί ο ΦΠΑ είναι το μεγαλύτερο κόστος και τα μεγάλα κόστη αφαιρούνται πρώτα.',
+      'Δεν χρειάζεται. Στα ηλεκτρονικά καταστήματα ο ΦΠΑ πληρώνεται από τον προμηθευτή.'], 0,
+      'Ένα συχνό λάθος είναι να συγκρίνεις τη λιανική τιμή με ΦΠΑ με τη χονδρική χωρίς ΦΠΑ. Το περιθώριο φαίνεται τότε πολύ μεγαλύτερο από όσο είναι.')}
+    ${mcqOk('q1', 0) ? nextBtn() : ''}</div>`;
+  return h + '</div>';
+}
+function s1wire() {
+  $('#c1').onclick = () => { S.c1 = true; if (near(S.n1, X.net, 0.02) && near(S.f1, X.fee, 0.011) && near(S.m1, X.mEU, 0.03)) S.ok1 = true; render(); };
+}
+
+/* ---------- βήμα 2: Κίνα ή Ευρώπη ---------- */
+function s2() {
+  const okA = near(S.a2, X.mCNold, 0.03), okB = near(S.b2, X.mCN, 0.03), okL = near(S.l2, X.lowNow, 0.03);
+  let h = `<div class="box"><p class="task">Το ίδιο προϊόν υπάρχει και σε προμηθευτή από την Κίνα, πολύ φθηνότερα. Από την 1η Ιουλίου 2026 όμως κάθε είδος σε δέμα έως 150 € από χώρα εκτός ΕΕ πληρώνει <b>δασμό 3&nbsp;€</b>.</p>
+  <div class="card"><table><tr><th></th><th class="r">Ευρωπαίος χονδρέμπορος</th><th class="r">Προμηθευτής από Κίνα</th></tr>
+    <tr><td>Τιμή χονδρικής</td><td class="r mono">${E2(X.eu.C)} €</td><td class="r mono">${E2(X.cn.C)} €</td></tr>
+    <tr><td>Μεταφορικά</td><td class="r mono">${E2(X.eu.S)} €</td><td class="r mono">${E2(X.cn.S)} €</td></tr>
+    <tr><td>Δασμός</td><td class="r mono">0,00 €</td><td class="r mono">${E2(X.cn.duty)} €</td></tr>
+    <tr><td>Περιθώριο</td><td class="r mono"><b>${E2(X.mEU)} €</b></td><td class="r small">το υπολογίζεις εσύ</td></tr></table>
+    ${note(`Τιμή πώλησης ${E2(X.P)} €, καθαρά έσοδα ${E2(X.net)} €, προμήθεια πληρωμής ${E2(X.fee)} €, όπως στο βήμα 1.`)}</div>
+  <div class="q">Περιθώριο από Κίνα <b>πριν</b> από την 1η Ιουλίου 2026: ${inp('a2')} € ${mark(S.c2, okA)}</div>
+  <div class="q">Περιθώριο από Κίνα <b>σήμερα</b>, με τον δασμό: ${inp('b2')} € ${mark(S.c2, okB)} <button class="btn" id="c2">Έλεγχος</button></div>`;
+  if (S.c2 && !S.ok2) h += `<div class="status bad">Όχι ακόμη. Ξεκίνα από τα καθαρά έσοδα και αφαίρεσε χονδρική, μεταφορικά και προμήθεια πληρωμής. Για το «σήμερα» αφαίρεσε και τα 3 € του δασμού.</div>`;
+  if (S.ok2) {
+    h += `<div class="box sep"><div class="status ok">Ο δασμός πήρε 3 € από τα ${E2(X.mCNold)}. Το προϊόν από Κίνα αφήνει ακόμη περισσότερα από το ευρωπαϊκό.</div>
+    <p class="task">Ο δασμός είναι σταθερό ποσό, όχι ποσοστό. Δες τι κάνει σε ένα φθηνό προϊόν.</p>
+    <div class="card case"><div class="lab">Ένα δεύτερο προϊόν από Κίνα</div><div style="font-size:16px;line-height:1.55">Τιμή πώλησης ${E2(X.low.P)} € με ΦΠΑ, χονδρική ${E2(X.low.C)} €, μεταφορικά ${E2(X.low.S)} €, προμήθεια πληρωμής ${E2(X.lowFee)} €. Πριν από τον δασμό άφηνε ${E2(X.lowOld)} €.</div></div>
+    <div class="q">Περιθώριο σήμερα: ${inp('l2')} € ${mark(S.c2b, okL)} <button class="btn" id="c2b">Έλεγχος</button></div>`;
+    if (S.c2b && !S.ok2b) h += `<div class="status bad">Όχι ακόμη. Αφαίρεσε 3 € από το περιθώριο που είχε πριν.</div>`;
+    if (S.ok2b) h += `<div class="status ok">Από ${E2(X.lowOld)} € σε ${E2(X.lowNow)} €. Στα φθηνά προϊόντα ο δασμός των 3 € παίρνει σχεδόν όλο το περιθώριο.</div>
+      ${mcq('q2', `Εξήγησέ το: στο πρώτο προϊόν ο προμηθευτής από Κίνα αφήνει ${E2(X.mCN - X.mEU)} € περισσότερα από τον ευρωπαίο. Τι δεν φαίνεται σε αυτή τη σύγκριση;`, [
+        'Ο χρόνος παράδοσης, το τι γίνεται όταν ο πελάτης θελήσει να επιστρέψει το προϊόν, και το αν ο ΦΠΑ και ο δασμός χρεώνονται στην πώληση ή στην πόρτα του πελάτη.',
+        'Τίποτα. Το περιθώριο ανά παραγγελία είναι το μόνο που μετρά.',
+        'Ότι ο ευρωπαίος προμηθευτής χρεώνει και αυτός δασμό 3 €.'], 0,
+        'Εμπόρευμα που βρίσκεται ήδη σε αποθήκη μέσα στην ΕΕ δεν περνά τελωνείο. Και μια επιστροφή προς την Κίνα σημαίνει συνήθως ότι χάνεις το προϊόν.')}
+      ${mcqOk('q2', 0) ? nextBtn() : ''}`;
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function s2wire() {
+  $('#c2').onclick = () => { S.c2 = true; if (near(S.a2, X.mCNold, 0.03) && near(S.b2, X.mCN, 0.03)) S.ok2 = true; render(); };
+  const b = $('#c2b'); if (b) b.onclick = () => { S.c2b = true; if (near(S.l2, X.lowNow, 0.03)) S.ok2b = true; render(); };
+}
+
+/* ---------- βήμα 3: η διαφήμιση ---------- */
+function s3() {
+  const clicks = 1000, spend = clicks * X.cpc, orders = clicks * X.cr / 100, be = 100 * X.cpc / X.mEU;
+  const okS = near(S.s3, spend, 0.5), okO = near(S.o3, orders, 0.01), okC = near(S.k3, X.ad, 0.01), okL = near(S.l3, X.ad - X.mEU, 0.03), okB = near(S.b3, be, 0.12);
+  let h = `<div class="box"><p class="task">Κανείς δεν ξέρει ότι το κατάστημά σου υπάρχει. Αγοράζεις κλικ από διαφήμιση. Στο GA4 μετράς πόσα από αυτά γίνονται παραγγελία.</p>
+  <div class="card case"><div class="lab">Μια καμπάνια</div><div style="font-size:16px;line-height:1.55"><b>${TH(clicks)} κλικ</b> με κόστος <b>${E2(X.cpc)} €</b> το καθένα. Το conversion rate του καταστήματος είναι <b>${X.cr}%</b>.</div></div>
+  <div class="q">Δαπάνη διαφήμισης: ${inp('s3')} € ${mark(S.c3, okS)}</div>
+  <div class="q">Παραγγελίες που έφερε: ${inp('o3')} ${mark(S.c3, okO)}</div>
+  <div class="q">Κόστος διαφήμισης ανά παραγγελία: ${inp('k3')} € ${mark(S.c3, okC)} <button class="btn" id="c3">Έλεγχος</button></div>`;
+  if (S.c3 && !S.ok3) h += `<div class="status bad">Όχι ακόμη. Η δαπάνη είναι κλικ επί κόστος ανά κλικ. Οι παραγγελίες είναι το ${X.cr}% των κλικ. Μετά διαίρεσε τη δαπάνη με τις παραγγελίες.</div>`;
+  if (S.ok3) {
+    h += `<div class="box sep"><div class="status ok">Κάθε παραγγελία σου κόστισε ${E2(X.ad)} € σε διαφήμιση. Ο σύντομος τύπος: κόστος ανά κλικ ÷ conversion rate.</div>
+    <div class="q">Με το περιθώριο των ${E2(X.mEU)} € από τον ευρωπαίο προμηθευτή, κάθε παραγγελία <b>χάνει</b> ${inp('l3')} € ${mark(S.c3b, okL)}</div>
+    <div class="q">Για να μη χάνεις, το conversion rate πρέπει να φτάσει τουλάχιστον ${inp('b3')} % ${mark(S.c3b, okB)} <button class="btn" id="c3b">Έλεγχος</button></div>`;
+    if (S.c3b && !S.ok3b) h += `<div class="status bad">Όχι ακόμη. Η ζημιά είναι το κόστος διαφήμισης μείον το περιθώριο. Στο νεκρό σημείο το κόστος ανά παραγγελία ισούται με το περιθώριο, άρα conversion rate = κόστος ανά κλικ ÷ περιθώριο.</div>`;
+    h += hint('h3', `${E2(X.ad)} − ${E2(X.mEU)} για τη ζημιά. ${E2(X.cpc)} ÷ ${E2(X.mEU)} για το conversion rate, ως ποσοστό με ένα δεκαδικό.`);
+    if (S.ok3b) h += `${mcq('q3', 'Εξήγησέ το: θέλεις να πέσει το κόστος διαφήμισης ανά παραγγελία, χωρίς να αλλάξεις προμηθευτή. Τι βοηθά;', [
+      'Να ανεβεί το conversion rate, με καλύτερη σελίδα προϊόντος και περισσότερη εμπιστοσύνη, και να έρθουν επισκέπτες από κανάλια χωρίς κόστος ανά κλικ, όπως organic search και email.',
+      'Να διπλασιάσεις το ποσό της διαφήμισης, ώστε να έρθουν διπλάσιες παραγγελίες.',
+      'Να ρίξεις την τιμή του προϊόντος κατά 5 €.'], 0,
+      'Διπλάσια διαφήμιση φέρνει διπλάσιες παραγγελίες με το ίδιο κόστος η καθεμία, άρα διπλάσια ζημιά. Χαμηλότερη τιμή μπορεί να ανεβάσει το conversion rate, αλλά αφαιρεί περίπου 4 € καθαρά από ένα περιθώριο 8 €.')}
+    ${mcqOk('q3', 0) ? nextBtn() : ''}`;
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function s3wire() {
+  $('#c3').onclick = () => { S.c3 = true; if (near(S.s3, 1000 * X.cpc, 0.5) && near(S.o3, 1000 * X.cr / 100, 0.01) && near(S.k3, X.ad, 0.01)) S.ok3 = true; render(); };
+  const b = $('#c3b'); if (b) b.onclick = () => { S.c3b = true; if (near(S.l3, X.ad - X.mEU, 0.03) && near(S.b3, 100 * X.cpc / X.mEU, 0.12)) S.ok3b = true; render(); };
+}
+
+/* ---------- βήμα 4: ο υπολογιστής ---------- */
+const DEF = { P: 29.90, sup: 'eu', C: 11.00, S: 4.50, fp: 1.5, ff: 0.25, cpc: 0.30, cr: 2, ret: 5, rc: 9.00, fix: 60 };
+const FIELDS = [['P', 'Τιμή πώλησης με ΦΠΑ (€)'], ['C', 'Τιμή χονδρικής (€)'], ['S', 'Μεταφορικά (€)'], ['fp', 'Προμήθεια πληρωμής (%)'], ['ff', 'Σταθερή χρέωση πληρωμής (€)'], ['cpc', 'Κόστος ανά κλικ (€)'], ['cr', 'Conversion rate (%)'], ['ret', 'Επιστροφές (% των παραγγελιών)'], ['rc', 'Κόστος μίας επιστροφής (€)'], ['fix', 'Πάγια έξοδα τον μήνα (€)']];
+function calc() {
+  const c = S.calc, v = k => { const x = num(c[k]); return x === null || x < 0 ? 0 : x; };
+  const P = v('P'), net = P / 1.24, duty = c.sup === 'cn' && P <= 150 ? 3 : 0, fee = v('fp') / 100 * P + v('ff');
+  const margin = net - v('C') - v('S') - duty - fee, ad = v('cr') > 0 ? v('cpc') / (v('cr') / 100) : Infinity, rets = v('ret') / 100 * v('rc');
+  const profit = margin - ad - rets, be = margin - rets > 0 ? 100 * v('cpc') / (margin - rets) : null, need = profit > 0 ? Math.ceil(v('fix') / profit) : null;
+  return { P, net, vatAmt: P - net, C: v('C'), Sh: v('S'), duty, fee, margin, ad, rets, profit, be, need, fix: v('fix') };
+}
+function calcOut() {
+  const r = calc(), max = Math.max(r.P, 1);
+  const seg = (lab, val, col) => val > 0.004 && isFinite(val) ? `<div title="${lab}: ${E2(val)} €" style="flex:${Math.max(val, 0.02 * max)} 0 0;background:${col};height:30px"></div>` : '';
+  const row = (lab, val, cls = '') => `<tr><td>${lab}</td><td class="r mono nw ${cls}">${isFinite(val) ? (val < 0 ? '−' : '') + E2(Math.abs(val)) + ' €' : 'δεν ορίζεται'}</td></tr>`;
+  const costs = r.vatAmt + r.C + r.Sh + r.duty + r.fee + (isFinite(r.ad) ? r.ad : 0) + r.rets;
+  return `<div style="display:flex;border-radius:6px;overflow:hidden;gap:2px;background:#fff">${seg('ΦΠΑ', r.vatAmt, '#9AA3BD')}${seg('Χονδρική', r.C, '#1B2F6B')}${seg('Μεταφορικά', r.Sh, '#4F6FE8')}${seg('Δασμός', r.duty, '#b3261e')}${seg('Προμήθεια πληρωμής', r.fee, '#5A6385')}${seg('Διαφήμιση', isFinite(r.ad) ? r.ad : 0, '#D9690F')}${seg('Επιστροφές', r.rets, '#8a5a00')}${seg('Κέρδος', Math.max(0, r.profit), '#1e7a4c')}</div>
+    <div class="small">Πού πηγαίνουν τα ${E2(r.P)} € του πελάτη: ΦΠΑ, χονδρική, μεταφορικά, δασμός, προμήθεια, διαφήμιση, επιστροφές, κέρδος. ${costs > r.P + 0.004 ? '<b>Τα κόστη ξεπερνούν την τιμή.</b>' : ''}</div>
+    <table class="kv">${row('Καθαρά έσοδα χωρίς ΦΠΑ', r.net)}${row('Περιθώριο πριν από διαφήμιση', r.margin)}${row('Διαφήμιση ανά παραγγελία', -r.ad)}${row('Επιστροφές, κατά μέσο όρο ανά παραγγελία', -r.rets)}</table>
+    <div class="q"><span style="font-family:Georgia,serif;font-size:32px;font-weight:700;color:${r.profit >= 0 ? '#1e7a4c' : '#b3261e'}">${isFinite(r.profit) ? (r.profit < 0 ? '−' : '') + E2(Math.abs(r.profit)) + ' €' : 'δεν ορίζεται'}</span><span class="pill ${r.profit >= 3 ? 'yes' : 'no'}">${r.profit >= 3 ? 'κέρδος ανά παραγγελία, πάνω από τον στόχο' : r.profit >= 0 ? 'κέρδος ανά παραγγελία, κάτω από τον στόχο των 3 €' : 'ζημιά ανά παραγγελία'}</span></div>
+    <div class="small">Conversion rate για νεκρό σημείο: <b>${r.be === null ? 'δεν υπάρχει, το περιθώριο δεν καλύπτει ούτε τις επιστροφές' : G1(r.be) + '%'}</b>. Παραγγελίες τον μήνα για να καλυφθούν τα πάγια των ${E2(r.fix)} €: <b>${r.need === null ? 'καμία ποσότητα δεν αρκεί όσο κάθε παραγγελία χάνει' : TH(r.need)}</b>.</div>`;
+}
+function s4() {
+  if (!S.calc) S.calc = Object.assign({}, DEF);
+  const c = S.calc, r = calc();
+  if (r.profit >= 3 && isFinite(r.profit)) S.hit4 = true;
+  let h = `<div class="box"><p class="task">Τώρα όλα μαζί. Ο υπολογιστής ξεκινά από το παράδειγμα και προσθέτει επιστροφές και πάγια έξοδα. Άλλαξε ό,τι θέλεις και φέρε το κέρδος σε <b>τουλάχιστον 3 € ανά παραγγελία</b>, με τιμές που θα μπορούσες να υπερασπιστείς.</p>
+  <div class="grid2"><div class="card"><div class="lab">Οι παραδοχές σου</div>
+    <label class="small">Προμηθευτής<br><select data-calc="sup" style="width:100%"><option value="eu" ${c.sup === 'eu' ? 'selected' : ''}>μέσα στην ΕΕ, χωρίς δασμό</option><option value="cn" ${c.sup === 'cn' ? 'selected' : ''}>εκτός ΕΕ, δασμός 3 € ανά είδος</option></select></label>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${FIELDS.map(([k, lab]) => `<label class="small">${lab}<br><input class="num" style="width:100%" data-calc="${k}" inputmode="decimal" autocomplete="off" value="${esc(String(c[k]).replace('.', ','))}"></label>`).join('')}</div>
+    <div><button class="btn sm" id="r4">Επαναφορά του παραδείγματος</button></div></div>
+  <div class="card"><div class="lab">Μία παραγγελία</div><div id="out4" class="box" style="gap:10px">${calcOut()}</div></div></div>
+  <div class="small">Το κόστος μίας επιστροφής είναι ό,τι χάνεις όταν ο πελάτης στείλει πίσω το προϊόν: μεταφορικά και, αν ο προμηθευτής δεν το δέχεται πίσω, το ίδιο το προϊόν. Τα πάγια είναι η συνδρομή του προμηθευτή, η φιλοξενία του καταστήματος και ό,τι άλλο πληρώνεις κάθε μήνα.</div>
+  <style>@media(min-width:721px){#bar4{display:none}}</style><div id="bar4" style="position:sticky;bottom:10px;z-index:5;align-self:flex-start;background:var(--navy);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.25)">${bar4()}</div>
+  <div id="goal4">${goal4()}</div>`;
+  return h + '</div>';
+}
+function bar4() { const r = calc(); return `Κέρδος ανά παραγγελία: <b class="mono">${isFinite(r.profit) ? (r.profit < 0 ? '−' : '') + E2(Math.abs(r.profit)) + ' €' : 'δεν ορίζεται'}</b>`; }
+function goal4() {
+  if (!S.hit4) return `<div class="status bad">Ο στόχος δεν έχει πιαστεί ακόμη. Δοκίμασε πρώτα το conversion rate και το κόστος ανά κλικ, μετά τον προμηθευτή.</div>`;
+  return `<div class="box sep"><div class="status ok">Έπιασες τον στόχο. Σημείωσε τι άλλαξες: θα το χρειαστείς στην άσκηση της εβδομάδας.</div>
+    ${mcq('q4', 'Εξήγησέ το: ένα κατάστημα κερδίζει 3 € ανά παραγγελία και έχει πάγια 60 € τον μήνα. Έκανε 12 παραγγελίες. Πώς πήγε ο μήνας;', [
+      'Με ζημιά 24 €. Οι 12 παραγγελίες έφεραν 36 €, και τα πάγια είναι 60 €. Χρειαζόταν 20 παραγγελίες για να μην χάνει.',
+      'Με κέρδος 36 €, γιατί κάθε παραγγελία είναι κερδοφόρα.',
+      'Δεν μπορούμε να ξέρουμε χωρίς το conversion rate.'], 0,
+      'Κερδοφόρα παραγγελία δεν σημαίνει κερδοφόρο κατάστημα. Τα πάγια πληρώνονται είτε πουλήσεις είτε όχι, γι’ αυτό μια συνδρομή προμηθευτή θέλει όγκο πωλήσεων για να αξίζει.')}
+    ${mcqOk('q4', 0) ? nextBtn() : ''}</div>`;
+}
+function s4wire() {
+  $$('[data-calc]').forEach(el => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+    S.calc[el.dataset.calc] = el.value; const was = !!S.hit4, r = calc();
+    if (r.profit >= 3 && isFinite(r.profit)) S.hit4 = true;
+    $('#out4').innerHTML = calcOut(); $('#bar4').innerHTML = bar4();
+    if (!was && S.hit4) render();
+  }));
+  $('#r4').onclick = () => { S.calc = Object.assign({}, DEF); render(); };
+}
+
+/* ---------- βήμα 5: ποιος ευθύνεται ---------- */
+function s5() {
+  let h = `<div class="box"><p class="task">Το προϊόν δεν πέρασε ποτέ από τα χέρια σου. Ο πελάτης όμως αγόρασε από το δικό σου κατάστημα. Τρία μηνύματα που θα λάβεις κάποια στιγμή.</p>
+  ${mcq('q5a', '«Το παρέλαβα πριν από 10 μέρες. Δεν μου αρέσει και θέλω να το επιστρέψω.»', [
+    'Δέχεσαι την επιστροφή και επιστρέφεις τα χρήματα. Ο πελάτης έχει 14 ημέρες από την παραλαβή για να υπαναχωρήσει, χωρίς να εξηγήσει γιατί.',
+    'Αρνείσαι, γιατί το προϊόν δεν έχει ελάττωμα.',
+    'Του δίνεις τη διεύθυνση του προμηθευτή για να συνεννοηθούν μεταξύ τους.'], 0,
+    'Το πού θα σταλεί το προϊόν και ποιος πληρώνει τα μεταφορικά της επιστροφής το ορίζεις εσύ στους όρους του καταστήματος, πριν από την πώληση.')}`;
+  if (mcqOk('q5a', 0)) h += mcq('q5b', '«Το αγόρασα πριν από 14 μήνες και σταμάτησε να δουλεύει.» Ο προμηθευτής σου δίνει εγγύηση 6 μηνών.', [
+    'Ευθύνεσαι εσύ. Η νόμιμη εγγύηση είναι 2 χρόνια και δεσμεύει τον πωλητή, δηλαδή το κατάστημά σου, ό,τι κι αν έχεις συμφωνήσει με τον προμηθευτή.',
+    'Δεν ευθύνεται κανείς, γιατί η εγγύηση του προμηθευτή έληξε.',
+    'Ευθύνεται ο κατασκευαστής, και ο πελάτης πρέπει να τον βρει μόνος του.'], 0,
+    'Η διαφορά ανάμεσα στους 6 μήνες του προμηθευτή και στα 2 χρόνια του νόμου είναι δικό σου ρίσκο. Ρώτα γι’ αυτήν πριν διαλέξεις προμηθευτή.');
+  if (mcqOk('q5b', 0)) h += mcq('q5c', '«Πέρασαν τρεις εβδομάδες και το δέμα δεν ήρθε.» Ο προμηθευτής λέει ότι το παρέδωσε στον courier.', [
+    'Στέλνεις νέο προϊόν ή επιστρέφεις τα χρήματα. Ο πωλητής ευθύνεται για το προϊόν ώσπου να φτάσει στον πελάτη. Μετά τα βρίσκεις εσύ με τον προμηθευτή.',
+    'Ζητάς από τον πελάτη να περιμένει ώσπου να απαντήσει ο courier του προμηθευτή.',
+    'Δεν ευθύνεσαι, γιατί δεν έστειλες εσύ το δέμα.'], 0,
+    'Ο πελάτης έχει σύμβαση μόνο με το e-shop. Τον προμηθευτή δεν τον γνωρίζει και δεν οφείλει να τον αναζητήσει.');
+  if (mcqOk('q5c', 0)) h += `<div class="card case"><div class="lab">Η άσκηση της εβδομάδας</div><div style="font-size:16px;line-height:1.6">Διάλεξε ένα προϊόν που θα μπορούσε να πουλά το PrestaShop σου. Βρες την τιμή του σε έναν ευρωπαίο προμηθευτή και στο AliExpress. Πέρασε τους αριθμούς στον υπολογιστή του βήματος 4 και σημείωσε το περιθώριο και το conversion rate που χρειάζεσαι για να μη χάνεις. Γράψε σε μία παράγραφο γιατί ο πελάτης θα το αγόραζε από σένα και όχι από μια μεγάλη πλατφόρμα.</div></div>
+    <div class="done">Ολοκλήρωσες τον οδηγό. Φέρε τους αριθμούς σου στο μάθημα.</div>`;
+  return h + '</div>';
+}
+
+/* ---------- βήματα ---------- */
+const STEPS = [
+  { label: 'Το περιθώριο', title: '1. Από την τιμή στο περιθώριο', html: s1, wire: s1wire, ok: () => mcqOk('q1', 0) },
+  { label: 'Κίνα ή Ευρώπη;', title: '2. Κίνα ή Ευρώπη;', html: s2, wire: s2wire, ok: () => mcqOk('q2', 0) },
+  { label: 'Η διαφήμιση', title: '3. Το κόστος της διαφήμισης', html: s3, wire: s3wire, ok: () => mcqOk('q3', 0) },
+  { label: 'Ο υπολογιστής', title: '4. Ο υπολογιστής περιθωρίου', html: s4, wire: s4wire, ok: () => mcqOk('q4', 0) },
+  { label: 'Ποιος ευθύνεται;', title: '5. Ποιος απαντά στον πελάτη;', html: s5, wire: () => {}, ok: () => mcqOk('q5c', 0) },
+];
+
+function drawStepper() {
+  $('#stepper').innerHTML = STEPS.map((s, i) => {
+    const bg = i === S.step ? '#1B2F6B' : STEPS[i].ok() ? '#26314F' : '#5A6385';
+    return `<button data-go="${i}" style="background:${bg}"><span class="n">${i + 1} ${STEPS[i].ok() ? '✓' : ''}</span><span class="l">${s.label}</span></button>`;
+  }).join('');
+  $$('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+}
+function render() {
+  const st = STEPS[S.step];
+  $('#title').textContent = st.title;
+  $('#stage').innerHTML = st.html();
+  wireInputs();
+  st.wire();
+  drawStepper();
+  $('#pos').textContent = `${S.step + 1} / ${STEPS.length}`;
+  $('#prev').style.opacity = S.step > 0 ? 1 : .4;
+  $('#next').style.opacity = S.step < STEPS.length - 1 ? 1 : .4;
+}
+function go(i) {
+  if (i < 0 || i >= STEPS.length) return;
+  S.step = i; S.max = Math.max(S.max, i);
+  try { history.replaceState(null, '', '#step' + (i + 1)); } catch (e) {}
+  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('#prev').onclick = () => go(S.step - 1);
+$('#next').onclick = () => go(S.step + 1);
+const m = location.hash.match(/step(\d)/);
+S.step = m ? Math.min(Math.max(+m[1] - 1, 0), STEPS.length - 1) : 0;
+render();
+</script>
+</body>
+</html>
