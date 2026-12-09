@@ -1,0 +1,41 @@
+product_id,product_name,aisle_id,department_id
+1,Banana,1,1
+2,Bag of Organic Bananas,1,1
+3,Organic Strawberries,1,1
+4,Organic Hass Avocado,1,1
+5,Large Lemon,1,1
+6,Limes,1,1
+7,Organic Raspberries,1,1
+8,Honeycrisp Apple,1,1
+9,Organic Baby Spinach,3,1
+10,Organic Baby Carrots,3,1
+11,Organic Yellow Onion,2,1
+12,Organic Garlic,2,1
+13,Organic Zucchini,2,1
+14,Cucumber Kirby,2,1
+15,Organic Whole Milk,4,2
+16,Organic Half & Half,4,2
+17,Greek Yogurt Plain,5,2
+18,Strawberry Yogurt,5,2
+19,Shredded Parmesan,6,2
+20,Sharp Cheddar Cheese,6,2
+21,Organic Large Brown Eggs,7,2
+22,Sea Salt Potato Chips,8,3
+23,Tortilla Chips,8,3
+24,Chewy Granola Bars,9,3
+25,Sparkling Water Grapefruit,10,4
+26,Spring Water,10,4
+27,Orange Juice,11,4
+28,Vanilla Ice Cream,12,5
+29,Frozen Organic Blueberries,13,5
+30,Frozen Broccoli Florets,13,5
+31,Spaghetti,14,6
+32,Penne Rigate,14,6
+33,Extra Virgin Olive Oil,15,6
+34,All Purpose Flour,15,6
+35,Pure Vanilla Extract,15,6
+36,100% Whole Wheat Bread,16,7
+37,Sourdough Loaf,16,7
+38,Fluoride Toothpaste,17,8
+39,Dental Floss,17,8
+40,Lavender Hand Soap,18,8
