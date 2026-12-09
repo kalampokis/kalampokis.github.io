@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R7KW3PRQVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-R7KW3PRQVZ');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστήριο εργασίας Instacart, Μέρος Α | Εβδομάδα 11</title>
+<meta name="description" content="Φύλλο εργαστηρίου για το Μέρος Α της εργασίας Instacart: τα ερωτήματα Α1 έως Α6 βήμα βήμα σε ένα μίνι δείγμα με τις ίδιες στήλες, με σκελετό κώδικα και αυτόματο έλεγχο. Προγραμματισμός για Επιχειρηματική Αναλυτική, Εβδομάδα 11.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2F6B; --text:#26314F; --gray:#5A6385; --blue:#7895F9; --lblue:#B9C8FC; --pale:#EEF1FE;
+    --orange:#F5821F; --peach:#FDE8D4; --green:#1e7a4c; --lgreen:#E3F3EA; --red:#B23A3A; --lred:#FBE4E4;
+    --code:#141E3C; --codefg:#F4F6FF; --comment:#9FB3E8; --mono:'JetBrains Mono',Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--pale);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+  a{color:var(--green)}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 16px 80px;display:flex;flex-direction:column;gap:22px}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--gray);text-transform:uppercase}
+  h1{margin:6px 0 0;font-family:Georgia,serif;font-weight:700;font-size:38px;line-height:1.1;color:var(--navy)}
+  h2{margin:0;font-family:Georgia,serif;font-size:28px;color:var(--navy)}
+  h3{margin:18px 0 6px;font-family:Georgia,serif;font-size:20px;color:var(--navy)}
+  p{margin:0 0 10px;font-size:17px}
+  .lead{font-size:19px;max-width:800px}
+  .stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+  .stepper button{text-align:left;font:inherit;border:0;border-radius:8px;padding:10px 12px;background:var(--navy);color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:2px;opacity:.55}
+  .stepper button.active{opacity:1;outline:3px solid var(--orange)}
+  .stepper button.done{opacity:.9;background:var(--green)}
+  .stepper button span.n{font-family:var(--mono);font-weight:700;font-size:14px}
+  .stepper button span.l{font-size:13px}
+  section.step{display:none;flex-direction:column;gap:14px;background:#fff;border-radius:12px;padding:22px 22px 26px;box-shadow:0 1px 3px rgba(27,47,107,.08)}
+  section.step.active{display:flex}
+  code{font-family:var(--mono);background:var(--pale);padding:1px 5px;border-radius:4px;color:var(--navy);font-size:.95em}
+  .en{color:var(--gray);font-style:italic}
+  .box{border-radius:8px;padding:12px 16px;font-size:16px}
+  .tip{background:var(--peach)} .tip>b:first-child{color:var(--orange);font-size:12px;letter-spacing:.1em;display:block;margin-bottom:4px}
+  .note{background:var(--pale)} .note>b:first-child{color:var(--navy);font-size:12px;letter-spacing:.1em;display:block;margin-bottom:4px}
+  /* runnable code */
+  .runner{border-radius:10px;overflow:hidden;border:2px solid var(--navy);background:var(--code)}
+  .runner .bar{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#0E1630;color:var(--lblue);font-family:var(--mono);font-size:12px}
+  .runner .bar .spacer{flex:1}
+  .runner textarea{width:100%;display:block;border:0;outline:0;resize:vertical;min-height:120px;padding:12px 14px;background:var(--code);color:var(--codefg);font-family:var(--mono);font-size:16px;line-height:1.5;tab-size:4}
+  .runner .out{background:var(--pale);color:var(--navy);font-family:var(--mono);font-size:14px;padding:10px 14px;white-space:pre-wrap;min-height:34px;border-top:1px solid var(--lblue)}
+  .runner .out.err{color:var(--red);background:var(--lred)}
+  .runner .out:empty::before{content:"— πάτησε «Τρέξε» ή Ctrl+Enter —";color:var(--gray);font-style:italic;font-family:Arial}
+  .btn{font:inherit;font-size:14px;padding:7px 14px;border:0;border-radius:6px;cursor:pointer;background:var(--green);color:#fff;font-weight:bold}
+  .btn.secondary{background:transparent;border:2px solid var(--lblue);color:var(--lblue);font-weight:normal}
+  .btn.navy{background:var(--navy)}
+  .btn.outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+  .btn:disabled{opacity:.5;cursor:default}
+  /* quiz */
+  .quiz{background:var(--pale);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  .quiz .q{font-weight:bold;color:var(--navy)}
+  .quiz pre{margin:0;font-family:var(--mono);font-size:15px;background:var(--code);color:var(--codefg);padding:10px 14px;border-radius:8px;white-space:pre-wrap}
+  .quiz .opts{display:grid;gap:6px}
+  .quiz .opts button{text-align:left;font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--lblue);background:#fff;color:var(--navy);cursor:pointer;font-family:var(--mono);white-space:pre-wrap}
+  .quiz .opts button.ok{background:var(--lgreen);border-color:var(--green)}
+  .quiz .opts button.bad{background:var(--lred);border-color:var(--red)}
+  .quiz .fb{min-height:20px;font-size:15px}
+  .quiz .fb.ok{color:var(--green);font-weight:bold} .quiz .fb.bad{color:var(--red)}
+  /* exercise */
+  .exercise{border:2px dashed var(--orange);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fff}
+  .exercise .title{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--orange);text-transform:uppercase}
+  .exercise .result{font-size:15px;min-height:20px}
+  .exercise .result.ok{color:var(--green);font-weight:bold} .exercise .result.bad{color:var(--red)}
+  .exercise details{font-size:15px} .exercise summary{cursor:pointer;color:var(--navy)}
+  /* visualizers */
+  .viz{display:flex;flex-direction:column;gap:10px;background:var(--pale);border-radius:10px;padding:14px 16px}
+  .viz input{font-family:var(--mono);font-size:20px;padding:8px 12px;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);width:100%;max-width:420px}
+  .cells{display:flex;gap:8px;flex-wrap:wrap}
+  .cell{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--mono)}
+  .cell .i{font-size:12px;color:var(--navy);background:var(--lblue);border-radius:10px;padding:1px 10px}
+  .cell .v{width:62px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--code);color:#fff;font-weight:bold;font-size:18px;border-radius:6px}
+  .cell.hit .v{background:var(--orange)}
+  .cell.off .v{opacity:.35}
+  .cell .b{font-size:12px;font-family:var(--mono);color:var(--gray)}
+  .cell.hit .b{color:var(--orange);font-weight:bold}
+  .viz .res{font-family:var(--mono);font-size:17px;color:var(--navy);min-height:24px;white-space:pre-wrap}
+  .grid2d{display:inline-grid;gap:6px;align-items:center;align-self:flex-start;max-width:100%;overflow-x:auto}
+  .grid2d .hd{font-family:var(--mono);font-size:12px;color:var(--navy);background:var(--lblue);border-radius:10px;padding:1px 0;text-align:center}
+  .grid2d .rh{font-family:var(--mono);font-size:12px;color:var(--navy);background:var(--lblue);border-radius:10px;padding:1px 10px;text-align:center}
+  .grid2d .c{width:78px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--code);color:#fff;font-family:var(--mono);font-weight:bold;font-size:17px;border-radius:6px}
+  .grid2d .c.hit{background:var(--orange)}
+  .dfviz table{border-collapse:collapse;font-family:var(--mono);font-size:14px;width:100%}
+  .dfviz th{background:var(--navy);color:#fff;text-align:left;padding:5px 8px;font-weight:bold}
+  .dfviz td{padding:5px 8px;border-bottom:1px solid var(--lblue);color:var(--navy)}
+  .dfviz td.idx{color:var(--gray)}
+  .dfviz tr.hit td{background:var(--peach);font-weight:bold}
+  .dfviz tr.off td{opacity:.4}
+  .dfviz td.b{text-align:center;color:var(--gray)} .dfviz tr.hit td.b{color:var(--orange)}
+  .gbviz .two{display:grid;grid-template-columns:3fr 2fr;gap:14px;align-items:start}
+  .gbviz table{border-collapse:collapse;font-family:var(--mono);font-size:14px;width:100%}
+  .gbviz th{background:var(--navy);color:#fff;text-align:left;padding:5px 8px;font-weight:bold}
+  .gbviz td{padding:5px 8px;border-bottom:1px solid #fff;color:var(--navy)}
+  .gbviz td.idx{color:var(--gray)} .gbviz td.key{font-weight:bold}
+  .gbviz tr.g0 td{background:#FDE8D4} .gbviz tr.g1 td{background:#E3F3EA} .gbviz tr.g2 td{background:#E8EDFB} .gbviz tr.g3 td{background:#F3E8FB} .gbviz tr.g4 td{background:#FFF6CC}
+  .gbviz .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--gray);margin-bottom:4px}
+  @media (max-width:700px){.gbviz .two{grid-template-columns:1fr}}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+  .status{font-family:var(--mono);font-size:12px;color:var(--gray)}
+  .status.ready{color:var(--green)}
+  table.t{border-collapse:collapse;width:100%;font-size:15px}
+  table.t th{background:var(--navy);color:#fff;text-align:left;padding:7px 10px;font-weight:bold}
+  table.t td{padding:7px 10px;border-bottom:1px solid var(--lblue)} table.t td:first-child, table.t td.m{font-family:var(--mono);color:var(--navy)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:700px){.grid2{grid-template-columns:1fr} h1{font-size:30px}}
+  footer{font-size:13px;color:var(--gray);text-align:center}
+  /* figures (matplotlib) */
+  .runner .figs{background:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--lblue)}
+  .runner .figs:empty{display:none}
+  .runner .figs img{width:560px;max-width:100%;height:auto;display:block}
+  .runner .out:empty::before{content:"πάτησε «Τρέξε» ή Ctrl+Enter";color:var(--gray);font-style:italic;font-family:Arial}
+  /* three-table schema */
+  .schema3{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+  .schema3 .tb{flex:1 1 200px;background:var(--pale);border:2px solid var(--navy);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+  .schema3 .tb b{font-family:var(--mono);color:var(--navy);font-size:17px}
+  .schema3 .tb span{font-size:13px;color:var(--gray)}
+  .schema3 .tb i{font-family:var(--mono);font-style:normal;font-size:13px;color:var(--text)}
+  .schema3 .tb u{text-decoration:none;background:var(--peach);border-radius:4px;padding:0 4px;font-weight:bold;color:var(--navy)}
+  .schema3 .ar{align-self:center;font-family:var(--mono);font-size:12px;color:var(--orange);font-weight:bold;text-align:center;line-height:1.2}
+  /* merge visualizer */
+  .mgviz .ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+  .mgviz .seg{display:inline-flex;border:2px solid var(--navy);border-radius:8px;overflow:hidden}
+  .mgviz .seg button{font-family:var(--mono);font-size:14px;border:0;background:#fff;color:var(--navy);padding:6px 14px;cursor:pointer}
+  .mgviz .seg button.on{background:var(--navy);color:#fff}
+  .mgviz label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+  .mgviz input[type=checkbox]{width:18px;height:18px;max-width:none;padding:0;margin:0;flex:none}
+  .mgviz .codeline{font-family:var(--mono);font-size:15px;color:var(--navy)}
+  .mgviz .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .mgviz table{border-collapse:collapse;font-family:var(--mono);font-size:14px;width:100%}
+  .mgviz th{background:var(--navy);color:#fff;text-align:left;padding:5px 8px;font-weight:bold}
+  .mgviz th.key{background:var(--orange)}
+  .mgviz td{padding:5px 8px;border-bottom:1px solid #fff;color:var(--navy);background:#fff}
+  .mgviz td.key{font-weight:bold}
+  .mgviz tr{cursor:default}
+  .mgviz tr.g0 td{background:#FDE8D4} .mgviz tr.g1 td{background:#E3F3EA} .mgviz tr.g2 td{background:#E8EDFB} .mgviz tr.g3 td{background:#F3E8FB} .mgviz tr.g4 td{background:#FFF6CC}
+  .mgviz tr.lost td{background:#fff;color:var(--red);text-decoration:line-through}
+  .mgviz tr.unused td{background:#fff;color:var(--gray)}
+  .mgviz td.nan{color:var(--red);font-style:italic;font-weight:bold}
+  .mgviz tr.hl td{outline:2px solid var(--orange);outline-offset:-2px}
+  .mgviz .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--gray);margin-bottom:4px}
+  @media (max-width:700px){.mgviz .two{grid-template-columns:1fr}}
+  /* lab sheet */
+  .cycle{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .cycle>div{background:var(--pale);border-radius:10px;padding:12px 14px;font-size:15px;display:flex;flex-direction:column;gap:4px}
+  .cycle b{font-family:var(--mono);background:var(--navy);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .cycle span{font-weight:bold;color:var(--navy);font-size:16px}
+  .cycle p{margin:0;font-size:15px}
+  .runner .bar{flex-wrap:wrap;row-gap:6px}
+  @media (max-width:600px){.runner .bar>span:first-child,.runner .bar .spacer{display:none} .runner .bar .btn{padding-left:10px;padding-right:10px}}
+  @media (max-width:800px){.cycle{grid-template-columns:1fr 1fr}}
+  p.tools{font-size:15px;color:var(--gray);margin:0}
+  .box.kag{background:#EAF5EE;border-left:5px solid var(--green)}
+  .box.kag>b:first-child{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--green);margin-bottom:4px}
+  .todos{border:2px solid var(--lblue);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+  .todos>b{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--navy)}
+  .todo{display:flex;gap:10px;align-items:flex-start;font-size:16px;cursor:pointer}
+  .todo input{width:20px;height:20px;flex:none;margin:2px 0 0;padding:0;max-width:none}
+  .todo input:checked+span{color:var(--gray);text-decoration:line-through}
+  .exercise .hint{font-size:15px;background:var(--pale);border-radius:8px;padding:10px 12px;margin-top:6px}
+</style>
+<style id="site-nav-style">
+  #site-nav{font-family:Arial,Helvetica,sans-serif;font-size:14px;background:#1B2F6B;color:#fff;padding:8px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  #site-nav a{color:#fff;text-decoration:none}
+  #site-nav .sn-home{font-weight:bold} #site-nav .sn-sep{opacity:.5} #site-nav .sn-teach{color:#B9C8FC;margin-left:auto}
+  @media (max-width:700px){
+    #site-nav{font-size:13px;gap:6px 12px;padding:8px 12px}
+    #site-nav .sn-sep{display:none}
+    #site-nav .sn-back{flex-basis:100%;order:3;padding-top:2px}
+    #site-nav .sn-teach{order:2}
+    table.t{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+    .ui,.pill,td.m,.pill.m{white-space:normal}
+    .check input{max-width:100%} .check select{max-width:100%}
+    .calc,pre,code{overflow-wrap:anywhere}
+    .wrap{overflow-x:hidden}
+  }
+</style>
+</head>
+<body>
+<nav id="site-nav"><a class="sn-home" href="../../index.html">Dr. Evangelos Kalampokis</a><span class="sn-sep">|</span><a class="sn-back" href="../../courses/business-analytics-programming.html">&larr; Σελίδα μαθήματος: Προγραμματισμός για Επιχειρηματική Αναλυτική</a><a class="sn-teach" href="../../index.html#teaching">Αρχική</a></nav>
+<div class="wrap">
+  <div>
+    <div class="kicker">Προγραμματισμός για Επιχειρηματική Αναλυτική | Εβδομάδα 11 | <span id="pyStatus" class="status">φόρτωση Python…</span></div>
+    <h1>Εργαστήριο εργασίας: Μέρος Α</h1>
+    <p class="lead" style="margin-top:10px">Το φύλλο εργασίας για το εργαστήριο της Παρασκευής 11 Δεκεμβρίου. Τα έξι ερωτήματα του Μέρους Α της <a href="../Project/Instacart.html" target="_blank" rel="noopener">εργασίας Instacart</a>, ένα σε κάθε βήμα: πρώτα τα λύνεις εδώ σε ένα <b>μίνι δείγμα</b> με σκελετό κώδικα και αυτόματο έλεγχο, μετά μεταφέρεις τον κώδικα στο notebook σου στο Kaggle και γράφεις <b>εσύ</b> τι δείχνει το αποτέλεσμα. Ο κώδικας και τα γραφήματα τρέχουν μέσα στον browser σου. Την πρώτη φορά η φόρτωση θέλει 15 με 30 δευτερόλεπτα.</p>
+  </div>
+
+  <div class="stepper" id="stepper"></div>
+
+  <!-- ============ 1 ============ -->
+  <section class="step" data-title="Πριν ξεκινήσεις">
+    <h2>Πώς δουλεύει το εργαστήριο</h2>
+    <p>Σήμερα δεν έχει νέα ύλη. Κάνουμε μαζί το <b>Μέρος Α</b> της εργασίας, τα έξι ερωτήματα Α1 έως Α6 του <a href="../Project/Instacart.html" target="_blank" rel="noopener">οδηγού</a>. Θα δουλεύεις με δύο παράθυρα: αυτή τη σελίδα και το notebook σου στο Kaggle. Για κάθε ερώτημα ο κύκλος είναι ο ίδιος:</p>
+    <div class="cycle">
+      <div><b>1</b><span>Εδώ, στο μίνι δείγμα</span><p>Συμπλήρωσε τα κενά <code>____</code> στον κώδικα και πάτησε «Έλεγξε» μέχρι να γίνει πράσινο.</p></div>
+      <div><b>2</b><span>Στο Kaggle</span><p>Αντίγραψε τον κώδικα στο κελί κάτω από την αντίστοιχη επικεφαλίδα και τρέξε τον στα πραγματικά δεδομένα.</p></div>
+      <div><b>3</b><span>Σημείο ελέγχου</span><p>Σύγκρινε το νούμερο που έβγαλες με αυτό που δίνει ο οδηγός. Αν διαφέρει, ψάξε το πριν προχωρήσεις.</p></div>
+      <div><b>4</b><span>Κελί Markdown</span><p>Γράψε τι δείχνει το αποτέλεσμα. Αυτό δεν το ελέγχει κανένα πρόγραμμα, και είναι αυτό που μετρά περισσότερο στον βαθμό.</p></div>
+    </div>
+    <div class="box note"><b>ΤΟ ΜΙΝΙ INSTACART</b>Ένα μικρό <b>συνθετικό</b> σύνολο δεδομένων, φτιαγμένο για αυτό το εργαστήριο: 60 πελάτες, 644 παραγγελίες, 4.091 γραμμές προϊόντων. Έχει <b>τα ίδια αρχεία και τις ίδιες στήλες</b> με το Instacart, άρα ο κώδικας που γράφεις εδώ τρέχει αυτούσιος στο Kaggle. Τα νούμερα είναι άλλα. Τα συμπεράσματα της εργασίας βγαίνουν μόνο από τα πραγματικά δεδομένα. Αρχεία: <a href="mini/orders.csv" download>orders</a>, <a href="mini/order_products__prior.csv" download>order_products__prior</a>, <a href="mini/products.csv" download>products</a>, <a href="mini/aisles.csv" download>aisles</a>, <a href="mini/departments.csv" download>departments</a>.</div>
+    <table class="t">
+      <tr><th>DataFrame</th><th>Μίνι δείγμα (εδώ)</th><th>Instacart (Kaggle)</th><th>Μία γραμμή είναι</th></tr>
+      <tr><td>orders</td><td>(644, 7)</td><td>(3421083, 7)</td><td>μία παραγγελία</td></tr>
+      <tr><td>prior</td><td>(4091, 4)</td><td>(32434489, 4)</td><td>ένα προϊόν μέσα σε μία παραγγελία</td></tr>
+      <tr><td>products</td><td>(40, 4)</td><td>(49688, 4)</td><td>ένα προϊόν του καταλόγου</td></tr>
+      <tr><td>aisles</td><td>(18, 2)</td><td>(134, 2)</td><td>ένας διάδρομος</td></tr>
+      <tr><td>departments</td><td>(8, 2)</td><td>(21, 2)</td><td>ένα τμήμα</td></tr>
+    </table>
+    <p>Σε αυτή τη σελίδα τα πέντε DataFrames είναι <b>ήδη φορτωμένα</b> σε κάθε παράθυρο κώδικα, με τα ίδια ονόματα που έχει το <a href="https://www.kaggle.com/code/evangeloskalampokis/starter-notebook" target="_blank" rel="noopener">starter notebook</a> μετά το κελί φόρτωσης: <code>orders</code>, <code>prior</code>, <code>products</code>, <code>aisles</code>, <code>departments</code>. Έτοιμα είναι και τα <code>pd</code> και <code>plt</code>. Δοκίμασε:</p>
+    <div class="runner" data-code="print(orders.head())
+print(prior.head())"></div>
+    <div class="todos"><b>ΠΡΙΝ ΞΕΚΙΝΗΣΕΙΣ</b>
+      <label class="todo"><input type="checkbox" data-todo="pre-nb"> <span>Το notebook μου στο Kaggle είναι ανοιχτό (αντίγραφο του starter notebook με Copy &amp; Edit, με το όνομα της ομάδας)</span></label>
+      <label class="todo"><input type="checkbox" data-todo="pre-load"> <span>Έτρεξα το κελί φόρτωσης και τύπωσε (3421083, 7) (32434489, 4) (49688, 4) (134, 2) (21, 2)</span></label>
+      <label class="todo"><input type="checkbox" data-todo="pre-team"> <span>Αν είμαστε δύο, δουλεύουμε σε ένα notebook: ο ένας γράφει στο Kaggle, ο άλλος λύνει εδώ, και αλλάζουμε σε κάθε ερώτημα</span></label>
+    </div>
+    <div class="box tip"><b>ΤΕΣΣΕΡΙΣ ΚΑΝΟΝΕΣ ΓΙΑ ΤΑ ΜΕΓΑΛΑ ΔΕΔΟΜΕΝΑ</b>(1) Ένα κελί ανά ερώτημα, κάτω από την επικεφαλίδα του. (2) Τύπωνε <code>head()</code> ή τον μικρό πίνακα ενός <code>groupby</code>, ποτέ ολόκληρο πίνακα εκατομμυρίων γραμμών. (3) Γράφημα φτιάχνεις μόνο από συγκεντρωτικό (λίγες γραμμές) ή με <code>hist</code>. Ένα <code>bar</code> πάνω σε 32 εκατομμύρια γραμμές κολλάει το notebook. (4) Μετά από κάθε ερώτημα που τελειώνεις: <b>Save Version → Quick Save</b>.</div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section class="step" data-title="Α1 Αρχεία">
+    <h2>Α1. Φόρτωσε και επιθεώρησε τα πέντε αρχεία</h2>
+    <p>Τη φόρτωση την έχει κάνει ήδη το starter notebook. Το ερώτημα ζητά να <b>γνωρίσεις</b> κάθε πίνακα: πόσες γραμμές και στήλες έχει, πώς μοιάζουν οι πρώτες γραμμές, τι τύπο έχει κάθε στήλη, και πόσοι πελάτες υπάρχουν.</p>
+    <p class="tools">Εργαλεία: <code>shape</code>, <code>head</code>, <code>info</code>, <code>nunique</code> (<a href="../Week5/PandasBasics.html" target="_blank" rel="noopener">εβδομάδες 5 και 6</a>, <a href="../Week7/PandasGroupby.html" target="_blank" rel="noopener">εβδομάδες 7 και 8</a>)</p>
+    <div class="exercise" data-id="a1" data-pre="base" data-code="print(orders.____, prior.____)                 # γραμμές και στήλες
+print(products.shape, aisles.shape, departments.shape)
+
+print(orders.____(3))                          # οι 3 πρώτες γραμμές
+orders.____()                                  # στήλες, τύποι, πόσες μη κενές τιμές
+print(orders[&quot;user_id&quot;].____())                # πόσοι ΔΙΑΦΟΡΕΤΙΚΟΙ πελάτες;
+" data-check="assert &#x27;(644, 7)&#x27; in _out and &#x27;(4091, 4)&#x27; in _out, &#x27;Η πρώτη γραμμή πρέπει να τυπώνει (644, 7) (4091, 4). Το χαρακτηριστικό που δίνει γραμμές και στήλες είναι το shape (χωρίς παρενθέσεις).&#x27;
+assert &#x27;eval_set&#x27; in _out and &#x27;order_dow&#x27; in _out, &#x27;Δεν βλέπω τις πρώτες γραμμές του orders. Η μέθοδος είναι η head.&#x27;
+assert &#x27;Non-Null&#x27; in _out, &#x27;Δεν βλέπω την περίληψη των στηλών. Η μέθοδος είναι η info.&#x27;
+assert _out.strip().splitlines()[-1].strip() == &#x27;60&#x27;, &#x27;Η τελευταία γραμμή πρέπει να είναι το πλήθος των διαφορετικών πελατών: 60. Η μέθοδος που μετρά διαφορετικές τιμές είναι η nunique.&#x27;" data-hint="Με τη σειρά: ένα χαρακτηριστικό χωρίς παρενθέσεις (δύο φορές), η μέθοδος για τις πρώτες γραμμές, η μέθοδος για την περίληψη στηλών, η μέθοδος που μετρά διαφορετικές τιμές. Όλες υπάρχουν στις εβδομάδες 5 έως 8.">
+      <div class="title">Α1 στο μίνι δείγμα</div>
+      <p>Συμπλήρωσε τα πέντε κενά.</p>
+    </div>
+    <div class="box kag"><b>ΣΤΟ KAGGLE</b>Επανάλαβε το <code>head()</code> και το <code>info()</code> και για τους πέντε πίνακες, έναν σε κάθε κελί, για να φαίνεται καθαρά η έξοδος. <b>Σημείο ελέγχου:</b> <code>orders.shape</code> → (3421083, 7), <code>prior.shape</code> → (32434489, 4), <code>products.shape</code> → (49688, 4), aisles 134 γραμμές, departments 21, και <code>orders["user_id"].nunique()</code> → 206209.</div>
+    <div class="box tip"><b>ΑΥΤΟ ΤΟ ΓΡΑΦΕΙΣ ΕΣΥ</b>Για κάθε πίνακα, μία πρόταση: <b>τι είναι μία γραμμή του;</b> Ο πίνακας του προηγούμενου βήματος δίνει την ιδέα, εσύ τη γράφεις με δικά σου λόγια και προσθέτεις ποιες στήλες τον συνδέουν με τους άλλους. Κοίταξε και το <code>info()</code> του orders: ποια στήλη έχει κενές τιμές; Κράτα την απορία για το Α3.</div>
+    <div class="quiz" data-q="Ένας πελάτης έκανε μία παραγγελία με 12 προϊόντα. Πόσες γραμμές προσθέτει στο orders και πόσες στο prior;" data-opts="[&quot;1 στο orders, 12 στο prior&quot;, &quot;12 στο orders, 1 στο prior&quot;, &quot;12 και στα δύο&quot;, &quot;1 και στα δύο&quot;]" data-ans="0" data-why="Το orders έχει μία γραμμή ανά παραγγελία. Το prior έχει μία γραμμή για κάθε προϊόν μέσα σε κάθε παραγγελία."></div>
+    <div class="quiz" data-q="Θέλεις να μετρήσεις πόσες παραγγελίες έγιναν την ημέρα 0. Σε ποιον πίνακα μετράς;" data-opts="[&quot;Στο orders&quot;, &quot;Στο prior&quot;, &quot;Στο products&quot;, &quot;Σε όποιον θέλω, βγαίνει το ίδιο&quot;]" data-ans="0" data-why="Η ημέρα είναι ιδιότητα της παραγγελίας, και μόνο στο orders κάθε παραγγελία εμφανίζεται μία φορά. Αν μετρούσες σε πίνακα με μία γραμμή ανά προϊόν, μια παραγγελία με 12 προϊόντα θα μετρούσε 12 φορές."></div>
+    <div class="todos"><b>ΠΡΙΝ ΠΑΣ ΠΑΡΑΚΑΤΩ</b><label class="todo"><input type="checkbox" data-todo="a1-kaggle"> <span>Το έτρεξα στο Kaggle, στα πραγματικά δεδομένα, και βγήκε το σημείο ελέγχου</span></label><label class="todo"><input type="checkbox" data-todo="a1-md"> <span>Έγραψα σε κελί Markdown τι δείχνει το αποτέλεσμα, με δικά μου λόγια και με ένα νούμερο</span></label></div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section class="step" data-title="Α2 Πότε">
+    <h2>Α2. Πότε παραγγέλνουν οι πελάτες;</h2>
+    <p>Παραγγελίες ανά ημέρα της εβδομάδας (<code>order_dow</code>, 0 έως 6) και ανά ώρα (<code>order_hour_of_day</code>). Ένα ραβδόγραμμα για το καθένα, με τίτλο και άξονες. Οι ημέρες και οι ώρες έχουν <b>δική τους σειρά</b>: εδώ δεν ταξινομούμε κατά πλήθος αλλά κατά ετικέτα, με <code>sort_index()</code>.</p>
+    <p class="tools">Εργαλεία: <code>value_counts</code>, <code>sort_index</code>, <code>plot(kind="bar")</code>, <code>idxmax</code> (<a href="../Week10/MergeMatplotlib.html" target="_blank" rel="noopener">εβδομάδα 10</a>, βήματα 5 και 7)</p>
+    <div class="exercise" data-id="a2a" data-pre="base" data-code="by_dow = orders[&quot;____&quot;].value_counts().____()       # με τη σειρά των ημερών
+print(by_dow)
+
+by_dow.plot(kind=&quot;____&quot;, rot=0)
+plt.title(&quot;____&quot;)
+plt.xlabel(&quot;Ημέρα της εβδομάδας (0 έως 6)&quot;)
+plt.ylabel(&quot;____&quot;)
+plt.show()
+" data-check="assert &#x27;by_dow&#x27; in dir() and list(by_dow.index) == [0, 1, 2, 3, 4, 5, 6], &#x27;Το by_dow πρέπει να έχει τις ημέρες 0 έως 6 με τη σειρά. Στήλη order_dow, και μετά το value_counts η μέθοδος sort_index.&#x27;
+assert list(by_dow.values) == [115, 111, 88, 82, 80, 82, 86], &#x27;Τα πλήθη ανά ημέρα πρέπει να είναι [115, 111, 88, 82, 80, 82, 86].&#x27;
+assert len(_figs) &gt;= 1, &#x27;Δεν βλέπω γράφημα.&#x27;
+f = _figs[-1]
+assert f[&#x27;n_bars&#x27;] == 7 and f[&#x27;heights&#x27;] == [float(v) for v in [115, 111, 88, 82, 80, 82, 86]], &#x27;Το γράφημα πρέπει να έχει 7 ράβδους με τη σειρά των ημερών: kind=&quot;bar&quot;.&#x27;
+assert f[&#x27;title&#x27;].strip() and f[&#x27;ylabel&#x27;].strip(), &#x27;Λείπει τίτλος ή ετικέτα στον άξονα y.&#x27;" data-hint="Η στήλη της ημέρας λέγεται order_dow. Το value_counts ταξινομεί κατά πλήθος, εμείς θέλουμε κατά ετικέτα (0, 1, 2, ...): sort_index. Ο τύπος γραφήματος για σύγκριση κατηγοριών είναι το bar.">
+      <div class="title">Α2 στο μίνι δείγμα: ημέρες</div>
+      <p>Συμπλήρωσε τα κενά. Ο τίτλος και οι ετικέτες είναι δικά σου: γράψε κάτι που θα καταλάβαινε όποιος δεν έχει δει τον κώδικα.</p>
+    </div>
+    <div class="exercise" data-id="a2b" data-pre="base" data-code="by_hour = orders[&quot;____&quot;].____().____()
+
+by_hour.plot(kind=&quot;bar&quot;, figsize=(10, 4))
+plt.title(&quot;____&quot;)
+plt.xlabel(&quot;____&quot;)
+plt.ylabel(&quot;____&quot;)
+plt.show()
+
+print(by_hour.____())       # η ΩΡΑ αιχμής: η ετικέτα, όχι το πλήθος
+" data-check="assert &#x27;by_hour&#x27; in dir() and list(by_hour.index) == sorted(by_hour.index) and int(by_hour.sum()) == 644, &#x27;Το by_hour πρέπει να έχει τις ώρες με τη σειρά: στήλη order_hour_of_day, value_counts και sort_index.&#x27;
+assert len(_figs) &gt;= 1, &#x27;Δεν βλέπω γράφημα.&#x27;
+f = _figs[-1]
+assert f[&#x27;n_bars&#x27;] == 24 and f[&#x27;heights&#x27;] == [float(v) for v in [3, 1, 1, 1, 1, 1, 5, 17, 33, 49, 58, 55, 53, 53, 55, 54, 51, 44, 35, 26, 19, 14, 10, 5]], &#x27;Το γράφημα πρέπει να έχει μία ράβδο ανά ώρα, με τη σειρά των ωρών.&#x27;
+assert f[&#x27;title&#x27;].strip() and f[&#x27;xlabel&#x27;].strip() and f[&#x27;ylabel&#x27;].strip(), &#x27;Λείπει τίτλος ή ετικέτα άξονα.&#x27;
+assert _out.strip().splitlines()[-1].strip() == &#x27;10&#x27;, &#x27;Η τελευταία γραμμή πρέπει να τυπώνει την ώρα αιχμής (10). Η μέθοδος που δίνει την ετικέτα της μεγαλύτερης τιμής είναι η idxmax. Η max θα έδινε το πλήθος.&#x27;" data-hint="Η στήλη είναι order_hour_of_day και το μοτίβο ίδιο με τις ημέρες. Για την τελευταία γραμμή θυμήσου από τις εβδομάδες 7 και 8: max δίνει τη μεγαλύτερη τιμή, idxmax δίνει σε ποια ετικέτα βρίσκεται.">
+      <div class="title">Α2 στο μίνι δείγμα: ώρες</div>
+      <p>Το ίδιο για την ώρα, με περισσότερα κενά. Η τελευταία γραμμή τυπώνει την ώρα αιχμής.</p>
+    </div>
+    <div class="box kag"><b>ΣΤΟ KAGGLE</b>Ο ίδιος κώδικας, στο κελί του Α2. <b>Σημείο ελέγχου:</b> η ώρα με τις περισσότερες παραγγελίες είναι η 10, λίγο πάνω από τις 11, 14 και 15. Οι ημέρες 0 και 1 έχουν η καθεμία πάνω από 580.000 παραγγελίες, οι υπόλοιπες κάτω από 470.000.</div>
+    <div class="box tip"><b>ΑΥΤΟ ΤΟ ΓΡΑΦΕΙΣ ΕΣΥ</b>Ποια είναι η ώρα αιχμής και πώς μοιάζει η ημέρα (πότε ξεκινά, πότε πέφτει); Ποιες δύο ημέρες ξεχωρίζουν; Η Instacart δεν λέει ποια ημέρα είναι το 0: τι υποθέτεις και <b>γιατί</b>; Τι θα σήμαινε αυτό για μια εταιρεία που προγραμματίζει οδηγούς και προσωπικό;</div>
+    <div class="todos"><b>ΠΡΙΝ ΠΑΣ ΠΑΡΑΚΑΤΩ</b><label class="todo"><input type="checkbox" data-todo="a2-kaggle"> <span>Το έτρεξα στο Kaggle, στα πραγματικά δεδομένα, και βγήκε το σημείο ελέγχου</span></label><label class="todo"><input type="checkbox" data-todo="a2-md"> <span>Έγραψα σε κελί Markdown τι δείχνει το αποτέλεσμα, με δικά μου λόγια και με ένα νούμερο</span></label></div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section class="step" data-title="Α3 Πόσο συχνά">
+    <h2>Α3. Πόσο συχνά παραγγέλνουν;</h2>
+    <p>Δύο ματιές στην ίδια ερώτηση. Πρώτα <b>πόσες παραγγελίες έχει κάθε πελάτης</b>: ένα <code>groupby</code> που δίνει μία τιμή ανά πελάτη, και μετά η κατανομή της. Μετά <b>πόσες ημέρες περνούν</b> από τη μία παραγγελία στην επόμενη, από τη στήλη <code>days_since_prior_order</code>.</p>
+    <p class="tools">Εργαλεία: <code>groupby</code>, <code>size</code>, <code>describe</code>, <code>plot(kind="hist")</code> (<a href="../Week7/PandasGroupby.html" target="_blank" rel="noopener">εβδομάδες 7 και 8</a>, <a href="../Week10/MergeMatplotlib.html" target="_blank" rel="noopener">εβδομάδα 10</a>, βήμα 6)</p>
+    <div class="exercise" data-id="a3a" data-pre="base" data-code="per_user = orders.groupby(&quot;____&quot;).____()        # πόσες παραγγελίες έχει κάθε πελάτης
+print(per_user.____())                           # όλα τα στατιστικά με μία εντολή
+
+per_user.plot(kind=&quot;____&quot;, bins=13)
+plt.title(&quot;____&quot;)
+plt.xlabel(&quot;Παραγγελίες ανά πελάτη&quot;)
+plt.ylabel(&quot;Πελάτες&quot;)
+plt.show()
+" data-check="assert &#x27;per_user&#x27; in dir() and len(per_user) == 60 and int(per_user.sum()) == 644, &#x27;Το per_user πρέπει να έχει μία τιμή για κάθε έναν από τους 60 πελάτες: groupby(&quot;user_id&quot;) και size().&#x27;
+assert &#x27;mean&#x27; in _out and &#x27;10.73&#x27; in _out, &#x27;Δεν βλέπω τα περιγραφικά στατιστικά (μέσος 10.73). Η μέθοδος είναι η describe.&#x27;
+assert len(_figs) &gt;= 1, &#x27;Δεν βλέπω γράφημα.&#x27;
+f = _figs[-1]
+assert f[&#x27;n_bars&#x27;] == 13 and int(sum(f[&#x27;heights&#x27;])) == 60, &#x27;Θέλουμε ιστόγραμμα των 60 τιμών: kind=&quot;hist&quot;.&#x27;
+assert f[&#x27;title&#x27;].strip(), &#x27;Λείπει ο τίτλος.&#x27;" data-hint="Ομαδοποιείς κατά πελάτη (user_id) και μετράς γραμμές με size. Η μέθοδος με όλα τα στατιστικά μαζί είναι η describe. Για κατανομή αριθμών το γράφημα είναι το hist.">
+      <div class="title">Α3 στο μίνι δείγμα: παραγγελίες ανά πελάτη</div>
+      <p>Συμπλήρωσε τα κενά.</p>
+    </div>
+    <div class="exercise" data-id="a3b" data-pre="base" data-code="days = orders[&quot;____&quot;]
+print(days.isna().sum())                  # πόσες κενές τιμές;
+print(days.value_counts().head(3))        # οι τρεις συχνότερες τιμές
+
+days.plot(kind=&quot;hist&quot;, bins=____)         # μία ράβδος για κάθε τιμή από 0 έως 30
+plt.title(&quot;____&quot;)
+plt.xlabel(&quot;____&quot;)
+plt.ylabel(&quot;Παραγγελίες&quot;)
+plt.show()
+" data-check="assert &#x27;days&#x27; in dir() and int(days.isna().sum()) == 60 and &#x27;60&#x27; in _out, &#x27;Η στήλη είναι η days_since_prior_order. Πρέπει να έχει 60 κενές τιμές.&#x27;
+assert len(_figs) &gt;= 1, &#x27;Δεν βλέπω γράφημα.&#x27;
+f = _figs[-1]
+assert f[&#x27;n_bars&#x27;] != 30, &#x27;Με bins=30 οι τιμές 29 και 30 πέφτουν στην ίδια ράβδο και η τελευταία φουσκώνει. Από το 0 έως το 30 πόσες διαφορετικές τιμές υπάρχουν;&#x27;
+assert f[&#x27;n_bars&#x27;] == 31, &#x27;Θέλουμε μία ράβδο για κάθε τιμή από 0 έως 30. Πόσες τιμές είναι; Έχεις &#x27; + str(f[&#x27;n_bars&#x27;]) + &#x27; ράβδους.&#x27;
+assert [int(h) for h in f[&#x27;heights&#x27;]] == [10, 22, 29, 34, 36, 36, 44, 65, 36, 24, 20, 17, 15, 16, 20, 14, 9, 8, 7, 6, 7, 8, 5, 4, 3, 3, 3, 3, 4, 3, 73], &#x27;Τα ύψη δεν είναι τα αναμενόμενα. Σχεδίασε τη στήλη days όπως είναι, με kind=&quot;hist&quot;.&#x27;
+assert f[&#x27;title&#x27;].strip() and f[&#x27;xlabel&#x27;].strip(), &#x27;Λείπει τίτλος ή ετικέτα στον άξονα x.&#x27;" data-hint="Η στήλη λέγεται days_since_prior_order. Για το bins: μέτρησε τις τιμές 0, 1, 2, ..., 30. Δεν είναι 30.">
+      <div class="title">Α3 στο μίνι δείγμα: ημέρες από την προηγούμενη παραγγελία</div>
+      <p>Οι τιμές της στήλης είναι ακέραιες ημέρες, από 0 έως 30. Διάλεξε το <code>bins</code> ώστε κάθε τιμή να έχει τη δική της ράβδο.</p>
+    </div>
+    <div class="box kag"><b>ΣΤΟ KAGGLE</b>Για τις παραγγελίες ανά πελάτη δοκίμασε περισσότερα διαστήματα (π.χ. <code>bins=48</code>), γιατί το εύρος είναι μεγαλύτερο. Το <code>bins=31</code> για τις ημέρες μένει ίδιο. <b>Σημείο ελέγχου:</b> κάθε πελάτης έχει από 4 έως 100 παραγγελίες, με μέσο όρο περίπου 16,6. Στο <code>days_since_prior_order</code> οι δύο κορυφές είναι στο 7 και στο 30.</div>
+    <div class="box tip"><b>ΑΥΤΟ ΤΟ ΓΡΑΦΕΙΣ ΕΣΥ</b>Γιατί η κατανομή των παραγγελιών ανά πελάτη σταματά απότομα στις δύο άκρες της; Ποιες δύο τιμές ξεχωρίζουν στις ημέρες και τι λένε για τη συνήθεια των πελατών; Προσοχή: η τιμή 30 σημαίνει «30 ή περισσότερες», τα δεδομένα είναι κομμένα εκεί. Και οι κενές τιμές: πόσες είναι στο Kaggle; Πού έχεις ξαναδεί αυτόν τον αριθμό, και τι σημαίνει;</div>
+    <div class="todos"><b>ΠΡΙΝ ΠΑΣ ΠΑΡΑΚΑΤΩ</b><label class="todo"><input type="checkbox" data-todo="a3-kaggle"> <span>Το έτρεξα στο Kaggle, στα πραγματικά δεδομένα, και βγήκε το σημείο ελέγχου</span></label><label class="todo"><input type="checkbox" data-todo="a3-md"> <span>Έγραψα σε κελί Markdown τι δείχνει το αποτέλεσμα, με δικά μου λόγια και με ένα νούμερο</span></label></div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section class="step" data-title="Α4 merge">
+    <h2>Α4. Ένωσε τους πίνακες σε έναν</h2>
+    <p>Το <code>prior</code> ξέρει μόνο κωδικούς: <code>product_id</code>. Για να μιλήσεις για προϊόντα, διαδρόμους και τμήματα χρειάζεσαι τα ονόματα, και αυτά είναι σε τρεις άλλους πίνακες. Φτιάχνεις έναν πίνακα <code>items</code> με μία γραμμή ανά προϊόν σε παραγγελία, με τρία <code>merge</code> στη σειρά: <code>prior</code> → <code>products</code> → <code>aisles</code> → <code>departments</code>. Μετά από κάθε merge τυπώνεις το <code>shape</code>: οι γραμμές πρέπει να μένουν ίδιες.</p>
+    <p class="tools">Εργαλεία: <code>merge</code> με <code>on</code> και <code>how="left"</code>, <code>shape</code> πριν και μετά, <code>isna().sum()</code> (<a href="../Week10/MergeMatplotlib.html" target="_blank" rel="noopener">εβδομάδα 10</a>, βήματα 2 έως 4)</p>
+    <div class="exercise" data-id="a4" data-pre="base" data-code="items = prior.merge(products, on=&quot;____&quot;, how=&quot;left&quot;)
+print(prior.shape, &quot;-&gt;&quot;, items.shape)
+
+items = items.merge(____, on=&quot;aisle_id&quot;, how=&quot;left&quot;)
+print(items.shape)
+
+items = items.merge(departments, on=&quot;____&quot;, how=&quot;____&quot;)
+print(items.shape)
+
+print(items.columns.tolist())
+print(items[&quot;department&quot;].____().sum())        # πόσες γραμμές έμειναν χωρίς τμήμα;
+" data-check="assert _src.count(&#x27;merge(&#x27;) &gt;= 3, &#x27;Χρειάζονται τρία merge.&#x27;
+assert &#x27;items&#x27; in dir() and hasattr(items, &#x27;columns&#x27;), &#x27;Δεν βρίσκω το items.&#x27;
+assert len(items) == 4091, &#x27;Το items πρέπει να έχει ακριβώς όσες γραμμές έχει το prior (4091). Έχει &#x27; + str(len(items)) + &#x27;. Όλα τα merge με how=&quot;left&quot;.&#x27;
+assert items.columns.tolist() == [&#x27;order_id&#x27;, &#x27;product_id&#x27;, &#x27;add_to_cart_order&#x27;, &#x27;reordered&#x27;, &#x27;product_name&#x27;, &#x27;aisle_id&#x27;, &#x27;department_id&#x27;, &#x27;aisle&#x27;, &#x27;department&#x27;], &#x27;Οι στήλες του items πρέπει να είναι: order_id, product_id, add_to_cart_order, reordered, product_name, aisle_id, department_id, aisle, department. Έλεγξε με ποιον πίνακα και ποιο κλειδί έκανες κάθε merge.&#x27;
+assert _out.strip().splitlines()[-1].strip() == &#x27;0&#x27;, &#x27;Η τελευταία γραμμή πρέπει να μετρά τα κενά στη στήλη department (0). Η μέθοδος είναι η isna.&#x27;" data-hint="Κλειδί του πρώτου merge: η στήλη που έχουν και το prior και το products. Το δεύτερο merge γίνεται με τον πίνακα που έχει τη στήλη aisle_id και τα ονόματα των διαδρόμων. Το τρίτο με κλειδί τη στήλη που έχουν και το products και το departments. Τα κενά μετριούνται με isna.">
+      <div class="title">Α4 στο μίνι δείγμα</div>
+      <p>Συμπλήρωσε τα κενά. Σε κάθε merge σκέψου: ποια στήλη υπάρχει και στους δύο πίνακες;</p>
+    </div>
+    <div class="box kag"><b>ΣΤΟ KAGGLE</b>Κάθε merge πάνω σε 32 εκατομμύρια γραμμές θέλει λίγη ώρα: περίμενε να τελειώσει το κελί πριν τρέξεις το επόμενο. Κράτα και τα τρία merge <b>στο ίδιο κελί</b>, με πρώτη γραμμή <code>items = prior.merge(...)</code>: έτσι, αν το ξανατρέξεις, ξεκινά πάντα από το <code>prior</code> και δεν ενώνει δεύτερη φορά πάνω στο ήδη ενωμένο. <b>Σημείο ελέγχου:</b> <code>items.shape[0]</code> → 32434489 και μετά τα τρία merge, με στήλες order_id, product_id, add_to_cart_order, reordered, product_name, aisle_id, department_id, aisle, department.</div>
+    <div class="box tip"><b>ΑΥΤΟ ΤΟ ΓΡΑΦΕΙΣ ΕΣΥ</b>Μία πρόταση για το τι είναι μία γραμμή του <code>items</code>, και δύο για τον έλεγχο: τι θα σήμαινε αν οι γραμμές είχαν αυξηθεί, και τι αν είχαν μειωθεί; Γιατί εδώ δεν συνέβη κανένα από τα δύο;</div>
+    <div class="quiz" data-q="Μετά το πρώτο merge το items έχει 32.434.489 γραμμές. Μετά το δεύτερο έχει 32.901.117. Τι έγινε;" data-opts="[&quot;Κάποιο aisle_id υπάρχει πάνω από μία φορά στον πίνακα aisles&quot;, &quot;Κάποια προϊόντα δεν έχουν διάδρομο&quot;, &quot;Το how=\&quot;left\&quot; πρόσθεσε τις γραμμές που έλειπαν&quot;, &quot;Είναι φυσιολογικό, ο πίνακας aisles έχει 134 γραμμές&quot;]" data-ans="0" data-why="Περισσότερες γραμμές μετά από merge σημαίνει πάντα διπλό κλειδί στον δεξιό πίνακα: κάθε γραμμή με αυτό το κλειδί ταιριάζει δύο φορές. Στα πραγματικά δεδομένα δεν θα το δεις, αλλά έτσι θα το αναγνώριζες."></div>
+    <div class="todos"><b>ΠΡΙΝ ΠΑΣ ΠΑΡΑΚΑΤΩ</b><label class="todo"><input type="checkbox" data-todo="a4-kaggle"> <span>Το έτρεξα στο Kaggle, στα πραγματικά δεδομένα, και βγήκε το σημείο ελέγχου</span></label><label class="todo"><input type="checkbox" data-todo="a4-md"> <span>Έγραψα σε κελί Markdown τι δείχνει το αποτέλεσμα, με δικά μου λόγια και με ένα νούμερο</span></label></div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section class="step" data-title="Α5 Δημοφιλή">
+    <h2>Α5. Τα δημοφιλέστερα προϊόντα και τμήματα</h2>
+    <p>Τώρα που το <code>items</code> έχει ονόματα, δύο ερωτήσεις: ποια είναι τα <b>15 προϊόντα</b> με τις περισσότερες πωλήσεις (γραμμές στο <code>items</code>), και τι <b>μερίδιο</b> έχει κάθε τμήμα στο σύνολο. Από εδώ και πέρα το <code>items</code> του Α4 είναι ήδη έτοιμο σε κάθε παράθυρο κώδικα της σελίδας, όπως θα είναι και στο notebook σου.</p>
+    <p class="tools">Εργαλεία: <code>value_counts</code>, <code>head</code>, <code>sort_values</code>, <code>plot(kind="barh")</code> (<a href="../Week10/MergeMatplotlib.html" target="_blank" rel="noopener">εβδομάδα 10</a>, βήμα 5)</p>
+    <div class="exercise" data-id="a5a" data-pre="items" data-code="top = items[&quot;____&quot;].value_counts().head(____)
+print(top)
+
+top.____().plot(kind=&quot;____&quot;, figsize=(8, 5))       # το μεγαλύτερο ΠΑΝΩ
+plt.title(&quot;____&quot;)
+plt.xlabel(&quot;____&quot;)
+plt.ylabel(&quot;&quot;)
+plt.show()
+" data-check="assert &#x27;top&#x27; in dir() and len(top) == 15, &#x27;Το top πρέπει να έχει 15 γραμμές: head(15).&#x27;
+assert top.index[0] == &#x27;Banana&#x27; and int(top.iloc[0]) == 275, &#x27;Πρώτο πρέπει να είναι το Banana με 275. Μέτρα τη στήλη product_name.&#x27;
+assert len(_figs) &gt;= 1, &#x27;Δεν βλέπω γράφημα.&#x27;
+f = _figs[-1]
+assert f[&#x27;n_bars&#x27;] == 15 and all(abs(h - 0.5) &lt; 0.01 for h in f[&#x27;heights&#x27;]), &#x27;Θέλουμε οριζόντιο ραβδόγραμμα με 15 ράβδους: kind=&quot;barh&quot;.&#x27;
+assert [int(w) for w in f[&#x27;widths&#x27;]] == [112, 112, 119, 126, 127, 131, 145, 145, 147, 157, 187, 206, 229, 248, 275], &#x27;Το μεγαλύτερο πρέπει να είναι πάνω. Το barh σχεδιάζει την πρώτη γραμμή κάτω, άρα πριν το plot χρειάζεται sort_values().&#x27;
+assert f[&#x27;title&#x27;].strip() and f[&#x27;xlabel&#x27;].strip(), &#x27;Λείπει τίτλος ή ετικέτα στον άξονα x.&#x27;" data-hint="Μετράς τη στήλη με τα ονόματα των προϊόντων και κρατάς τα 15 πρώτα. Το barh βάζει την πρώτη γραμμή κάτω: για να βγει το μεγαλύτερο πάνω, ταξινόμησε αύξουσα με sort_values() ακριβώς πριν το plot.">
+      <div class="title">Α5 στο μίνι δείγμα: τα 15 πρώτα προϊόντα</div>
+      <p>Συμπλήρωσε τα κενά. Στο οριζόντιο ραβδόγραμμα το πρώτο προϊόν πρέπει να είναι <b>πάνω</b>.</p>
+    </div>
+    <div class="exercise" data-id="a5b" data-pre="items" data-code="counts = items[&quot;____&quot;].value_counts()
+share = (counts / ____ * 100).round(1)        # ποσοστό επί του συνόλου
+print(share)
+
+share.plot(kind=&quot;bar&quot;, rot=45)
+plt.title(&quot;____&quot;)
+plt.xlabel(&quot;&quot;)
+plt.ylabel(&quot;____&quot;)
+plt.show()
+" data-check="assert &#x27;share&#x27; in dir() and len(share) == 8, &#x27;Το share πρέπει να έχει μία γραμμή ανά τμήμα (8). Μέτρα τη στήλη department.&#x27;
+assert abs(float(share.sum()) - 100) &lt; 0.6, &#x27;Τα μερίδια πρέπει να αθροίζουν στο 100. Διαίρεσε με το σύνολο των γραμμών: counts.sum() ή len(items).&#x27;
+assert share.index[0] == &#x27;produce&#x27; and abs(float(share.iloc[0]) - 51.2) &lt; 0.05, &#x27;Πρώτο τμήμα πρέπει να είναι το produce με 51.2%.&#x27;
+assert len(_figs) &gt;= 1, &#x27;Δεν βλέπω γράφημα.&#x27;
+f = _figs[-1]
+assert f[&#x27;n_bars&#x27;] == 8 and abs(f[&#x27;heights&#x27;][0] - 51.2) &lt; 0.05, &#x27;Το γράφημα πρέπει να δείχνει τα μερίδια, ένα ανά τμήμα.&#x27;
+assert f[&#x27;title&#x27;].strip() and f[&#x27;ylabel&#x27;].strip(), &#x27;Λείπει τίτλος ή ετικέτα στον άξονα y.&#x27;" data-hint="Η στήλη είναι η department. Το σύνολο είναι το άθροισμα των πληθών, counts.sum(), που ισούται με το πλήθος γραμμών του items, len(items).">
+      <div class="title">Α5 στο μίνι δείγμα: μερίδιο ανά τμήμα</div>
+      <p>Το μερίδιο είναι το πλήθος κάθε τμήματος διά το σύνολο, επί 100.</p>
+    </div>
+    <div class="box kag"><b>ΣΤΟ KAGGLE</b><b>Σημείο ελέγχου:</b> πρώτο προϊόν Banana (472.565 φορές), δεύτερο Bag of Organic Bananas (379.450), τρίτο Organic Strawberries. Το τμήμα produce έχει το μεγαλύτερο μερίδιο, περίπου 29%, με δεύτερο το dairy eggs. Τα πραγματικά τμήματα είναι 21: αν τα ονόματα στον άξονα μπερδεύονται, γύρνα το γράφημα σε <code>barh</code> όπως στα προϊόντα.</div>
+    <div class="box tip"><b>ΑΥΤΟ ΤΟ ΓΡΑΦΕΙΣ ΕΣΥ</b>Τι κοινό έχουν τα προϊόντα στην κορυφή; Τι είδους προϊόντα <b>δεν</b> βλέπεις στα 15 πρώτα, ενώ θα τα περίμενες σε ένα σούπερ μάρκετ; Τα δύο πρώτα τμήματα μαζί τι μέρος των πωλήσεων κάνουν, και τι σημαίνει αυτό για μια υπηρεσία που παραδίδει στο σπίτι;</div>
+    <div class="todos"><b>ΠΡΙΝ ΠΑΣ ΠΑΡΑΚΑΤΩ</b><label class="todo"><input type="checkbox" data-todo="a5-kaggle"> <span>Το έτρεξα στο Kaggle, στα πραγματικά δεδομένα, και βγήκε το σημείο ελέγχου</span></label><label class="todo"><input type="checkbox" data-todo="a5-md"> <span>Έγραψα σε κελί Markdown τι δείχνει το αποτέλεσμα, με δικά μου λόγια και με ένα νούμερο</span></label></div>
+  </section>
+
+  <!-- ============ 7 ============ -->
+  <section class="step" data-title="Α6 Καλάθι">
+    <h2>Α6. Καλάθι και επαναγορές</h2>
+    <p>Δύο μετρήσεις που χαρακτηρίζουν τον πελάτη. Το <b>μέγεθος καλαθιού</b>: πόσα προϊόντα έχει κάθε παραγγελία. Και το <b>ποσοστό επαναγορών</b>: η στήλη <code>reordered</code> είναι 1 όταν ο πελάτης είχε ξαναγοράσει το προϊόν και 0 όταν το αγοράζει πρώτη φορά. Ο μέσος όρος μιας στήλης 0/1 είναι ποσοστό.</p>
+    <p class="tools">Εργαλεία: <code>groupby</code>, <code>size</code>, <code>mean</code>, <code>median</code>, <code>sort_values</code>, <code>hist</code>, <code>barh</code> (<a href="../Week7/PandasGroupby.html" target="_blank" rel="noopener">εβδομάδες 7 και 8</a>, <a href="../Week10/MergeMatplotlib.html" target="_blank" rel="noopener">εβδομάδα 10</a>)</p>
+    <div class="exercise" data-id="a6a" data-pre="items" data-code="basket = items.groupby(&quot;____&quot;).____()          # πόσα προϊόντα έχει κάθε παραγγελία
+print(round(basket.mean(), 2), basket.____())   # μέσος και διάμεσος
+
+basket.plot(kind=&quot;hist&quot;, bins=19)
+plt.title(&quot;____&quot;)
+plt.xlabel(&quot;____&quot;)
+plt.ylabel(&quot;Παραγγελίες&quot;)
+plt.show()
+" data-check="assert &#x27;basket&#x27; in dir() and len(basket) == 644 and int(basket.sum()) == 4091, &#x27;Το basket πρέπει να έχει μία τιμή ανά παραγγελία (644): groupby(&quot;order_id&quot;) και size().&#x27;
+assert &#x27;6.35&#x27; in _out and &#x27;6.0&#x27; in _out, &#x27;Τύπωσε μέσο (6.35) και διάμεσο (6.0). Η μέθοδος για τη διάμεσο είναι η median.&#x27;
+assert len(_figs) &gt;= 1, &#x27;Δεν βλέπω γράφημα.&#x27;
+f = _figs[-1]
+assert f[&#x27;n_bars&#x27;] == 19 and int(sum(f[&#x27;heights&#x27;])) == 644, &#x27;Θέλουμε ιστόγραμμα του basket.&#x27;
+assert f[&#x27;title&#x27;].strip() and f[&#x27;xlabel&#x27;].strip(), &#x27;Λείπει τίτλος ή ετικέτα στον άξονα x.&#x27;" data-hint="Ομαδοποιείς κατά παραγγελία (order_id) και μετράς γραμμές με size, όπως στο Α3 με τους πελάτες. Η διάμεσος είναι η median.">
+      <div class="title">Α6 στο μίνι δείγμα: μέγεθος καλαθιού</div>
+      <p>Συμπλήρωσε τα κενά.</p>
+    </div>
+    <div class="exercise" data-id="a6b" data-pre="items" data-code="print(round(items[&quot;____&quot;].mean(), 3))            # στήλη 0/1: ο μέσος είναι ποσοστό
+
+by_dep = items.groupby(&quot;____&quot;)[&quot;____&quot;].____().sort_values()
+print(by_dep.round(2))
+
+by_dep.plot(kind=&quot;____&quot;)                         # πολλά ονόματα: οριζόντιες ράβδοι
+plt.title(&quot;____&quot;)
+plt.xlabel(&quot;____&quot;)
+plt.ylabel(&quot;&quot;)
+plt.show()
+" data-check="assert &#x27;0.67&#x27; in _out, &#x27;Το συνολικό ποσοστό επαναγορών πρέπει να είναι 0.67: ο μέσος της στήλης reordered.&#x27;
+assert &#x27;by_dep&#x27; in dir() and len(by_dep) == 8, &#x27;Το by_dep πρέπει να έχει μία τιμή ανά τμήμα: groupby(&quot;department&quot;)[&quot;reordered&quot;].mean().&#x27;
+assert by_dep.index[0] == &#x27;personal care&#x27; and by_dep.index[-1] == &#x27;produce&#x27;, &#x27;Με αύξουσα ταξινόμηση πρώτο πρέπει να είναι το personal care και τελευταίο το produce.&#x27;
+assert abs(float(by_dep.iloc[-1]) - 0.7185) &lt; 0.001, &#x27;Το ποσοστό του produce πρέπει να είναι 0.7185. Χρειάζεται mean, όχι sum ή size.&#x27;
+assert len(_figs) &gt;= 1, &#x27;Δεν βλέπω γράφημα.&#x27;
+f = _figs[-1]
+assert f[&#x27;n_bars&#x27;] == 8 and all(abs(h - 0.5) &lt; 0.01 for h in f[&#x27;heights&#x27;]), &#x27;Θέλουμε οριζόντιες ράβδους, μία ανά τμήμα: kind=&quot;barh&quot;.&#x27;
+assert f[&#x27;title&#x27;].strip() and f[&#x27;xlabel&#x27;].strip(), &#x27;Λείπει τίτλος ή ετικέτα στον άξονα x.&#x27;" data-hint="Η στήλη 0/1 είναι η reordered. Για το δεύτερο: ομαδοποιείς κατά department, διαλέγεις τη στήλη reordered και παίρνεις τον μέσο όρο. Οριζόντιες ράβδοι: barh.">
+      <div class="title">Α6 στο μίνι δείγμα: επαναγορές</div>
+      <p>Πρώτα το συνολικό ποσοστό, μετά το ίδιο ανά τμήμα, ταξινομημένο.</p>
+    </div>
+    <div class="box kag"><b>ΣΤΟ KAGGLE</b>Στα πραγματικά δεδομένα το μεγαλύτερο καλάθι έχει πάνω από 100 προϊόντα και το ιστόγραμμα έχει μακριά ουρά δεξιά. Δοκίμασε <code>bins=50</code>, και αν θέλεις να δεις καλύτερα το κύριο σώμα πρόσθεσε πριν το <code>plt.show()</code> τη γραμμή <code>plt.xlim(0, 50)</code>, που περιορίζει τον άξονα x. <b>Σημείο ελέγχου:</b> μέσο καλάθι περίπου 10,1 προϊόντα, διάμεσος 8. Συνολικό ποσοστό επαναγορών περίπου 0,59. Ανά τμήμα, το dairy eggs και το produce είναι πάνω από 0,6, ενώ το personal care και το pantry κάτω από 0,4.</div>
+    <div class="box tip"><b>ΑΥΤΟ ΤΟ ΓΡΑΦΕΙΣ ΕΣΥ</b>Γιατί ο μέσος του καλαθιού είναι μεγαλύτερος από τη διάμεσο; Ποια τμήματα ξαναγοράζονται περισσότερο και ποια λιγότερο, και <b>γιατί βγάζει νόημα</b>, αν σκεφτείς τι προϊόντα έχουν; Τι θα πρότεινες σε μια εφαρμογή που θέλει να δείχνει στον πελάτη «τα συνηθισμένα σου»;</div>
+    <div class="todos"><b>ΠΡΙΝ ΠΑΣ ΠΑΡΑΚΑΤΩ</b><label class="todo"><input type="checkbox" data-todo="a6-kaggle"> <span>Το έτρεξα στο Kaggle, στα πραγματικά δεδομένα, και βγήκε το σημείο ελέγχου</span></label><label class="todo"><input type="checkbox" data-todo="a6-md"> <span>Έγραψα σε κελί Markdown τι δείχνει το αποτέλεσμα, με δικά μου λόγια και με ένα νούμερο</span></label></div>
+  </section>
+
+  <!-- ============ 8 ============ -->
+  <section class="step" data-title="Τέλος Μέρους Α">
+    <h2>Όταν τελειώσεις το Μέρος Α</h2>
+    <p>Έχεις έναν ενωμένο πίνακα, έξι γραφήματα και μια πρώτη εικόνα του πελάτη της Instacart. Πριν κλείσεις το notebook:</p>
+    <div class="todos"><b>ΛΙΣΤΑ ΕΛΕΓΧΟΥ</b>
+      <label class="todo"><input type="checkbox" data-todo="end-cp"> <span>Και τα έξι σημεία ελέγχου βγαίνουν στο notebook μου</span></label>
+      <label class="todo"><input type="checkbox" data-todo="end-fig"> <span>Κάθε γράφημα έχει τίτλο και ετικέτες αξόνων</span></label>
+      <label class="todo"><input type="checkbox" data-todo="end-md"> <span>Κάτω από κάθε αποτέλεσμα υπάρχει κελί Markdown με μία πρόταση και ένα νούμερο</span></label>
+      <label class="todo"><input type="checkbox" data-todo="end-3"> <span>Έγραψα σε ένα κελί τις τρεις πιο ενδιαφέρουσες παρατηρήσεις μου από το Μέρος Α</span></label>
+      <label class="todo"><input type="checkbox" data-todo="end-save"> <span>Save Version → Save &amp; Run All (Commit): το notebook τρέχει από την αρχή ως το τέλος χωρίς σφάλμα</span></label>
+    </div>
+    <h3>Αν κάτι πάει στραβά στο Kaggle</h3>
+    <table class="t">
+      <tr><th>Τι βλέπεις</th><th>Τι σημαίνει</th><th>Τι κάνεις</th></tr>
+      <tr><td>NameError: name 'orders' is not defined</td><td>Η συνεδρία ξεκίνησε από την αρχή και οι μεταβλητές χάθηκαν</td><td>Ξανατρέξε τα κελιά από πάνω προς τα κάτω, πρώτα το κελί φόρτωσης</td></tr>
+      <tr><td>KeyError: 'order_hour'</td><td>Δεν υπάρχει στήλη με αυτό το όνομα</td><td>Τύπωσε <code>orders.columns</code> και αντίγραψε το όνομα από εκεί</td></tr>
+      <tr><td>Στήλες με κατάληξη _x και _y</td><td>Το ίδιο merge έγινε δύο φορές πάνω στον ίδιο πίνακα</td><td>Ξανατρέξε το κελί του Α4 από την πρώτη του γραμμή, <code>items = prior.merge(...)</code></td></tr>
+      <tr><td>Οι γραμμές άλλαξαν μετά το merge</td><td>Λιγότερες: γραμμές χωρίς ταίρι. Περισσότερες: διπλό κλειδί</td><td>Έλεγξε το <code>on</code> και το <code>how="left"</code>, και με ποιον πίνακα ένωσες</td></tr>
+      <tr><td>Το κελί τρέχει για πολλή ώρα χωρίς τέλος</td><td>Συνήθως γράφημα πάνω σε εκατομμύρια γραμμές χωρίς συγκεντρωτικό</td><td>Διάκοψε την εκτέλεση του κελιού και σχεδίασε το αποτέλεσμα του <code>value_counts</code> ή του <code>groupby</code></td></tr>
+      <tr><td>Άλλο νούμερο από το σημείο ελέγχου</td><td>Λάθος πίνακας ή λάθος στήλη</td><td>Ρώτα: τι είναι μία γραμμή του πίνακα που μετράω; Ημέρες και ώρες μετριούνται στο orders, προϊόντα στο items</td></tr>
+    </table>
+    <div class="box note"><b>ΓΙΑ ΤΗΝ ΠΑΡΑΣΚΕΥΗ 18 ΔΕΚΕΜΒΡΙΟΥ</b>Στο επόμενο εργαστήριο δουλεύουμε το <b>Μέρος Β</b>, το θέμα εμβάθυνσης που δήλωσες. Έλα με το Μέρος Α ολοκληρωμένο και τα σημεία ελέγχου σωστά, και διάβασε πριν στον <a href="../Project/Instacart.html" target="_blank" rel="noopener">οδηγό</a> τα τρία καθοδηγούμενα ερωτήματα του θέματός σου. Από τις τρεις παρατηρήσεις που έγραψες σήμερα βγαίνει συνήθως και το δικό σου, τέταρτο ερώτημα.</div>
+    <h3>Πειραματίσου ελεύθερα στο μίνι δείγμα</h3>
+    <div class="runner" data-pre="items" data-code="# Τα orders, prior, products, aisles, departments και το items είναι έτοιμα
+print(items.head())"></div>
+  </section>
+
+  <div class="nav">
+    <button class="btn outline" id="prevBtn">← Προηγούμενο</button>
+    <button class="btn navy" id="nextBtn">Επόμενο βήμα →</button>
+  </div>
+  <footer>Ευάγγελος Καλαμπόκης | Information Systems Lab | Πανεπιστήμιο Μακεδονίας | Ο κώδικας εκτελείται στον browser με <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a>. Το μίνι δείγμα είναι συνθετικό, δεν προέρχεται από τα δεδομένα της Instacart.</footer>
+</div>
+
+<script>
+(function(){
+  // ---------- storage helpers ----------
+  const KEY='bap-week11-lab-a';
+  let state={step:0,quiz:{},ex:{},todo:{}};
+  try{const s=localStorage.getItem(KEY); if(s) state=Object.assign(state,JSON.parse(s));}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+  // ---------- stepper ----------
+  const steps=[...document.querySelectorAll('section.step')];
+  const stepper=document.getElementById('stepper');
+  steps.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.innerHTML='<span class="n">'+(i+1)+'</span><span class="l">'+s.dataset.title+'</span>';
+    b.onclick=()=>go(i);
+    stepper.appendChild(b);
+  });
+  function go(i){
+    state.step=i; save();
+    steps.forEach((s,j)=>s.classList.toggle('active',j===i));
+    [...stepper.children].forEach((b,j)=>b.classList.toggle('active',j===i));
+    document.getElementById('prevBtn').disabled=i===0;
+    document.getElementById('nextBtn').disabled=i===steps.length-1;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.getElementById('prevBtn').onclick=()=>go(Math.max(0,state.step-1));
+  document.getElementById('nextBtn').onclick=()=>go(Math.min(steps.length-1,state.step+1));
+
+  // ---------- pyodide ----------
+  let pyodide=null, loading=null, pandasLoaded=false, mplLoaded=false;
+  const statusEl=document.getElementById('pyStatus');
+  function loadPy(){
+    if(loading) return loading;
+    statusEl.textContent='φόρτωση Python…';
+    loading=new Promise((res,rej)=>{
+      const s=document.createElement('script');
+      s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+      s.onload=async()=>{
+        try{
+          pyodide=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});
+          statusEl.textContent='φόρτωση pandas και Matplotlib (15–30 δευτ.)…';
+          try{
+            await pyodide.loadPackage(['numpy','pandas','matplotlib']);
+            // the week's data files, written into the browser's file system so read_csv("...") works as in a notebook
+            for(const f of ['orders.csv','order_products__prior.csv','products.csv','aisles.csv','departments.csv']){
+              const csv=await (await fetch('mini/'+f)).text();
+              pyodide.FS.writeFile(f, csv);
+            }
+            await pyodide.runPythonAsync("import pandas as pd\npd.set_option('display.width', 120)\npd.set_option('display.max_columns', 20)");
+            pandasLoaded=true;
+            // matplotlib: draw off-screen, hand every finished figure to the page as a PNG
+            await pyodide.runPythonAsync(`
+import matplotlib
+matplotlib.use("AGG")
+import matplotlib.pyplot as plt
+import io, base64, json
+_pending = []
+_last_infos = []
+def _fig_info(f):
+    ax = f.get_axes()[0]
+    bars = [p for p in ax.patches if type(p).__name__ == "Rectangle"]
+    return {"title": ax.get_title(), "xlabel": ax.get_xlabel(), "ylabel": ax.get_ylabel(),
+            "n_bars": len(bars),
+            "heights": [round(float(p.get_height()), 2) for p in bars],
+            "widths": [round(float(p.get_width()), 2) for p in bars],
+            "xticks": [t.get_text() for t in ax.get_xticklabels()],
+            "yticks": [t.get_text() for t in ax.get_yticklabels()],
+            "n_lines": len(ax.lines),
+            "line_y": [[float(v) for v in l.get_ydata()] for l in ax.lines]}
+def _flush_figs(*args, **kwargs):
+    for n in plt.get_fignums():
+        f = plt.figure(n)
+        if not f.get_axes():
+            continue
+        buf = io.BytesIO()
+        f.savefig(buf, format="png", dpi=130, bbox_inches="tight", facecolor="white")
+        _pending.append((base64.b64encode(buf.getvalue()).decode(), _fig_info(f)))
+    plt.close("all")
+plt.show = _flush_figs          # plt.show() ends the current figure, as in a notebook
+def _take_figs():
+    global _last_infos
+    _flush_figs()               # figures left open at the end of the cell are shown too
+    _last_infos = [i for _, i in _pending]
+    pngs = [p for p, _ in _pending]
+    _pending.clear()
+    return json.dumps(pngs)
+`);
+            mplLoaded=true;
+          }catch(e){ console.error(e); }
+          statusEl.textContent=mplLoaded?'Python, pandas και Matplotlib έτοιμα ✓':pandasLoaded?'Python και pandas έτοιμα ✓ (η Matplotlib δεν φορτώθηκε)':'Python έτοιμη ✓ (το pandas δεν φορτώθηκε)'; statusEl.classList.add('ready');
+          res(pyodide);
+        }catch(e){statusEl.textContent='η Python δεν φορτώθηκε'; rej(e);}
+      };
+      s.onerror=()=>{statusEl.textContent='η Python δεν φορτώθηκε (έλεγξε τη σύνδεση)'; rej(new Error('load'));};
+      document.head.appendChild(s);
+    });
+    return loading;
+  }
+  // What the notebook already holds when a cell runs: the loading cell of the starter notebook, and (from A5 on) the items table of A4.
+  const PRE_BASE=`import pandas as pd
+import matplotlib.pyplot as plt
+orders = pd.read_csv("orders.csv")
+products = pd.read_csv("products.csv")
+aisles = pd.read_csv("aisles.csv")
+departments = pd.read_csv("departments.csv")
+prior = pd.read_csv("order_products__prior.csv")
+`;
+  const PRE_ITEMS=PRE_BASE+`items = prior.merge(products, on="product_id", how="left").merge(aisles, on="aisle_id", how="left").merge(departments, on="department_id", how="left")
+`;
+  let chain=Promise.resolve();
+  function runPython(src,pre){
+    // serialise runs: stdout capture is global in Pyodide
+    const p=chain.then(()=>runPythonNow(src,pre==='items'?PRE_ITEMS:PRE_BASE));
+    chain=p.catch(()=>{});
+    return p;
+  }
+  async function runPythonNow(src,pre){
+    const py=await loadPy();
+    let out='';
+    py.setStdout({batched:(t)=>{out+=t+'\n';}});
+    py.setStderr({batched:(t)=>{out+=t+'\n';}});
+    const ns=py.globals.get('dict')();
+    let err=null;
+    try{ await py.runPythonAsync(pre,{globals:ns}); await py.runPythonAsync(src,{globals:ns}); }
+    catch(e){ err=String(e.message||e); }
+    let figs=[], infos=null;
+    if(mplLoaded){
+      try{ const take=py.globals.get('_take_figs'); figs=JSON.parse(take()); take.destroy(); infos=py.globals.get('_last_infos'); }
+      catch(e){ console.error(e); }
+    }
+    return {out,err,ns,figs,infos};
+  }
+  function showFigs(el,figs){
+    el.innerHTML='';
+    figs.forEach((b64,i)=>{ const im=document.createElement('img'); im.src='data:image/png;base64,'+b64; im.alt='Γράφημα '+(i+1); el.appendChild(im); });
+  }
+  function fmtErr(e){
+    // show where (line in the user's code) and what (the last Error line)
+    const lines=e.trim().split('\n');
+    const where=lines.filter(l=>/File "<exec>", line \d+/.test(l)).map(l=>l.replace(/.*line (\d+).*/,'γραμμή $1')).pop();
+    let what='';
+    for(let i=lines.length-1;i>=0;i--){ if(/^[A-Za-z]*(Error|Exception|Warning)\b/.test(lines[i])){ what=lines[i]; break; } }
+    if(!what) what=lines[lines.length-1];
+    return (where?'Σφάλμα στη '+where+':\n':'')+what;
+  }
+
+  // ---------- runners ----------
+  document.querySelectorAll('.runner').forEach(r=>{
+    const code=r.dataset.code;
+    r.innerHTML='<div class="bar"><span>κελί κώδικα (μίνι δείγμα)</span><span class="spacer"></span><button class="btn secondary reset">Επαναφορά</button><button class="btn run">▶ Τρέξε</button></div><textarea spellcheck="false"></textarea><div class="out"></div><div class="figs"></div>';
+    const ta=r.querySelector('textarea'), out=r.querySelector('.out'), figsEl=r.querySelector('.figs');
+    ta.value=code; ta.rows=Math.max(4,code.split('\n').length+1);
+    ta.addEventListener('keydown',e=>{
+      if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();}
+      if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.value=ta.value.slice(0,s)+'    '+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}
+    });
+    r.querySelector('.reset').onclick=()=>{ta.value=code;out.textContent='';out.classList.remove('err');figsEl.innerHTML='';};
+    const btn=r.querySelector('.run');
+    async function run(){
+      btn.disabled=true; out.classList.remove('err'); out.textContent='…'; figsEl.innerHTML='';
+      try{
+        const res=await runPython(ta.value,r.dataset.pre);
+        out.textContent=(res.out+(res.err?fmtErr(res.err):'')).trimEnd();
+        if(res.err) out.classList.add('err');
+        showFigs(figsEl,res.figs);
+        if(!out.textContent) out.textContent=res.figs.length?(res.figs.length===1?'(1 γράφημα)':'('+res.figs.length+' γραφήματα)'):'(καμία έξοδος. Μήπως ξέχασες το print ή το plt.show();)';
+      }catch(e){out.textContent='Η Python δεν είναι διαθέσιμη: '+e; out.classList.add('err');}
+      btn.disabled=false;
+    }
+    btn.onclick=run;
+  });
+
+  // ---------- quizzes ----------
+  const quizzes=[...document.querySelectorAll('.quiz')];
+  quizzes.forEach((q,qi)=>{
+    const opts=JSON.parse(q.dataset.opts), ans=+q.dataset.ans;
+    q.innerHTML='<div class="q">'+q.dataset.q+'</div>'+(q.dataset.code?'<pre></pre>':'')+'<div class="opts"></div><div class="fb"></div>';
+    if(q.dataset.code) q.querySelector('pre').textContent=q.dataset.code;
+    const box=q.querySelector('.opts'), fb=q.querySelector('.fb');
+    const order=opts.map((_,i)=>i); let seed=(qi+7)*2654435761%4294967296;
+    for(let i=order.length-1;i>0;i--){ seed=(seed*1664525+1013904223)%4294967296; const j=Math.floor(seed/65536)%(i+1); [order[i],order[j]]=[order[j],order[i]]; }
+    order.forEach(i=>{ const o=opts[i];
+      const b=document.createElement('button'); b.textContent=o; b.dataset.i=i;
+      b.onclick=()=>{
+        [...box.children].forEach(c=>c.classList.remove('ok','bad'));
+        if(i===ans){b.classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why; state.quiz[qi]=true;}
+        else{b.classList.add('bad'); fb.className='fb bad'; fb.textContent='Όχι ακριβώς. '+q.dataset.why; state.quiz[qi]=false;}
+        save(); updateDone();
+      };
+      box.appendChild(b);
+    });
+    if(state.quiz[qi]===true){[...box.children].find(c=>+c.dataset.i===ans).classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why;}
+  });
+
+  // ---------- exercises ----------
+  const exs=[...document.querySelectorAll('.exercise')];
+  exs.forEach((ex,ei)=>{
+    const code=ex.dataset.code, check=ex.dataset.check, hint=ex.dataset.hint, pre=ex.dataset.pre;
+    const wrap=document.createElement('div');
+    wrap.innerHTML='<div class="runner"><div class="bar"><span>κελί κώδικα (μίνι δείγμα)</span><span class="spacer"></span><button class="btn secondary reset">Επαναφορά</button><button class="btn secondary copy">Αντιγραφή</button><button class="btn run">✔ Έλεγξε</button></div><textarea spellcheck="false"></textarea><div class="out"></div><div class="figs"></div></div><div class="result"></div><details><summary>Χρειάζομαι μια υπόδειξη</summary><div class="hint"></div></details>';
+    ex.appendChild(wrap);
+    const ta=wrap.querySelector('textarea'), out=wrap.querySelector('.out'), res=wrap.querySelector('.result'), btn=wrap.querySelector('.run'), figsEl=wrap.querySelector('.figs');
+    ta.value=code; ta.rows=Math.max(5,code.split('\n').length+2);
+    wrap.querySelector('.hint').textContent=hint;
+    const cp=wrap.querySelector('.copy');
+    cp.onclick=async()=>{ try{ await navigator.clipboard.writeText(ta.value); }catch(e){ ta.select(); document.execCommand('copy'); } cp.textContent='Αντιγράφηκε ✓'; setTimeout(()=>{cp.textContent='Αντιγραφή';},1500); };
+    ta.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();}
+      if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.value=ta.value.slice(0,s)+'    '+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}});
+    wrap.querySelector('.reset').onclick=()=>{ta.value=code;out.textContent='';out.classList.remove('err');res.textContent='';res.className='result';figsEl.innerHTML='';};
+    async function run(){
+      btn.disabled=true; out.classList.remove('err'); out.textContent='…'; res.className='result'; res.textContent=''; figsEl.innerHTML='';
+      try{
+        const src=ta.value;
+        if(/_{3,}/.test(src)){ out.textContent=''; res.className='result bad'; res.textContent='Συμπλήρωσε πρώτα όλα τα κενά (____), και τον τίτλο και τις ετικέτες.'; state.ex[ei]=false; save(); updateDone(); btn.disabled=false; return; }
+        const py=await loadPy();
+        const r=await runPython(src,pre);
+        out.textContent=(r.out+(r.err?fmtErr(r.err):'')).trimEnd();
+        showFigs(figsEl,r.figs);
+        if(r.err){out.classList.add('err'); res.className='result bad'; res.textContent='Ο κώδικας έβγαλε σφάλμα. Διάβασε το μήνυμα και διόρθωσέ τον.'; state.ex[ei]=false;}
+        else{
+          r.ns.set('_out',r.out); r.ns.set('_src',src); r.ns.set('_figs', r.infos||py.toPy([]));
+          try{ await py.runPythonAsync(check,{globals:r.ns}); res.className='result ok'; res.textContent='Σωστά στο μίνι δείγμα. Τώρα πάτησε «Αντιγραφή», επικόλλησε τον κώδικα στο notebook σου στο Kaggle και σύγκρινε με το σημείο ελέγχου.'; state.ex[ei]=true; }
+          catch(e){ const m=String(e.message||e); const am=m.match(/AssertionError: ([^\n]*)/); res.className='result bad'; res.textContent=am?am[1]:'Δεν είναι ακόμη σωστό: '+fmtErr(m); state.ex[ei]=false; }
+        }
+      }catch(e){out.textContent='Η Python δεν είναι διαθέσιμη: '+e; out.classList.add('err');}
+      save(); updateDone(); btn.disabled=false;
+    }
+    btn.onclick=run;
+    if(state.ex[ei]===true){res.className='result ok'; res.textContent='Ολοκληρωμένη στο μίνι δείγμα ✓';}
+  });
+
+  const todoEls=[...document.querySelectorAll('input[data-todo]')];
+  todoEls.forEach(c=>{ c.checked=!!state.todo[c.dataset.todo]; c.onchange=()=>{ state.todo[c.dataset.todo]=c.checked; save(); updateDone(); }; });
+  function updateDone(){
+    steps.forEach((s,i)=>{
+      const qs=[...s.querySelectorAll('.quiz')].map(q=>quizzes.indexOf(q));
+      const es=[...s.querySelectorAll('.exercise')].map(e=>exs.indexOf(e));
+      const ts=[...s.querySelectorAll('input[data-todo]')];
+      const all=qs.every(i=>state.quiz[i]===true)&&es.every(i=>state.ex[i]===true)&&ts.every(c=>c.checked)&&(qs.length+es.length+ts.length)>0;
+      stepper.children[i].classList.toggle('done',all);
+    });
+  }
+
+  updateDone();
+  go(Math.min(state.step||0,steps.length-1));
+  // warm up python (and pandas) in the background
+  loadPy().catch(()=>{});
+})();
+</script>
+</body>
+</html>
