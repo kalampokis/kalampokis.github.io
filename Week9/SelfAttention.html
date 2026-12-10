@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R7KW3PRQVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R7KW3PRQVZ');
+</script>
+<title>Self-attention · Web and Text Analytics</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2F6B;--navy2:#26314F;--muted:#5A6385;--tint:#EEF1FE;--ice:#B9C8FC;--green:#1e7a4c;--greenbg:#E6F4EC;--red:#b3261e;--redbg:#FBEAEA;--hl:#ffe27a;--line:#C9D0EE;--bg:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:Arial,Helvetica,sans-serif}
+a{color:var(--green)}a:hover{color:#15513d}
+.wrap{min-height:100vh;padding:40px 32px 64px}
+.col{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+h1{margin:8px 0 0;font-family:Georgia,serif;font-weight:700;font-size:40px;line-height:1.1}
+.stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stepper button{text-align:left;font:inherit;border:0;border-radius:8px;padding:10px 14px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.stepper .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px}
+.stepper .l{font-size:14px;line-height:1.25}
+.task{margin:0;font-size:20px;line-height:1.4;max-width:800px}
+.lab{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+.box{display:flex;flex-direction:column;gap:12px}
+.sep{border-top:2px solid var(--navy);padding-top:20px}
+.status{min-height:22px;font-size:15px;font-weight:500;line-height:1.45}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.mono{font-family:'JetBrains Mono',monospace}
+.small{font-size:13px;color:var(--muted);line-height:1.45}
+.btn{font:inherit;font-size:15px;padding:10px 18px;border:2px solid var(--navy);border-radius:8px;background:transparent;cursor:pointer;color:var(--navy)}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy);font-size:16px;padding:12px 22px}
+.opt{text-align:left;font:inherit;font-size:17px;padding:13px 16px;border-radius:8px;border:1px solid var(--ice);background:var(--tint);color:var(--navy);cursor:pointer;width:100%;line-height:1.4}
+.opt.right{background:#d0e8da;border-color:var(--green)}.opt.wrong{background:#f6d9d5;border-color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fff;min-width:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:500}
+table.v td,table.v th{font-family:'JetBrains Mono',monospace;font-size:15px;text-align:center;text-transform:none;letter-spacing:0}
+table.v th{color:var(--navy);font-weight:700}
+.toggle{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.toggle .k{width:150px;font-size:15px;font-family:'JetBrains Mono',monospace}
+.seg{font:inherit;font-size:14px;padding:7px 12px;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer}
+.seg.on{background:var(--navy);color:#fff}
+.done{font-size:18px;font-weight:700;color:var(--green)}
+.rv{font-size:16px;line-height:1.45}
+.wbar{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:15px}
+.wbar .nm{width:70px}
+.wbar .tr{flex:1;height:22px;border:1px solid var(--line);border-radius:5px;background:var(--tint);overflow:hidden}
+.wbar .fi{height:100%;background:var(--navy)}
+.wbar .vl{width:48px;text-align:right}
+.pager{display:flex;align-items:center;justify-content:center;gap:6px;align-self:center;background:var(--navy);color:#fff;border-radius:999px;padding:6px 10px;margin-top:8px}
+.pager button{font:inherit;font-size:22px;line-height:1;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.pager span{font-family:'JetBrains Mono',monospace;font-size:15px;min-width:64px;text-align:center}
+@media (max-width:600px){.wrap{padding:24px 16px 48px}h1{font-size:30px}.task{font-size:18px}.toggle .k{width:100%}}
+</style>
+<style id="site-nav-style">
+  #site-nav{font-family:Arial,Helvetica,sans-serif;font-size:14px;background:#1B2F6B;color:#fff;padding:8px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  #site-nav a{color:#fff;text-decoration:none}
+  #site-nav .sn-home{font-weight:bold} #site-nav .sn-sep{opacity:.5} #site-nav .sn-teach{color:#B9C8FC;margin-left:auto}
+  @media (max-width:700px){
+    #site-nav{font-size:13px;gap:6px 12px;padding:8px 12px}
+    #site-nav .sn-sep{display:none}
+    #site-nav .sn-back{flex-basis:100%;order:3;padding-top:2px}
+    #site-nav .sn-teach{order:2}
+    .wrap{overflow-x:hidden}
+  }
+</style>
+</head>
+<body>
+<nav id="site-nav"><a class="sn-home" href="../index.html">Dr. Evangelos Kalampokis</a><span class="sn-sep">|</span><a class="sn-back" href="../courses/web-text-analytics.html">&larr; Course page: Web and Text Analytics</a><a class="sn-teach" href="../index.html#teaching">Home</a></nav>
+<div class="wrap"><div class="col">
+  <div>
+    <div class="kicker">Web and Text Analytics · Week 9 · Self-attention and the decoder</div>
+    <h1 id="title"></h1>
+  </div>
+  <div class="stepper" id="stepper"></div>
+  <div id="stage"></div>
+  <div class="pager">
+    <button id="prev" aria-label="Previous step">‹</button>
+    <span id="pos"></span>
+    <button id="next" aria-label="Next step">›</button>
+  </div>
+</div></div>
+
+<script>
+
+const EXPLAINER = 'https://poloclub.github.io/transformer-explainer/';
+
+/* ---------- helpers (as in Weeks 6 and 7) ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const S = { step: 0, ok: {} };
+/* A fixed shuffle for each question: the same order on every render, and the
+   right answer can land in any of the positions. */
+function order(id, n) {
+  let h = 2166136261 ^ 127;
+  for (const c of id) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const idx = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) {
+    h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
+    const j = (h >>> 0) % (i + 1);
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  return idx;
+}
+/* hints[i] says why option i is wrong; it is shown when the student picks it. */
+function mcq(id, q, opts, right, why, hints) {
+  const st = S[id] || {};
+  let h = `<div class="box"><div style="font-size:16px">${q}</div>`;
+  order(id, opts.length).forEach(i => { const o = opts[i]; let cls = ''; if (st.pick === i) cls = i === right ? 'right' : 'wrong'; h += `<button class="opt ${cls}" data-mcq="${id}" data-i="${i}">${o}</button>`; });
+  if (st.pick !== undefined) {
+    const hint = hints && hints[st.pick] ? hints[st.pick] + ' Try another option.' : 'Read the other options again.';
+    h += `<div class="status ${st.pick === right ? 'ok' : 'bad'}">${st.pick === right ? 'Correct. ' + why : 'Not quite. ' + hint}</div>`;
+  }
+  return h + '</div>';
+}
+const mcqOk = (id, right) => S[id] && S[id].pick === right;
+const nextBtn = () => S.step + 1 < STEPS.length ? `<div><button class="btn primary" data-go="${S.step + 1}">Next step →</button></div>` : '<div class="done">Exercise complete. Be ready to explain each choice aloud.</div>';
+function chain(qs) { let h = '', open = true; qs.forEach((q, i) => { if (!open) return; h += `<div class="box sep"><div class="lab">${q.lab || 'Task ' + (i + 1) + ' of ' + qs.length}</div>${q.pre || ''}${mcq(q.id, q.q, q.opts, q.right, q.why, q.hints)}</div>`; open = mcqOk(q.id, q.right); }); return { h, done: open }; }
+const linkBtn = (href, text) => `<div><a class="btn primary" style="display:inline-block;text-decoration:none" href="${href}" target="_blank" rel="noopener">${text}</a></div>`;
+const w = t => `<span class="mono">${t}</span>`;
+const dk = '<i>d</i><sub>k</sub>';
+const setup = t => `<div class="rv"><b>Set up:</b> ${t}</div>`;
+
+/* ---------- slide references ----------
+   Titles and numbers of the Week 9 slides, in one place.
+   When the deck changes, update the numbers here only. */
+const SL = {
+  roles:    ['Three roles', 7],
+  step1:    ['Step 1 · Linear', 10],
+  sizes:    ['Step 1 · The sizes of Q, K and V', 11],
+  step3:    ['Step 3 · Scale', 14],
+  whyscale: ['Step 3 · Why scale?', 15],
+  step5:    ['Step 5 · MatMul', 17],
+  formula:  ['Scaled dot-product attention', 18],
+  heads:    ['Multi-head attention', 19],
+  concat:   ['Concat and Linear', 20],
+  zoom:     ['Zoom out', 21],
+  addnorm:  ['Add &amp; Norm', 25],
+  charge:   ['Back to charge', 29],
+  whymask:  ['Why a mask', 33],
+  masksits: ['Where the mask sits', 34],
+  twomasks: ['One step, two masks', 35],
+  patterns: ['Two patterns', 36],
+  families: ['The families of Week 8', 37],
+  gpt:      ['Decoder-only models: GPT', 38],
+  vector:   ['From a vector to the next token', 42],
+  loop:     ['The autoregressive loop', 43],
+};
+const ref = k => `<i>${SL[k][0]}</i>, slide ${SL[k][1]}`;     // inside brackets
+const refp = k => `<i>${SL[k][0]}</i> (slide ${SL[k][1]})`;   // in a sentence
+function head(...ks) {                                        // first words of a task
+  const n = ks.map(k => SL[k][1]), t = ks.map(k => `<i>${SL[k][0]}</i>`);
+  const run = n.length > 2 && n.every((v, i) => i === 0 || v === n[i - 1] + 1);
+  if (run) return `Slides ${n[0]} to ${n[n.length - 1]} (${t[0]} to ${t[t.length - 1]})`;
+  if (n.length === 1) return `Slide ${n[0]} (${t[0]})`;
+  return `Slides ${n.slice(0, -1).join(', ')} and ${n[n.length - 1]} (${t.join(', ')})`;
+}
+
+/* ---------- the two cards about the tool (step 1) ---------- */
+const toolCards = `<div class="grid2">
+  <div class="card"><div class="lab">What you will see</div>
+    <div class="rv"><b>The model:</b> GPT-2 small, 124 million parameters, running in your browser. It is a <b>decoder-only</b> model (${ref('gpt')}): every token sees only itself and the tokens on its left.</div>
+    <div class="rv"><b>The attention matrix:</b> one small purple matrix per head. Click on it to open its three stages: <b>Dot product → Scaling · Mask → Softmax</b>. Rows are the tokens being updated (queries), columns the tokens looked at (keys), in the order of your sentence.</div>
+    <div class="rv"><b>No [BOS]:</b> unlike our slides, the tool does not add a [BOS] token, so the first row is the first word.</div></div>
+  <div class="card"><div class="lab">Before you start</div>
+    <div class="rv"><b>Your own sentence.</b> Click on the text at the top, replace it with your sentence (at most 12 words) and press <b>Enter</b> or <b>Generate</b>.</div>
+    <div class="rv"><b>Press Enter once.</b> Pressing Enter or <b>Generate</b> again adds the predicted token to the end of your sentence, so the attention matrix gets one more row and column. If this happens, type the sentence again.</div>
+    <div class="rv"><b>Layer and head.</b> The arrows next to <b>Transformer Block 1</b> change the layer; the arrows next to <b>Head 1 of 12</b> change the head.</div>
+    <div class="rv"><b>Read a number.</b> Hover over a cell to see its value. Clicking on the grey flows between the vectors opens cards with the matrices and their sizes.</div>
+    <div class="small">The page needs about a minute to load the model. It works best on a laptop, in Chrome or Edge.</div></div>
+</div>`;
+
+/* ---------- step 1: scaling ---------- */
+function s1() {
+  let h = `<div class="box"><p class="task">${head('step3', 'whyscale')} · A dot product adds ${dk} products, so with long vectors the scores become large and softmax gives almost all the weight to one token. Check the division inside a real model, GPT-2, in the Transformer Explainer.</p>
+  ${toolCards}`;
+  const c = chain([
+    { id: 'a3', pre: `${linkBtn(EXPLAINER, 'Open the Transformer Explainer ↗')}${setup(`type ${w("The phone won't charge")} and press Enter. Stay in <b>Transformer Block 1</b>, <b>Head 1 of 12</b>, and hover over the label <b>Scaling · Mask</b> under the attention matrix: it shows the formula.`)}`,
+      q: 'GPT-2 small has d_model = 768 and 12 heads. By which number does it divide the scores?',
+      opts: ["8: d_k = 768 / 12 = 64, and √64 = 8", "√768 ≈ 27.7, because d_model = 768", "12: one division for each of the 12 heads", "64: the scores are divided by d_k itself"], right: 0,
+      hints: ["", "The scores come from queries and keys, which have d_k numbers each, not d_model.", "The number of heads decides d_k, but the scores are not divided by it.", "Look at the formula again: there is a square root over d_k."],
+      why: `Each head works with d_k = d_model / h (${ref('heads')}). The formula of the tool, QKᵀ / √d_k + M, is the one of ${refp('formula')} plus the mask M of the decoder, the topic of part 4 of this exercise.` },
+  ]);
+  h += c.h; S.ok[0] = c.done;
+  if (c.done) h += `<div class="box sep">${nextBtn()}</div>`;
+  return h + '</div>';
+}
+
+/* ---------- step 2: query, key and value ---------- */
+function s2() {
+  let h = `<div class="box"><p class="task">${head('roles', 'step1', 'step5')} · Find the queries, keys and values of GPT-2 and the sizes of the matrices that make them.</p>
+  ${linkBtn(EXPLAINER, 'Open the Transformer Explainer ↗')}
+  ${setup(`keep ${w("The phone won't charge")}, Transformer Block 1, Head 1 of 12.`)}`;
+  const c = chain([
+    { id: 'b1', pre: `<div class="rv">Count the rows of the attention matrix, or the token boxes under the <b>Embedding</b> stage. Write your prediction first: the sentence has four words.</div>`,
+      q: 'How many tokens n, that is, how many rows of X?',
+      opts: ["5: won't becomes two tokens, won and 't", '4, one per word', '6: a [BOS] token is added at the start', '3: The is dropped'], right: 0,
+      hints: ["", "Count the token boxes in the tool: one of the four words is split in two.", "The tool adds no [BOS] token: the first row is The.", "No word is dropped: The has its own row."],
+      why: `The tokenizer of GPT-2 splits won't into won and 't. n counts tokens, not words; on our slides each word was one token only for simplicity.` },
+    { id: 'b2', pre: `<div class="rv">Click on the grey flows between the embedding vectors and the Q, K, V vectors: the card <b>Query Key Value</b> opens. Read the size under the weights.</div>`,
+      q: 'What is the size of the weight matrix?',
+      opts: ['(768, 2304): W_Q, W_K and W_V of all 12 heads side by side', '(768, 768): one matrix shared by the three roles', '(768, 64): the matrix of one head only', '(5, 768): one row per token'], right: 0,
+      hints: ["", "Each role has its own matrix. One shared matrix would give the same vector for the query, the key and the value.", "This would be W_Q of a single head. The card shows all the heads and all three roles together.", "This is the size of X, the embeddings. The weights do not depend on the number of tokens."],
+      why: `2304 = 3 × 768 = 3 roles × 12 heads × 64. One multiplication computes all queries, keys and values. These weights were learned in training and are fixed in prediction: the two kinds of weights of ${refp('sizes')}. The card also shows a bias, Q·K·V Bias (2304): one more learned number for each column, which our slides leave out for simplicity.` },
+    { id: 'b3', pre: '',
+      q: 'From the 2304 numbers of each token, how many form the query of charge in one head?',
+      opts: ['64', '768', '2304', '5'], right: 0,
+      hints: ["", "768 numbers are the queries of all 12 heads together. One head takes a twelfth of them.", "2304 numbers hold the queries, keys and values of all the heads.", "5 is the number of tokens, not the size of a vector."],
+      why: `2304 = 768 for queries + 768 for keys + 768 for values, and each 768 is split into 12 heads of 64 = d_k. On our slides d_k = 2, so the query of charge had 2 numbers, [1, 1].` },
+    { id: 'b4', pre: `<div class="rv">Close the card and click on the grey flows to the right of the attention matrix: the card <b>Attention Head 1 Out</b> opens.</div>`,
+      q: 'Which sizes does it show?',
+      opts: ['Attention (5, 5) × Value (5, 64) = Out (5, 64)', 'Attention (5, 5) × Value (5, 768) = Out (5, 768)', 'Attention (64, 64) × Value (64, 5) = Out (64, 5)', 'Attention (5, 64) × Value (64, 5) = Out (5, 5)'], right: 0,
+      hints: ["", "One head works with 64 numbers per token. 768 appears only after Concat.", "The attention matrix has one row and one column per token, so it is 5 × 5.", "The output must be one vector of 64 numbers per token, not a 5 × 5 table."],
+      why: `This is ${refp('step5')}: the weights of each row multiply the value vectors. Row 5 of Out is the new vector of charge in this head, 64 numbers; the 12 heads give 12 × 64 = 768 after Concat (${ref('concat')}).` },
+    { id: 'b5', pre: '',
+      q: 'This card shows the attention weights and the values, but no keys. Why?',
+      opts: ["The keys were already used to compute the weights; only the values are averaged into the new vector", "GPT-2 does not use keys at all; in each head it compares queries with other queries", "The keys are added to the output later, in a step that comes after this card", "In GPT-2 the keys are the same vectors as the values, so showing both would repeat them"], right: 0,
+      hints: ["", "GPT-2 uses keys as on our slides: every score is q · k.", "Keys never enter the new vector, in any step.", "Keys and values come from different matrices, W_K and W_V, so they differ."],
+      why: `Keys choose, values carry (${ref('step5')}). The keys enter only the dot product q · k of the scores; once softmax has turned the scores into weights, the new vector is built from the values alone.` },
+  ]);
+  h += c.h; S.ok[1] = c.done;
+  if (c.done) h += `<div class="box sep">${nextBtn()}</div>`;
+  return h + '</div>';
+}
+
+/* ---------- step 3: heads ---------- */
+function s3() {
+  let h = `<div class="box"><p class="task">${head('heads', 'concat', 'zoom')} · Go through the heads and the layers of GPT-2 and see how differently they look at the same sentence.</p>
+  ${linkBtn(EXPLAINER, 'Open the Transformer Explainer ↗')}
+  ${setup(`keep ${w("The phone won't charge")}. Open the attention matrix and use the arrows of <b>Head N of 12</b> and <b>Transformer Block N</b>.`)}`;
+  const c = chain([
+    { id: 'c1', pre: `<div class="rv">Go to the last Transformer Block with the arrows. Write your prediction first: how many layers, and how many heads in each?</div>`,
+      q: 'How many attention matrices does GPT-2 small compute for one sentence?',
+      opts: ['144: 12 layers × 12 heads', '12: one per head', '12: one per layer', '24: 12 layers + 12 heads'], right: 0,
+      hints: ["", "This counts the heads of one layer only. How many layers are there?", "Each layer has 12 heads, and each head computes its own matrix.", "Every layer has its own 12 heads, so we multiply; we do not add."],
+      why: `N layers are stacked one after the other and h heads work side by side inside each layer (${ref('zoom')}: N× is not h). Each matrix is 5 × 5 for our sentence. DistilBERT of our slides: 6 × 12 = 72.` },
+    { id: 'c2', pre: `<div class="rv">In <b>Transformer Block 1</b>, go through Head 1 to Head 12. For each head, look at the row of ${w('charge')} (row 5) in <b>Softmax</b> and note where its largest weight goes: ${w('phone')}, ${w("'t")} (the token just before), ${w('charge')} itself, or the first token ${w('The')}.</div>`,
+      q: 'What do you find?',
+      opts: ["The heads differ: the largest weight goes to different tokens, and in many heads to the first token", "All 12 heads give the same weights, because they see the same tokens", "Every head puts its largest weight on phone, the object of charge", "Every head spreads the weight equally over the five tokens of the sentence"], right: 0,
+      hints: ["", "Go through the heads again: the row of charge changes from head to head.", "Not in every head. Check Heads 1 to 12 one by one.", "Hover over the cells of the row: in most heads the weights are far from equal."],
+      why: `Each head is a different lens on the same tokens (${ref('heads')}): some look at the previous token, some at the token itself, some link charge to phone. Many heads put a large weight on the first token, which is common in GPT-style models: every row must add up to 1, so a head that finds nothing useful still has to put its weight somewhere, and the first token, which every token can see, often takes it. A large weight does not always mean a strong link in meaning.` },
+    { id: 'c3', pre: '',
+      q: 'All 12 heads of a layer see the same five token vectors. Why do they produce different attention matrices?',
+      opts: ["Each head has its own learned W_Q, W_K and W_V", "Each head looks at a different part of the sentence", "Each head uses a different size d_k", "Each head uses a different mask"], right: 0,
+      hints: ["", "All heads see the same visible tokens; no head gets only a part of the sentence.", "Every head uses the same size, d_k = 64.", "The causal mask is the same for all the heads."],
+      why: `Different matrices give different q and k, so different scores and weights (${ref('heads')}). All heads see the whole visible sentence, use d_k = 64 and the same causal mask.` },
+    { id: 'c4', pre: '',
+      q: 'The 12 heads each give 64 numbers per token. How many numbers per token come out of Concat, and why must it be this number?',
+      opts: ['768 = d_model, so the output has the size of the input X', '64, because Concat keeps the best head', '144, one for each attention matrix', '2304, as the weights of Q, K and V'], right: 0,
+      hints: ["", "Concat keeps all the heads: it places their outputs side by side.", "144 counts the attention matrices of the whole model, not the numbers of a vector.", "2304 is the number of columns of the Q·K·V weights. Concat joins 12 outputs of 64 numbers."],
+      why: `12 × 64 = 768 (${ref('concat')}). After W_O the output has the same size as X, so Add & Norm can add the two (${ref('addnorm')}) and the next layer can take the result as its input.` },
+  ]);
+  h += c.h; S.ok[2] = c.done;
+  if (c.done) h += `<div class="box sep">${nextBtn()}</div>`;
+  return h + '</div>';
+}
+
+/* ---------- step 4: the causal mask ---------- */
+function s4() {
+  let h = `<div class="box"><p class="task">${head('whymask', 'masksits', 'twomasks', 'patterns')} · See the causal mask at work in a decoder, and what it means for the word charge of Part I.</p>
+  ${linkBtn(EXPLAINER, 'Open the Transformer Explainer ↗')}
+  ${setup(`type ${w('Battery dies fast')} and press Enter. Transformer Block 1, Head 1 of 12, attention matrix open. The rows are ${w('Battery')}, ${w('dies')} and ${w('fast')}.`)}`;
+  const c = chain([
+    { id: 'd1', pre: `<div class="rv">Write your prediction first, then look at <b>Scaling · Mask</b>: the hidden cells are empty and show no value when you hover over them.</div>`,
+      q: 'How many cells of the 3 × 3 matrix does the mask hide?',
+      opts: ['3: the cells above the diagonal', '6: all cells off the diagonal', '0: GPT-2 sees the whole sentence', '9: all of them'], right: 0,
+      hints: ["", "Only the cells to the right of the diagonal are hidden: a token may look at the tokens before it.", "GPT-2 is a decoder: a token must not see the tokens after it.", "Every token can see at least itself."],
+      why: `Row t hides the tokens after t: 2 + 1 + 0 = 3. These are the −∞ cells of ${refp('masksits')} and the upper triangle of ${refp('patterns')}.` },
+    { id: 'd2', pre: `<div class="rv">Type ${w("The phone won't charge")} again and count the empty cells.</div>`,
+      q: 'How many cells are hidden for a sentence of 5 tokens?',
+      opts: ['10, in general n(n − 1) / 2', '5, one per token', '20, all cells off the diagonal', '25, all of them'], right: 0,
+      hints: ["", "The number of hidden cells differs from row to row: 4, 3, 2, 1 and 0.", "The cells to the left of the diagonal stay visible.", "Every token can see itself and the tokens before it."],
+      why: `4 + 3 + 2 + 1 + 0 = 10. The mask hides almost half of the n × n scores, and the hidden part grows with the length of the sentence.` },
+    { id: 'd3', pre: `<div class="rv">Go back to ${w('Battery dies fast')}. In <b>Softmax</b>, hover over the first cell of the row of ${w('Battery')}. Then check it in two or three other heads.</div>`,
+      q: 'What is its weight, and why?',
+      opts: ['1.00 in every head: Battery can see only itself, and the row must add up to 1', '0.33: the weight is shared by the three tokens', 'It changes from head to head, as the other weights', '0: a token never looks at itself'], right: 0,
+      hints: ["", "Battery cannot see dies and fast, so it cannot give them any weight.", "In the first row there is only one visible token, in every head.", "A token can look at itself: the diagonal is not masked."],
+      why: `The other cells of the first row are −∞ and become exactly 0 after softmax, so all the weight goes to the only visible token. This is why the mask goes before softmax (${ref('twomasks')}: why −∞ and not 0).` },
+    { id: 'd4', pre: `<div class="rv">Read the row of ${w('dies')} in <b>Softmax</b>.</div>`,
+      q: 'How many of its weights are not 0?',
+      opts: ['2, on Battery and dies, adding up to 1', '3, on all the tokens of the sentence', '1, on dies itself', '2, on dies and fast'], right: 0,
+      hints: ["", "fast comes after dies, so the mask hides it.", "dies can also look at Battery, the token before it.", "The mask hides the tokens after dies, not the ones before it."],
+      why: `The weight on fast is exactly 0: dies cannot look at the word that it has to predict (${ref('whymask')}).` },
+    { id: 'd5', pre: `<div class="rv">Type ${w('They charge a restocking fee')} and read the row of ${w('charge')} in <b>Softmax</b>.</div>`,
+      q: 'How many of its weights are not 0?',
+      opts: ['2: They and charge', '6: all the tokens of the sentence', '5: all the words of the sentence', '4: the tokens after charge'], right: 0,
+      hints: ["", "GPT-2 hides the tokens that come after charge.", "Count tokens, not words, and only those up to charge.", "These four are exactly the hidden ones. Which tokens remain?"],
+      why: `a, rest, ocking and fee come after charge, so the mask hides them. Note that the tokenizer splits restocking into two tokens.` },
+    { id: 'd6', pre: `<div class="rv">On ${refp('charge')}, charge in “They charge a restocking fee.” took its money meaning mostly from restocking and fee.</div>`,
+      q: 'What does Task 5 tell you about GPT-2 and BERT?',
+      opts: ["GPT-2 cannot use restocking and fee for the vector of charge; BERT can", "GPT-2 also uses restocking and fee for charge, only with smaller weights", "Neither GPT-2 nor BERT can use the words that come after charge", "Both models see the same tokens, because they have the same layers"], right: 0,
+      hints: ["", "Their weights in the row of charge are exactly 0, not small.", "BERT has no causal mask: every token sees the whole sentence.", "The layers are alike, but the mask differs, and so does what a token may see."],
+      why: `Bidirectional understands; causal writes (${ref('patterns')}). In GPT-2 the vector of charge at its own position comes only from They and charge, so there it cannot yet tell battery from money; later tokens such as fee can still look back at charge. This is why encoder-only models are used for understanding and decoder-only models for writing (${ref('families')}).` },
+  ]);
+  h += c.h; S.ok[3] = c.done;
+  if (c.done) h += `<div class="box sep"><div class="lab">Optional · the autoregressive loop</div>
+    <div class="rv">Type ${w('Battery dies')} and press <b>Generate</b> several times. Each time the predicted token is added to the end of the input and the next prediction uses the longer context: the loop of ${refp('loop')}. The bars on the right are the probabilities of ${refp('vector')}. How the model picks one token from them (temperature, top-k, top-p) is the topic of next week.</div>
+    ${nextBtn()}</div>`;
+  return h + '</div>';
+}
+
+/* ---------- steps ---------- */
+const STEPS = [
+  { label: 'Scaling', title: '1 · Why divide by √dₖ', html: s1 },
+  { label: 'Query, key and value', title: '2 · Query, key and value in GPT-2', html: s2 },
+  { label: 'Heads of a real model', title: '3 · Heads of a real model', html: s3 },
+  { label: 'The causal mask', title: '4 · The causal mask', html: s4 },
+];
+function drawStepper() {
+  $('#stepper').innerHTML = STEPS.map((s, i) => `<button data-go="${i}" style="background:${i === S.step ? '#1B2F6B' : S.ok[i] ? '#26314F' : '#5A6385'}"><span class="n">${i + 1} ${S.ok[i] ? '✓' : ''}</span><span class="l">${s.label}</span></button>`).join('');
+}
+function render() {
+  const st = STEPS[S.step];
+  $('#title').textContent = st.title;
+  $('#stage').innerHTML = st.html();
+  drawStepper();
+  $('#pos').textContent = `${S.step + 1} / ${STEPS.length}`;
+  $('#prev').style.opacity = S.step > 0 ? 1 : .4;
+  $('#next').style.opacity = S.step < STEPS.length - 1 ? 1 : .4;
+}
+function go(i) {
+  if (i < 0 || i >= STEPS.length) return;
+  S.step = i;
+  try { history.replaceState(null, '', '#step' + (i + 1)); } catch (e) {}
+  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function keep(f) { const y = window.scrollY; f(); window.scrollTo(0, y); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.mcq) { S[d.mcq] = { pick: +d.i }; keep(render); }
+  else if (d.go !== undefined) go(+d.go);
+});
+$('#prev').onclick = () => go(S.step - 1);
+$('#next').onclick = () => go(S.step + 1);
+const mh = location.hash.match(/step(\d)/);
+S.step = mh ? Math.min(Math.max(+mh[1] - 1, 0), STEPS.length - 1) : 0;
+render();
+</script>
+</body>
+</html>
