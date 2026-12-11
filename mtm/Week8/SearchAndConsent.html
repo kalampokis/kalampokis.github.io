@@ -186,6 +186,7 @@
     <h2>2. Το banner και το Consent Mode</h2>
     <p>Στην ΕΕ τα cookies ανάλυσης χρειάζονται προηγούμενη συγκατάθεση (οδηγία ePrivacy, άρθρο 5(3), στην Ελλάδα ν. 3471/2006 και οι οδηγίες της ΑΠΔΠΧ του 2020). Το banner δεν είναι διακόσμηση, είναι ο διακόπτης του tag: με το Consent Mode v2 το Google tag διαβάζει την απάντηση και είτε δεν φορτώνει (basic) είτε στέλνει μόνο ανώνυμα «pings» (advanced). Έλεγξε ένα banner, το δικό σου ξενοδοχείο ή όποιο θέλεις.</p>
     <h3>Έλεγχος banner</h3>
+    <figure class="fig"><img class="shot" src="img/shot_banner.jpg" alt="Το κάτω μέρος της σελίδας του NYX Hotel Thessaloniki: φόρμα αναζήτησης, widget «Compare prices, Member rate from €151», και banner cookies με Decline και Allow cookies στα αγγλικά"><figcaption>Το site του NYX Thessaloniki, 11.12.2026: το banner έχει «Decline» δίπλα στο «Allow cookies», αλλά στα αγγλικά μέσα στην ελληνική σελίδα, χωρίς επιλογή ανά σκοπό. Πάνω του, «Member rate from €151», όταν η Booking έδειχνε 116 €.</figcaption></figure>
     <div class="checklist" id="bannerCk"></div>
     <div class="verdict" id="bannerV" style="background:var(--pale)"></div>
     <h3>Τι αλλάζει στην ΕΕ, και τι όχι ακόμη</h3>
@@ -248,6 +249,10 @@
     <p>Η Google χρειάζεται σελίδες που βρίσκει, καταχωρεί και καταλαβαίνει, και εμπιστεύεται οντότητες που ξέρει: μία ταυτότητα παντού, καρτέλα Business Profile πλήρης, δομημένα δεδομένα, κριτικές με απάντηση. Διάλεξε ένα πραγματικό ξενοδοχείο (το ίδιο με τις προηγούμενες εβδομάδες) και πέρασέ το από δέκα σημεία. Κάθε σημείο έχει το εργαλείο του, όλα δωρεάν.</p>
     <div class="form"><label class="full">Ξενοδοχείο και διεύθυνση site<input id="hName" placeholder="π.χ. Hotel Olympia, www.hotel-olympia.gr"></label></div>
     <div class="checklist" id="findCk"></div>
+    <div class="grid2" style="margin-top:10px">
+      <figure class="fig"><img class="shot" src="img/shot_rich.jpg" alt="Rich Results Test για τη σελίδα του NYX: 2 έγκυρα στοιχεία, Άρθρα και Breadcrumb"><figcaption>Rich Results Test, σελίδα του NYX, 11.12.2026: δύο έγκυρα στοιχεία, «Άρθρα» και Breadcrumb. Κανένα Hotel. Το CMS δήλωσε τη σελίδα του ξενοδοχείου ως άρθρο.</figcaption></figure>
+      <figure class="fig"><img class="shot" src="img/shot_pagespeed.jpg" alt="PageSpeed Insights, κινητό, για τη σελίδα του NYX: Core Web Vitals Αποτυχία, LCP 1,8 s, INP 189 ms, CLS 0,19"><figcaption>PageSpeed Insights, κινητό, 11.12.2026: LCP 1,8 s και INP 189 ms καλά, CLS 0,19 κακό, συνολικά «Αποτυχία».</figcaption></figure>
+    </div>
     <div class="verdict" id="findV" style="background:var(--pale)"></div>
     <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn navy" id="fCopy">Αντιγραφή ελέγχου</button></div>
     <div class="check" data-select='["Δεν τον έκανα ακόμα","0–3 από τα 10","4–6 από τα 10","7–8 από τα 10","9–10 από τα 10"]' data-answer="-1" data-any="1" data-hint="Δεν υπάρχει σωστή απάντηση, υπάρχει το σκορ του ξενοδοχείου σου. Τα περισσότερα μικρά ξενοδοχεία βγάζουν 4–6: έχουν site και καρτέλα, λείπουν τα δομημένα δεδομένα, η ταχύτητα στο κινητό και οι απαντήσεις στις κριτικές.">
@@ -262,6 +267,10 @@
   <section class="step" data-title="Πριν το κλικ">
     <h2>5. Search Console και AI Overviews: τι έγινε πριν το κλικ</h2>
     <p>Το GA4 ξεκινά μετά το κλικ. Το <b>Search Console</b> δείχνει τι έγινε πριν: ποια ερωτήματα έγραψαν οι άνθρωποι, πόσες φορές εμφανίστηκε το site, πόσες έγινε κλικ, σε ποια θέση. Και τα <b>AI Overviews</b> αλλάζουν ακριβώς αυτό το «πριν»: η απάντηση δίνεται συχνά χωρίς κλικ.</p>
+    <div class="grid2">
+      <figure class="fig"><img class="shot" src="img/shot_serp_aio.jpg" alt="Επισκόπηση AI για την αναζήτηση nyx hotel thessaloniki: διεύθυνση, τηλέφωνο, check-in, ενδεικτική τιμή 108 € με πηγή Booking.com"><figcaption>Αναζήτηση «nyx hotel thessaloniki», 11.12.2026: η Επισκόπηση AI δίνει «ενδεικτική τιμή γύρω στα 108 €» με πηγή τη Booking.com, πάνω από το site του ξενοδοχείου.</figcaption></figure>
+      <figure class="fig"><img class="shot" src="img/shot_aimode.jpg" alt="AI Mode στα ελληνικά: ξενοδοχείο στη Χαλκιδική με πισίνα για οικογένεια, με κάρτες ξενοδοχείων, βαθμολογίες και τιμές"><figcaption>AI Mode στα ελληνικά, 11.12.2026: τρία ξενοδοχεία με κάρτα, παροχές και «ενδεικτική τιμή Αυγούστου». Ποιος μπαίνει στην απάντηση; Όποιος έχει πλήρη καρτέλα και πολλές κριτικές.</figcaption></figure>
+    </div>
     <div class="grid2">
       <div class="card o"><b class="h">Search Console</b>Δωρεάν για τον ιδιοκτήτη του site (search.google.com/search-console). Queries, εμφανίσεις, κλικ, CTR, μέση θέση ανά ερώτημα και σελίδα. Indexing: ποιες σελίδες έχει η Google και γιατί λείπουν κάποιες. Core Web Vitals. Συνδέεται με το GA4 (Admin › Product links) και δίνει δύο αναφορές: Queries και Google organic search traffic, με τις μετρικές Search Console και GA4 δίπλα δίπλα.<br><br>Η μηνιαία ερώτηση: στα brand ερωτήματα, ανεβαίνουν οι εμφανίσεις και πέφτουν τα κλικ; Τότε κάποιος άλλος παίρνει το κλικ: διαφήμιση OTA ή AI Overview.</div>
       <div class="card p"><b class="h">Τι λένε τα δεδομένα για τα AI Overviews</b>Pew Research (7.2025, 900 χρήστες ΗΠΑ): με AI Overview, κλικ σε αποτέλεσμα στο 8% των αναζητήσεων έναντι 15% χωρίς, και 1% κλικ μέσα στην περίληψη. Agarwal &amp; Sen (ISB και Carnegie Mellon, 2026, τυχαιοποιημένο πείραμα με 1.065 χρήστες): −39,8% κλικ προς sites, +34,5% αναζητήσεις χωρίς κλικ, καμία αλλαγή στα κλικ διαφημίσεων. Ahrefs (2.2026): −58% CTR πρώτης θέσης. Η Google: «σχετικά σταθερά», χωρίς αριθμούς.<br><br>Από τις 8.10.2025 το AI Mode είναι διαθέσιμο στην Ελλάδα στα ελληνικά, ως ξεχωριστή καρτέλα.</div>
@@ -278,6 +287,10 @@
   <section class="step" data-title="Καμπάνιες">
     <h2>6. Οι καμπάνιες στην πράξη: η καμπάνια brand</h2>
     <p>Την Εβδομάδα 7 είδαμε γιατί η καμπάνια στο όνομα του ξενοδοχείου είναι η πρώτη πληρωμένη ενέργεια: φθηνό κλικ, υψηλή μετατροπή, και αλλιώς το κλικ πάει στην OTA. Εδώ οι ρυθμίσεις. Γράψε το όνομα και την πόλη, και πάρε τη λίστα λέξεων, τις αρνητικές, και έναν έλεγχο για τους τίτλους.</p>
+    <div class="grid2">
+      <figure class="fig"><img class="shot" src="img/shot_serp_ads.jpg" alt="Αποτελέσματα διαφημιζομένων για nyx hotel thessaloniki: Booking.com 104 €, leonardo-hotels-greece.com, guestreservations.com, online-reservations.com"><figcaption>Τέσσερις διαφημίσεις πριν από το ξενοδοχείο, 11.12.2026: Booking (104 €), η καμπάνια brand του ομίλου (δεύτερη, χωρίς τιμή), guestreservations.com (η «παρασιτική» OTA της Operto), online-reservations.</figcaption></figure>
+      <figure class="fig"><img class="shot" src="img/shot_serp_gbp.jpg" alt="Οργανικά αποτελέσματα και καρτέλα Google Business Profile του NYX με σύγκριση τιμών: Super.com 96 €, Booking.com 116 €"><figcaption>Η καρτέλα του NYX: Σύγκριση τιμών Super.com 96 €, Booking 116 €, ο επίσημος ιστότοπος όχι στις πρώτες θέσεις. Στα οργανικά, πρώτο το site: το SEO δουλεύει, η τιμή όχι.</figcaption></figure>
+    </div>
     <div class="form">
       <label>Όνομα ξενοδοχείου<input id="bName" placeholder="π.χ. Olympia"></label>
       <label>Πόλη ή περιοχή<input id="bCity" placeholder="π.χ. Θεσσαλονίκη"></label>
