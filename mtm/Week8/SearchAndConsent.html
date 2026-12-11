@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R7KW3PRQVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-R7KW3PRQVZ');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Τι λένε και τι δεν λένε οι αριθμοί – Εβδομάδα 8</title>
+<meta name="description" content="Διαδραστικός οδηγός: πόσο να εμπιστεύεσαι τους αριθμούς του GA4 (συγκατάθεση, Consent Mode, Digital Omnibus), το χωνί της κράτησης στο Explore με εργαστήριο στον demo λογαριασμό, ο έλεγχος εύρεσης ενός ξενοδοχείου στο Google (Business Profile, δομημένα δεδομένα, Core Web Vitals, Search Console, AI Overviews) και οι ρυθμίσεις της καμπάνιας brand. Ηλεκτρονικές Υπηρεσίες στις Τουριστικές Επιχειρήσεις, Εβδομάδα 8.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2F6B; --text:#26314F; --gray:#5A6385; --blue:#7895F9; --lblue:#B9C8FC; --pale:#EEF1FE;
+    --orange:#F5821F; --peach:#FDE8D4; --green:#1e7a4c; --lgreen:#E3F3EA; --red:#B23A3A; --lred:#FBE4E4;
+    --code:#141E3C; --codefg:#F4F6FF; --mono:'JetBrains Mono',Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--pale);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+  a{color:var(--green)}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 16px 80px;display:flex;flex-direction:column;gap:22px}
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;color:var(--gray);text-transform:uppercase}
+  h1{margin:6px 0 0;font-family:Georgia,serif;font-weight:700;font-size:38px;line-height:1.1;color:var(--navy)}
+  h2{margin:0;font-family:Georgia,serif;font-size:28px;color:var(--navy)}
+  h3{margin:18px 0 6px;font-family:Georgia,serif;font-size:20px;color:var(--navy)}
+  p{margin:0 0 10px;font-size:17px}
+  .lead{font-size:19px;max-width:800px}
+  .stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+  .stepper button{text-align:left;font:inherit;border:0;border-radius:8px;padding:10px 12px;background:var(--navy);color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:2px;opacity:.55}
+  .stepper button.active{opacity:1;outline:3px solid var(--orange)}
+  .stepper button.done{opacity:.9;background:var(--green)}
+  .stepper button span.n{font-family:var(--mono);font-weight:700;font-size:14px}
+  .stepper button span.l{font-size:13px}
+  section.step{display:none;flex-direction:column;gap:14px;background:#fff;border-radius:12px;padding:22px 22px 26px;box-shadow:0 1px 3px rgba(27,47,107,.08)}
+  section.step.active{display:flex}
+  code{font-family:var(--mono);background:var(--pale);padding:1px 5px;border-radius:4px;color:var(--navy);font-size:.95em}
+  .en{color:var(--gray);font-style:italic}
+  .box{border-radius:8px;padding:12px 16px;font-size:16px}
+  .tip{background:var(--peach)} .tip>b:first-child{color:var(--orange);font-size:12px;letter-spacing:.1em;display:block;margin-bottom:4px}
+  .note{background:var(--pale)} .note>b:first-child{color:var(--navy);font-size:12px;letter-spacing:.1em;display:block;margin-bottom:4px}
+  .warn{background:var(--lred)} .warn>b:first-child{color:var(--red);font-size:12px;letter-spacing:.1em;display:block;margin-bottom:4px}
+  .btn{font:inherit;font-size:14px;padding:7px 14px;border:0;border-radius:6px;cursor:pointer;background:var(--green);color:#fff;font-weight:bold}
+  .btn.navy{background:var(--navy)} .btn.orange{background:var(--orange)}
+  .btn.outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+  .btn:disabled{opacity:.5;cursor:default}
+  ol.todo{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+  ol.todo li{position:relative;padding:10px 14px 10px 50px;background:var(--pale);border-radius:8px;font-size:16px;counter-increment:s}
+  ol.todo li::before{content:counter(s);position:absolute;left:12px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--mono);font-weight:bold;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .check{border:2px dashed var(--orange);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fff}
+  .check .title{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--orange);text-transform:uppercase}
+  .check .q{font-weight:bold;color:var(--navy);font-size:16px}
+  .check .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .check input{font:inherit;font-family:var(--mono);font-size:17px;padding:7px 10px;border:2px solid var(--navy);border-radius:8px;width:180px;background:#fff;color:var(--navy)}
+  .check select{font:inherit;font-size:16px;padding:7px 10px;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);max-width:100%}
+  .check .unit{color:var(--gray);font-size:15px}
+  .check .result{font-size:15px;min-height:20px}
+  .check .result.ok{color:var(--green);font-weight:bold} .check .result.bad{color:var(--red)}
+  .check details{font-size:15px} .check summary{cursor:pointer;color:var(--navy)}
+  .quiz{background:var(--pale);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+  .quiz .q{font-weight:bold;color:var(--navy)}
+  .quiz .opts{display:grid;gap:6px}
+  .quiz .opts button{text-align:left;font:inherit;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid var(--lblue);background:#fff;color:var(--navy);cursor:pointer}
+  .quiz .opts button.ok{background:var(--lgreen);border-color:var(--green)}
+  .quiz .opts button.bad{background:var(--lred);border-color:var(--red)}
+  .quiz .fb{min-height:20px;font-size:15px}
+  .quiz .fb.ok{color:var(--green);font-weight:bold} .quiz .fb.bad{color:var(--red)}
+  table.t{border-collapse:collapse;width:100%;font-size:15px}
+  table.t th{background:var(--navy);color:#fff;text-align:left;padding:7px 10px;font-weight:bold}
+  table.t td{padding:7px 10px;border-bottom:1px solid var(--lblue);vertical-align:top} table.t td.r,table.t th.r{text-align:right;font-family:var(--mono);color:var(--navy)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .card{background:var(--pale);border-radius:10px;padding:12px 14px;font-size:15px} .card b.h{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .card.o b.h{color:var(--navy)} .card.p b.h{color:var(--orange)} .card.e b.h{color:var(--green)}
+  .shot{display:block;max-width:100%;border:1px solid var(--lblue);border-radius:8px;box-shadow:0 1px 4px rgba(27,47,107,.12)}
+  figure.fig{margin:6px 0 10px;display:flex;flex-direction:column;gap:6px} figure.fig figcaption{font-size:13px;color:var(--gray)}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+  /* classifier */
+  .cls{display:flex;flex-direction:column;gap:6px}
+  .cls .it{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--pale);border-radius:8px;padding:8px 12px;font-size:15px}
+  .cls .it .bs{display:flex;gap:4px} .cls .it .bs button{font:inherit;font-size:13px;padding:5px 9px;border-radius:6px;border:1px solid var(--lblue);background:#fff;color:var(--navy);cursor:pointer}
+  .cls .it .bs button.ok{background:var(--lgreen);border-color:var(--green)} .cls .it .bs button.bad{background:var(--lred);border-color:var(--red)}
+  .cls .it .why{grid-column:1/-1;font-size:13px;color:var(--gray);display:none} .cls .it.shown .why{display:block}
+  /* calculator */
+  .sim{background:var(--pale);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+  .sim h4{margin:0 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gray);text-transform:uppercase}
+  .sl{display:grid;grid-template-columns:170px 1fr 74px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+  .sl input[type=range]{width:100%;accent-color:var(--navy)} .sl .v{font-family:var(--mono);text-align:right;color:var(--navy);font-weight:bold}
+  .sl.c input[type=range]{accent-color:var(--orange)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{background:#fff;border-radius:8px;padding:10px 12px} .kpi b{display:block;font-size:11px;letter-spacing:.08em;color:var(--gray);text-transform:uppercase} .kpi .n{font-family:Georgia,serif;font-size:26px;color:var(--navy);font-weight:bold} .kpi .d{font-size:12px;color:var(--gray)}
+  .kpi.hl .n{color:var(--orange)}
+  .bar{height:22px;border-radius:6px;overflow:hidden;display:flex;margin:6px 0 2px;background:#fff} .bar span{height:100%;display:block} .legend{font-size:12px;color:var(--gray);display:flex;gap:10px;flex-wrap:wrap} .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+  .verdict{font-size:15px;margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff}
+  /* attribution */
+  .path{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .path div{background:var(--pale);border-radius:10px;padding:10px 8px;font-size:13px;text-align:center} .path div b{display:block;font-size:14px;color:var(--navy)} .path div i{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--gray);text-transform:uppercase;margin-bottom:2px}
+  .path div.last{background:var(--peach)}
+  .path div .cr{display:block;margin-top:8px;font-family:Georgia,serif;font-size:22px;font-weight:bold;color:var(--navy)} .path div .eu{display:block;font-size:12px;color:var(--gray)}
+  .models{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .models button{font:inherit;font-size:14px;padding:7px 12px;border-radius:8px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+  .models button.active{background:var(--navy);color:#fff} .models button.gone{border-style:dashed;color:var(--gray);border-color:var(--lblue)}
+  /* forms */
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:15px}
+  .form label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--gray)}
+  .form input,.form select,.form textarea{font:inherit;font-size:15px;padding:7px 9px;border:1px solid var(--lblue);border-radius:6px;color:var(--text);background:#fff}
+  .form .full{grid-column:1/-1}
+  .out{background:#fff;border-radius:8px;padding:12px 14px;font-size:15px;border:1px solid var(--lblue)}
+  .out table{width:100%;border-collapse:collapse} .out td{padding:4px 6px;border-bottom:1px solid var(--pale)} .out td.r{text-align:right;font-family:var(--mono)}
+  .url{font-family:var(--mono);font-size:13px;word-break:break-all;background:var(--code);color:var(--codefg);padding:10px 12px;border-radius:8px}
+  .url .p{color:#FFB36B}
+  .plan{display:grid;grid-template-columns:1.3fr 1.2fr 1fr;gap:6px;align-items:start;font-size:14px}
+  .plan .h{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--gray);text-transform:uppercase}
+  .plan select,.plan input{width:100%;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--lblue);border-radius:6px;background:#fff}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;font-size:16px;padding:8px 10px;background:var(--pale);border-radius:8px;margin-bottom:6px;cursor:pointer}
+  .checklist input{margin-top:4px;width:18px;height:18px}
+  .tl{border-left:3px solid var(--lblue);margin-left:10px;padding-left:18px;display:flex;flex-direction:column;gap:10px}
+  .tl div{position:relative;font-size:15px} .tl div::before{content:"";position:absolute;left:-25px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--navy)} .tl div.o::before{background:var(--orange)}
+  .tl b{font-family:var(--mono);color:var(--navy);font-size:13px;margin-right:6px}
+  @media (max-width:760px){.grid2,.grid3,.sim,.form,.plan{grid-template-columns:1fr} h1{font-size:30px} .path{grid-template-columns:repeat(2,1fr)} .sl{grid-template-columns:120px 1fr 60px}}
+  footer{font-size:13px;color:var(--gray);text-align:center}
+</style>
+
+<style id="site-nav-style">
+  #site-nav{font-family:Arial,Helvetica,sans-serif;font-size:14px;background:#1B2F6B;color:#fff;padding:8px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  #site-nav a{color:#fff;text-decoration:none}
+  #site-nav .sn-home{font-weight:bold} #site-nav .sn-sep{opacity:.5} #site-nav .sn-teach{color:#B9C8FC;margin-left:auto}
+  @media (max-width:700px){#site-nav{font-size:13px;gap:6px 12px;padding:8px 12px}#site-nav .sn-sep{display:none}#site-nav .sn-back{flex-basis:100%;order:3;padding-top:2px}#site-nav .sn-teach{order:2}}
+</style>
+
+</head>
+<body>
+<nav id="site-nav"><a class="sn-home" href="../../index.html">Dr. Evangelos Kalampokis</a><span class="sn-sep">|</span><a class="sn-back" href="../../courses/e-services-tourism-businesses.html">&larr; Σελίδα μαθήματος: Ηλεκτρονικές Υπηρεσίες στις Τουριστικές Επιχειρήσεις</a><a class="sn-teach" href="../../index.html#teaching">Αρχική</a></nav>
+<div class="wrap">
+  <div>
+    <div class="kicker">Ηλεκτρονικές Υπηρεσίες στις Τουριστικές Επιχειρήσεις – Εβδομάδα 8</div>
+    <h1>Τι λένε και τι δεν λένε οι αριθμοί</h1>
+    <p class="lead" style="margin-top:10px">Την <a href="../Week7/DigitalMarketing.html">Εβδομάδα 7</a> στήσαμε τη μέτρηση: κανάλια, πέντε νούμερα, το GA4 και το σχέδιο μέτρησης. Σήμερα ρωτάμε πόσο να την εμπιστευόμαστε και πώς να διαβάζουμε ό,τι λείπει: τη συγκατάθεση που κόβει το δείγμα, το χωνί της κράτησης στο Explore, τον τρόπο που η Google βρίσκει ένα ξενοδοχείο (και τι αλλάζουν τα AI Overviews), και τις ρυθμίσεις που κάνουν τις καμπάνιες να δουλεύουν. Επτά βήματα, επτά checkpoints, όλα μέσα στο μάθημα.</p>
+  </div>
+
+  <div class="stepper" id="stepper"></div>
+
+  <!-- ============ 1 ============ -->
+  <section class="step" data-title="Τι λείπει">
+    <h2>1. Τι λείπει από τους αριθμούς</h2>
+    <p>Το GA4 μετρά όσους είπαν «ναι» στο banner. Στη Νότια Ευρώπη, από όσους απαντούν, λένε «ναι» το 82,5%, αλλά περίπου ένας στους τέσσερις δεν απαντά καθόλου. Μετρημένο σε όλους τους επισκέπτες, το «ναι» πέφτει στο 56–68% (Didomi, benchmark 2026, δεδομένα 2025). Ό,τι βλέπεις στις αναφορές είναι αυτό το κομμάτι. Παίξε με τα ποσοστά και δες τι μένει.</p>
+    <div class="sim">
+      <div>
+        <h4>Υποθέσεις</h4>
+        <div class="sl"><span>Επισκέπτες / μήνα</span><input type="range" id="sVis" min="1000" max="50000" step="500"><span class="v" id="vVis"></span></div>
+        <div class="sl"><span>Κρατήσεις από το site (PMS)</span><input type="range" id="sPms" min="5" max="300" step="1"><span class="v" id="vPms"></span></div>
+        <div class="sl c"><span>Consent rate (όσοι απαντούν)</span><input type="range" id="sCr" min="40" max="100" step="0.5"><span class="v" id="vCr"></span></div>
+        <div class="sl c"><span>Δεν απαντούν (no-choice)</span><input type="range" id="sNc" min="0" max="60" step="1"><span class="v" id="vNc"></span></div>
+        <button class="btn outline" id="sReset" style="margin-top:6px">Επαναφορά στη Νότια Ευρώπη (Didomi)</button>
+        <p style="font-size:12px;color:var(--gray);margin:8px 0 0">Consent rate = ναι ÷ (ναι + όχι), μόνο όσοι απάντησαν. Opt-in rate = ναι ÷ όλοι οι επισκέπτες. Το GA4 χωρίς μοντελοποίηση μετρά μόνο το δεύτερο.</p>
+      </div>
+      <div>
+        <h4>Τι βλέπει το GA4</h4>
+        <div class="kpis">
+          <div class="kpi hl"><b>Opt-in rate</b><div class="n" id="kOpt"></div><div class="d">consent rate × (1 − no-choice)</div></div>
+          <div class="kpi"><b>Χρήστες στο GA4</b><div class="n" id="kUsers"></div><div class="d" id="kUsersD"></div></div>
+          <div class="kpi"><b>purchase στο GA4</b><div class="n" id="kPur"></div><div class="d" id="kPurD"></div></div>
+          <div class="kpi"><b>Πολλαπλασιαστής</b><div class="n" id="kMul"></div><div class="d">PMS ÷ GA4: με αυτόν διορθώνεις κάθε απόλυτο αριθμό</div></div>
+        </div>
+        <div class="bar" id="sBar"></div>
+        <div class="legend"><span><i style="background:#1E7A4C"></i>είπαν ναι</span><span><i style="background:#B23A3A"></i>είπαν όχι</span><span><i style="background:#B9C8FC"></i>δεν απάντησαν</span></div>
+        <div class="verdict" id="sVerdict"></div>
+      </div>
+    </div>
+    <div class="check" data-answer="61.9" data-tol="0.4" data-unit="% των επισκεπτών" data-hint="Opt-in = consent rate × (1 − no-choice) = 82,5% × 75% = 61,9%. Είναι το ποσοστό των επισκεπτών που εμφανίζεται ως χρήστης στο GA4 χωρίς μοντελοποίηση. Πάτα «Επαναφορά» αν άλλαξες τις υποθέσεις.">
+      <div class="title">Checkpoint 1</div>
+      <div class="q">Με consent rate 82,5% και 25% που δεν απαντούν, τι ποσοστό των επισκεπτών μετρά το GA4;</div>
+    </div>
+    <div class="box note"><b>ΚΑΙ ΟΙ ΑΛΛΕΣ ΑΠΩΛΕΙΕΣ</b>Ad blockers και προστασίες των browsers (το Safari κόβει το cookie στις 7 μέρες, οπότε ο ίδιος πελάτης γυρίζει ως «νέος»), φιλτράρισμα bots, και τα κατώφλια που κρύβουν μικρούς αριθμούς όταν είναι ενεργό το Google signals. Η μοντελοποίηση συμπεριφοράς συμπληρώνει μέρος του κενού, αλλά χρειάζεται 1.000+ γεγονότα την ημέρα χωρίς συγκατάθεση επί 7 μέρες και 1.000+ χρήστες την ημέρα με συγκατάθεση σε 7 από τις 28 μέρες. Τα περισσότερα ξενοδοχεία δεν τα φτάνουν: οι αριθμοί τους είναι «παρατηρημένοι» μόνο.</div>
+    <div class="quiz" data-q="Το PMS δείχνει 40 κρατήσεις από το site τον Νοέμβριο, το GA4 δείχνει 26 purchase. Ο διευθυντής λέει «το GA4 δεν δουλεύει». Τι του λες;" data-opts='["Έχει δίκιο, κάτι είναι χαλασμένο στο tag","Δουλεύει κανονικά: μετρά όσους είπαν ναι στο banner, περίπου το 65%. Οι απόλυτοι αριθμοί θέλουν τον πολλαπλασιαστή 40/26, οι αναλογίες (κρατήσεις ανά κανάλι, μετατροπή ανά σελίδα) διαβάζονται ως έχουν","Να κλείσει το banner για να μετράει όλους","Να χρησιμοποιεί μόνο το Google Ads που δείχνει 31"]' data-ans="1" data-why="Οι τρεις αριθμοί μετρούν διαφορετικά πράγματα: το PMS το «πόσες», το GA4 το «από πού και πώς» για όσους συναίνεσαν, το Google Ads τις μετατροπές από διαφήμιση με μοντελοποίηση. Αν το GA4 έδειχνε 40, θα έπρεπε να ανησυχήσεις: θα σήμαινε ότι μετρά χωρίς συγκατάθεση."></div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section class="step" data-title="Το banner">
+    <h2>2. Το banner και το Consent Mode</h2>
+    <p>Στην ΕΕ τα cookies ανάλυσης χρειάζονται προηγούμενη συγκατάθεση (οδηγία ePrivacy, άρθρο 5(3), στην Ελλάδα ν. 3471/2006 και οι οδηγίες της ΑΠΔΠΧ του 2020). Το banner δεν είναι διακόσμηση, είναι ο διακόπτης του tag: με το Consent Mode v2 το Google tag διαβάζει την απάντηση και είτε δεν φορτώνει (basic) είτε στέλνει μόνο ανώνυμα «pings» (advanced). Έλεγξε ένα banner, το δικό σου ξενοδοχείο ή όποιο θέλεις.</p>
+    <h3>Έλεγχος banner</h3>
+    <div class="checklist" id="bannerCk"></div>
+    <div class="verdict" id="bannerV" style="background:var(--pale)"></div>
+    <h3>Τι αλλάζει στην ΕΕ, και τι όχι ακόμη</h3>
+    <div class="tl">
+      <div><b>19.11.2025</b>Η Επιτροπή προτείνει το Digital Omnibus (COM(2025) 837): οι κανόνες για τα cookies στον GDPR, εξαιρέσεις για συγκεντρωτική μέτρηση κοινού και ασφάλεια, άρνηση με ένα κλικ, 6 μήνες πριν ξαναρωτήσεις, δεσμευτικά σήματα από τον browser.</div>
+      <div class="o"><b>18.6.2026</b>Το κείμενο του Συμβουλίου σβήνει το σήμα του browser. Τα banners δεν καταργούνται.</div>
+      <div><b>21.10.2026</b>Το Συμβούλιο εγκρίνει διαπραγματευτική εντολή: οι κανόνες μένουν στην ePrivacy. Μέτρηση κοινού χωρίς συγκατάθεση και μέσω τρίτων αν είναι συγκεντρωτική και ανώνυμη, εξαίρεση για contextual διαφήμιση, παύση 4 μηνών μετά την άρνηση.</div>
+      <div class="o"><b>2027 και μετά</b>Το Κοινοβούλιο δεν έχει θέση, ο τρίλογος δεν έχει αρχίσει. Έναρξη ισχύος όχι πριν το 2027. Μέχρι τότε ισχύουν οι σημερινοί κανόνες.</div>
+    </div>
+    <div class="check" data-select='["Οι σημερινοί κανόνες: συγκατάθεση πριν από τα cookies ανάλυσης, άρνηση το ίδιο εύκολη με την αποδοχή","Οι νέοι κανόνες του Digital Omnibus, από τον Οκτώβριο 2026","Δεν χρειάζεται banner για το GA4 γιατί είναι μέτρηση κοινού","Αρκεί ένα σήμα από τον browser"]' data-answer="0" data-hint="Το Digital Omnibus είναι πρόταση υπό διαπραγμάτευση: το Συμβούλιο έχει εντολή από τις 21.10.2026, το Κοινοβούλιο δεν έχει θέση, τίποτα δεν ισχύει πριν το 2027. Και όταν ισχύσει, η εξαίρεση θα αφορά ανώνυμη, συγκεντρωτική μέτρηση, όχι GA4 με Google signals και remarketing. Το σήμα του browser (άρθρο 88b) αφαιρέθηκε από το κείμενο του Συμβουλίου τον Ιούνιο 2026.">
+      <div class="title">Checkpoint 2</div>
+      <div class="q">Τι ισχύει σήμερα για το banner ενός ελληνικού ξενοδοχείου;</div>
+    </div>
+    <div class="quiz" data-q="Το site έχει Consent Mode σε «advanced» mode. Ένας επισκέπτης πατά «Απόρριψη όλων». Τι στέλνει το tag στο GA4;" data-opts='["Τίποτα, το tag δεν φορτώνει","Ανώνυμα pings χωρίς cookies και χωρίς αναγνωριστικό χρήστη, από τα οποία το GA4 μπορεί να μοντελοποιήσει αν υπάρχει αρκετός όγκος","Όλα τα γεγονότα κανονικά","Μόνο το γεγονός purchase"]' data-ans="1" data-why="Αυτή είναι η διαφορά basic και advanced: στο basic τίποτα δεν φορτώνει πριν τη συγκατάθεση, στο advanced το tag φορτώνει αλλά σέβεται την άρνηση στέλνοντας μόνο cookieless pings. Ρώτα τον κατασκευαστή του site σε ποιο mode είστε, και αν το banner στέλνει το «update» όταν ο χρήστης αλλάζει γνώμη."></div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section class="step" data-title="Το χωνί">
+    <h2>3. Το χωνί της κράτησης στο Explore</h2>
+    <p>Οι τυπικές αναφορές απαντούν «πόσοι» και «από πού». Το Explore απαντά «με ποια σειρά» και «ποιοι ακριβώς». Για ένα ξενοδοχείο, το χωνί (funnel exploration) είναι ο μόνος τρόπος να δεις το booking engine βήμα βήμα. Πρώτα διάβασε ένα υποθετικό χωνί, μετά χτίσε το πραγματικό στον demo λογαριασμό.</p>
+    <figure class="fig"><img class="shot" src="img/ga_explore.png" alt="Η συλλογή Explore του GA4: κενή εξερεύνηση, free-form, funnel exploration, path exploration"><figcaption>Explore: κενή εξερεύνηση ή πρότυπο. Οι εξερευνήσεις διαβάζουν τα δεδομένα ανά γεγονός, με ιστορικό έως 14 μήνες.</figcaption></figure>
+    <h3>Διάβασε ένα χωνί</h3>
+    <p style="font-size:15px">Βάλε τους αριθμούς κάθε βήματος (ή κράτα τους υποθετικούς) και δες πού είναι η μεγαλύτερη απώλεια.</p>
+    <div class="form" id="fun">
+      <label>Συνεδρίες (session_start)<input id="f0" inputmode="numeric" value="10000"></label>
+      <label>Είδαν δωμάτιο (view_item)<input id="f1" inputmode="numeric" value="4000"></label>
+      <label>Ψάξαν διαθεσιμότητα (begin_checkout)<input id="f2" inputmode="numeric" value="1200"></label>
+      <label>Έφτασαν στην πληρωμή (add_payment_info)<input id="f3" inputmode="numeric" value="600"></label>
+      <label>Έκλεισαν (purchase)<input id="f4" inputmode="numeric" value="250"></label>
+    </div>
+    <div class="out" id="funOut"></div>
+    <div class="check" data-select='["Συνεδρίες → είδαν δωμάτιο","Είδαν δωμάτιο → ψάξαν διαθεσιμότητα","Ψάξαν διαθεσιμότητα → έφτασαν στην πληρωμή","Έφτασαν στην πληρωμή → έκλεισαν"]' data-answer="1" data-hint="Με τους υποθετικούς αριθμούς: 10.000 → 4.000 (−60%), 4.000 → 1.200 (−70%), 1.200 → 600 (−50%), 600 → 250 (−58%). Η μεγαλύτερη ποσοστιαία πτώση είναι από τη σελίδα δωματίου στην αναζήτηση διαθεσιμότητας: εκεί δουλεύεις πρώτα (τιμή έναντι Booking, τι περιλαμβάνει, το κουμπί κράτησης).">
+      <div class="title">Checkpoint 3</div>
+      <div class="q">Στο υποθετικό χωνί, ποιο βήμα χάνει το μεγαλύτερο ποσοστό;</div>
+    </div>
+    <h3>Χτίσε το πραγματικό στον demo λογαριασμό</h3>
+    <ol class="todo">
+      <li>Άνοιξε τον <a href="https://support.google.com/analytics/answer/6367342" target="_blank" rel="noopener">demo λογαριασμό</a> (Google Merchandise Store) και πήγαινε <b>Explore › Funnel exploration</b>. Περίοδος: τελευταίες 28 μέρες.</li>
+      <li>Steps: 1 <code>view_item</code>, 2 <code>add_to_cart</code>, 3 <code>begin_checkout</code>, 4 <code>purchase</code>. Κλειστό χωνί (closed funnel). Πάτα Apply.</li>
+      <li>Breakdown: <b>Device category</b>. Διάβασε τον πίνακα κάτω από το γράφημα: χρήστες ανά βήμα, ποσοστό ολοκλήρωσης, ποσοστό εγκατάλειψης.</li>
+      <li>Segment comparisons: πρόσθεσε <b>Mobile traffic</b> και <b>Desktop traffic</b>. Σε ποιο βήμα ανοίγει η ψαλίδα;</li>
+      <li>Δεξί κλικ στο βήμα με τη μεγαλύτερη εγκατάλειψη › <b>View users</b>. Μετά Path exploration με αφετηρία <code>begin_checkout</code>, προς τα πίσω.</li>
+    </ol>
+    <div class="form" id="demoForm">
+      <label>Βήμα με τη μεγαλύτερη εγκατάλειψη (και ποσοστό)<input id="dStep" placeholder="π.χ. add_to_cart → begin_checkout, 72%"></label>
+      <label>Κινητό έναντι desktop: πού διαφέρουν;<input id="dDev" placeholder="π.χ. στο κινητό η εγκατάλειψη στο checkout είναι 81% έναντι 64%"></label>
+      <label class="full">Τι θα άλλαζες πρώτα στο κατάστημα, και γιατί<textarea id="dWhat" rows="3" placeholder="Μία ή δύο προτάσεις."></textarea></label>
+    </div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn navy" id="dCopy">Αντιγραφή ευρημάτων</button><button class="btn outline" id="dClear">Καθαρισμός</button></div>
+    <div class="check" data-select='["Όχι ακόμα","Ναι, έχτισα το χωνί και κατέγραψα τα ευρήματα","Το έχτισα, δεν το κατέγραψα"]' data-answer="-1" data-any="1" data-hint="Οι αριθμοί του demo αλλάζουν κάθε μέρα, δεν υπάρχει σωστή απάντηση. Υπάρχει το δικό σου εύρημα και η πρόταση που βγαίνει από αυτό.">
+      <div class="title">Checkpoint 4</div>
+      <div class="q">Έχτισες το χωνί;</div>
+    </div>
+    <div class="quiz" data-q="Στο χωνί του ξενοδοχείου, η πτώση από την αναζήτηση διαθεσιμότητας στην επιλογή δωματίου είναι 85% στο κινητό και 40% στο desktop. Τι σου λέει;" data-opts='["Ότι οι χρήστες κινητού δεν θέλουν να κλείσουν","Ότι το πρόβλημα είναι σχεδιαστικό, όχι εμπορικό: η ίδια τιμή και η ίδια διαθεσιμότητα χάνουν διπλάσιους χρήστες στην οθόνη του κινητού. Κοίτα το booking engine στο κινητό πρώτα","Ότι πρέπει να αυξήσεις τον προϋπολογισμό στο desktop","Τίποτα, το GA4 δεν μετρά σωστά το κινητό"]' data-ans="1" data-why="Αν η πτώση ήταν ίδια σε όλες τις συσκευές, το πρόβλημα θα ήταν τιμή ή διαθεσιμότητα. Όταν διαφέρει τόσο ανά συσκευή, φταίει η οθόνη: ημερολόγιο που δεν ανοίγει, φόρμα που δεν χωράει, ταχύτητα. Η Εβδ. 7 είπε ότι η μετατροπή στο κινητό είναι κάτω από το μισό του desktop, αυτό το χωνί σου δείχνει σε ποιο βήμα."></div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section class="step" data-title="Το Google">
+    <h2>4. Πώς σε βρίσκει το Google: ο έλεγχος εύρεσης</h2>
+    <p>Η Google χρειάζεται σελίδες που βρίσκει, καταχωρεί και καταλαβαίνει, και εμπιστεύεται οντότητες που ξέρει: μία ταυτότητα παντού, καρτέλα Business Profile πλήρης, δομημένα δεδομένα, κριτικές με απάντηση. Διάλεξε ένα πραγματικό ξενοδοχείο (το ίδιο με τις προηγούμενες εβδομάδες) και πέρασέ το από δέκα σημεία. Κάθε σημείο έχει το εργαλείο του, όλα δωρεάν.</p>
+    <div class="form"><label class="full">Ξενοδοχείο και διεύθυνση site<input id="hName" placeholder="π.χ. Hotel Olympia, www.hotel-olympia.gr"></label></div>
+    <div class="checklist" id="findCk"></div>
+    <div class="verdict" id="findV" style="background:var(--pale)"></div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn navy" id="fCopy">Αντιγραφή ελέγχου</button></div>
+    <div class="check" data-select='["Δεν τον έκανα ακόμα","0–3 από τα 10","4–6 από τα 10","7–8 από τα 10","9–10 από τα 10"]' data-answer="-1" data-any="1" data-hint="Δεν υπάρχει σωστή απάντηση, υπάρχει το σκορ του ξενοδοχείου σου. Τα περισσότερα μικρά ξενοδοχεία βγάζουν 4–6: έχουν site και καρτέλα, λείπουν τα δομημένα δεδομένα, η ταχύτητα στο κινητό και οι απαντήσεις στις κριτικές.">
+      <div class="title">Checkpoint 5</div>
+      <div class="q">Πόσα από τα δέκα σημεία περνά το ξενοδοχείο σου;</div>
+    </div>
+    <div class="quiz" data-q="Ποια είναι τα τρία Core Web Vitals και τα όριά τους για «καλή» σελίδα;" data-opts='["Χρόνος φόρτωσης κάτω από 1 s, μέγεθος κάτω από 1 MB, καμία εικόνα","LCP ≤ 2,5 s (πότε φαίνεται το κύριο περιεχόμενο), INP ≤ 200 ms (πόσο γρήγορα απαντά σε κλικ), CLS ≤ 0,1 (πόσο μετακινείται η σελίδα)","Bounce rate, engagement rate, session duration","PageSpeed score πάνω από 90"]' data-ans="1" data-why="Τα Core Web Vitals μετριούνται από πραγματικούς χρήστες Chrome και φαίνονται στο Search Console και στο PageSpeed Insights. Το κλασικό πρόβλημα ενός ξενοδοχειακού site είναι ο slider με φωτογραφίες 5 MB στην αρχική: σκοτώνει το LCP στο κινητό, εκεί που γίνεται η πρώτη αναζήτηση."></div>
+    <div class="quiz" data-q="Το ξενοδοχείο βάζει στη σελίδα του JSON-LD τύπου Hotel με διεύθυνση, αστέρια και παροχές. Τι κερδίζει;" data-opts='["Ανεβαίνει αυτόματα στην πρώτη θέση","Η Google καταλαβαίνει ότι η σελίδα είναι το συγκεκριμένο ξενοδοχείο (οντότητα), με σταθερά στοιχεία που δένουν με την καρτέλα Business Profile. Για τον έλεγχο ακρίβειας τιμής στο Google Hotels χρειάζεται επιπλέον Hotel και HotelRoom με προσφορές, κατά προτίμηση σε Microdata","Δεν χρειάζεται πια Business Profile","Οι τιμές του εμφανίζονται στο Google Hotels χωρίς booking engine"]' data-ans="1" data-why="Τα δομημένα δεδομένα δεν είναι συνταγή κατάταξης, είναι κατανόηση: λένε στη Google τι είναι η σελίδα, όχι μόνο τι λέει. Όσο η αναζήτηση γίνεται απάντηση, το να είσαι σαφής οντότητα μετρά περισσότερο. Οι τιμές στο Google Hotels έρχονται από το booking engine μέσω Hotel Center, και τα Hotel/HotelRoom markups βοηθούν τη Google να επαληθεύσει ότι η τιμή που δείχνει είναι αυτή της σελίδας."></div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section class="step" data-title="Πριν το κλικ">
+    <h2>5. Search Console και AI Overviews: τι έγινε πριν το κλικ</h2>
+    <p>Το GA4 ξεκινά μετά το κλικ. Το <b>Search Console</b> δείχνει τι έγινε πριν: ποια ερωτήματα έγραψαν οι άνθρωποι, πόσες φορές εμφανίστηκε το site, πόσες έγινε κλικ, σε ποια θέση. Και τα <b>AI Overviews</b> αλλάζουν ακριβώς αυτό το «πριν»: η απάντηση δίνεται συχνά χωρίς κλικ.</p>
+    <div class="grid2">
+      <div class="card o"><b class="h">Search Console</b>Δωρεάν για τον ιδιοκτήτη του site (search.google.com/search-console). Queries, εμφανίσεις, κλικ, CTR, μέση θέση ανά ερώτημα και σελίδα. Indexing: ποιες σελίδες έχει η Google και γιατί λείπουν κάποιες. Core Web Vitals. Συνδέεται με το GA4 (Admin › Product links) και δίνει δύο αναφορές: Queries και Google organic search traffic, με τις μετρικές Search Console και GA4 δίπλα δίπλα.<br><br>Η μηνιαία ερώτηση: στα brand ερωτήματα, ανεβαίνουν οι εμφανίσεις και πέφτουν τα κλικ; Τότε κάποιος άλλος παίρνει το κλικ: διαφήμιση OTA ή AI Overview.</div>
+      <div class="card p"><b class="h">Τι λένε τα δεδομένα για τα AI Overviews</b>Pew Research (7.2025, 900 χρήστες ΗΠΑ): με AI Overview, κλικ σε αποτέλεσμα στο 8% των αναζητήσεων έναντι 15% χωρίς, και 1% κλικ μέσα στην περίληψη. Agarwal &amp; Sen (ISB και Carnegie Mellon, 2026, τυχαιοποιημένο πείραμα με 1.065 χρήστες): −39,8% κλικ προς sites, +34,5% αναζητήσεις χωρίς κλικ, καμία αλλαγή στα κλικ διαφημίσεων. Ahrefs (2.2026): −58% CTR πρώτης θέσης. Η Google: «σχετικά σταθερά», χωρίς αριθμούς.<br><br>Από τις 8.10.2025 το AI Mode είναι διαθέσιμο στην Ελλάδα στα ελληνικά, ως ξεχωριστή καρτέλα.</div>
+    </div>
+    <div class="box tip"><b>ΤΙ ΚΑΝΕΙ ΤΟ ΞΕΝΟΔΟΧΕΙΟ</b>Οι πληροφοριακές αναζητήσεις («τι να κάνω στη Χαλκιδική») χάνουν κλικ. Οι συναλλακτικές («ξενοδοχείο Χαλκιδική τιμές») δείχνουν ακόμη την καρτέλα Google Hotels με τις τιμές: μείνε μέσα σε αυτήν (Εβδ. 7). Γίνε οντότητα, όχι σελίδα (βήμα 4). Γράψε στις δικές σου σελίδες τις απαντήσεις που ρωτούν οι ταξιδιώτες (πάρκινγκ, πρωινό, απόσταση από την παραλία, κατοικίδια, ακύρωση): αυτές οι σελίδες γίνονται πηγές. Και το brand είναι η άμυνα: όποιος ξέρει το όνομά σου, δεν χρειάζεται περίληψη.</div>
+    <div class="check" data-select='["Πόσοι χρήστες έκαναν κράτηση","Ποια ερωτήματα έγραψαν οι άνθρωποι στο Google, και πόσες φορές εμφανίστηκε το site χωρίς να γίνει κλικ","Ποιες σελίδες του site είδαν οι χρήστες","Από ποιο κανάλι ήρθε κάθε συνεδρία"]' data-answer="1" data-hint="Το GA4 ξέρει μόνο ό,τι συμβαίνει μετά το κλικ στο site. Τα ερωτήματα αναζήτησης και οι εμφανίσεις χωρίς κλικ υπάρχουν μόνο στο Search Console. Γι᾽ αυτό τα δύο εργαλεία συνδέονται: το ένα δείχνει το «πριν», το άλλο το «μετά».">
+      <div class="title">Checkpoint 6</div>
+      <div class="q">Τι δείχνει το Search Console που δεν μπορεί να δείξει το GA4;</div>
+    </div>
+    <div class="quiz" data-q="Στο Search Console οι εμφανίσεις για το όνομα του ξενοδοχείου ανέβηκαν 30% σε έναν χρόνο, τα κλικ έμειναν ίδια. Ποια είναι η πιο πιθανή εξήγηση;" data-opts='["Το site έγινε χειρότερο","Περισσότεροι ψάχνουν το όνομα, αλλά το κλικ το παίρνει κάποιος άλλος πάνω από το site: διαφήμιση OTA στο όνομα, η καρτέλα Google Hotels, ή μια περίληψη AI. Έλεγξε την αναζήτηση ανώνυμα και δες τι εμφανίζεται πάνω από τον επίσημο ιστότοπο","Το Search Console μετρά λάθος","Οι χρήστες δεν ενδιαφέρονται πια"]' data-ans="1" data-why="Εμφανίσεις που ανεβαίνουν σημαίνουν ζήτηση που ανεβαίνει. Κλικ που μένουν ίδια σημαίνουν ότι η ζήτηση εξυπηρετείται αλλού. Στα brand ερωτήματα αυτό είναι σχεδόν πάντα brand bidding από OTAs (Εβδ. 7) ή η καρτέλα με τις τιμές. Η απάντηση είναι καμπάνια brand (βήμα 6) και σωστή τιμή στην καρτέλα, όχι «περισσότερο SEO»."></div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section class="step" data-title="Καμπάνιες">
+    <h2>6. Οι καμπάνιες στην πράξη: η καμπάνια brand</h2>
+    <p>Την Εβδομάδα 7 είδαμε γιατί η καμπάνια στο όνομα του ξενοδοχείου είναι η πρώτη πληρωμένη ενέργεια: φθηνό κλικ, υψηλή μετατροπή, και αλλιώς το κλικ πάει στην OTA. Εδώ οι ρυθμίσεις. Γράψε το όνομα και την πόλη, και πάρε τη λίστα λέξεων, τις αρνητικές, και έναν έλεγχο για τους τίτλους.</p>
+    <div class="form">
+      <label>Όνομα ξενοδοχείου<input id="bName" placeholder="π.χ. Olympia"></label>
+      <label>Πόλη ή περιοχή<input id="bCity" placeholder="π.χ. Θεσσαλονίκη"></label>
+      <label>Τίτλος διαφήμισης 1 (έως 30 χαρακτήρες)<input id="bH1" placeholder="Olympia Hotel – Επίσημος ιστότοπος" maxlength="60"></label>
+      <label>Τίτλος διαφήμισης 2 (έως 30 χαρακτήρες)<input id="bH2" placeholder="Καλύτερη τιμή με απευθείας κράτηση" maxlength="60"></label>
+    </div>
+    <div class="out" id="bOut"></div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn navy" id="bCopy">Αντιγραφή λίστας</button></div>
+    <h3>Οι υπόλοιπες ρυθμίσεις</h3>
+    <table class="t">
+      <tr><th>Ρύθμιση</th><th>Τι βάζεις</th><th>Γιατί</th></tr>
+      <tr><td>Τύπος και δίκτυα</td><td>Search, μόνο Αναζήτηση Google, χωρίς Search partners και Display</td><td>Θέλεις μόνο όσους γράφουν το όνομά σου</td></tr>
+      <tr><td>Τοποθεσίες</td><td>Οι αγορές που σου φέρνουν πελάτες, με τη γλώσσα τους, ξεχωριστός προϋπολογισμός ανά αγορά</td><td>Ο Γερμανός ψάχνει τον Ιανουάριο, ο Έλληνας τον Ιούλιο</td></tr>
+      <tr><td>Μετατροπές</td><td>Εισαγωγή του key event <code>purchase</code> από το GA4, με αξία. Κλήση και φόρμα ως δευτερεύουσες</td><td>Χωρίς αξία δεν υπάρχει ROAS και δεν δουλεύει το Smart Bidding</td></tr>
+      <tr><td>Προσφορά</td><td>Ξεκίνα με Maximize clicks και μικρό ημερήσιο ποσό, κοίτα το Search impression share. tROAS μόνο με 30+ κρατήσεις τον μήνα</td><td>Στόχος μερίδιο εμφανίσεων 85–90% στο όνομα (Εβδ. 7)</td></tr>
+      <tr><td>Σελίδα προορισμού</td><td>Αρχική ή σελίδα προσφορών, με auto-tagging (gclid) ενεργό, κάτω από 2,5 s στο κινητό</td><td>Το gclid δίνει στο GA4 την καμπάνια χωρίς UTM</td></tr>
+    </table>
+    <div class="check" data-select='["Maximize clicks","Manual CPC","Target ROAS (tROAS): χρειάζεται το γεγονός purchase με αξία να φτάνει στο Google Ads, και αρκετές κρατήσεις τον μήνα","Target impression share"]' data-answer="2" data-hint="Το tROAS λέει στη Google «φέρε μου 6 € έσοδα για κάθε 1 € διαφήμισης». Για να το κάνει πρέπει να βλέπει τα έσοδα: purchase με value και currency, εισαγωγή από το GA4 στο Google Ads, και Consent Mode ώστε να μοντελοποιεί ό,τι λείπει. Χωρίς 30+ μετατροπές τον μήνα η αυτόματη προσφορά δεν έχει αρκετά δεδομένα.">
+      <div class="title">Checkpoint 7</div>
+      <div class="q">Ποια στρατηγική προσφοράς προϋποθέτει το purchase με αξία;</div>
+    </div>
+    <div class="box note"><b>GOOGLE HOTELS, EMAIL, REMARKETING</b>Πρώτα τα δωρεάν free booking links μέσω του booking engine (ρώτα τον πάροχο: «στέλνετε τις τιμές μου στο Google;»), με ακρίβεια τιμής και σελίδα προορισμού που ανοίγει με τις ημερομηνίες επιλεγμένες. Μετά οι πληρωμένες θέσεις, που από το Q4 2026 γίνονται Search campaigns for travel. Τα τέσσερα αυτόματα email της Εβδ. 7 χρειάζονται email με συγκατάθεση, σύνδεση με το PMS και UTM σε κάθε σύνδεσμο. Το remarketing (κοινό «begin_checkout χωρίς purchase, 7 μέρες») χρειάζεται συγκατάθεση ad_storage και ad_user_data: όσοι αρνήθηκαν δεν μπαίνουν στο κοινό, και σωστά. Μέτρα το με ομάδα ελέγχου, το last click το υπερεκτιμά.</div>
+    <div class="quiz" data-q="Ένας επισκέπτης έφτασε στην πληρωμή και έφυγε. Είχε πατήσει «Απόρριψη όλων» στο banner. Μπορεί το ξενοδοχείο να του δείξει remarketing στο Instagram και στο Google;" data-opts='["Ναι, το remarketing δεν χρειάζεται συγκατάθεση","Όχι: χωρίς ad_storage και ad_user_data δεν μπαίνει σε κανένα κοινό remarketing. Μπορεί όμως να του στείλει email αν είχε δώσει το email του με συγκατάθεση για αυτόν τον σκοπό","Ναι, αν η καμπάνια είναι μόνο στο Google","Μόνο αν έχει κάνει κράτηση στο παρελθόν"]' data-ans="1" data-why="Το remarketing βασίζεται σε cookies και αναγνωριστικά διαφήμισης, ακριβώς αυτά που αρνήθηκε. Το email με δική του, ξεχωριστή συγκατάθεση είναι άλλος δρόμος, και συχνά ο πιο αποδοτικός: τα email εγκαταλελειμμένης κράτησης μετατρέπουν 6,9% (Revinate 2026, Εβδ. 7)."></div>
+  </section>
+
+  <!-- ============ 7 ============ -->
+  <section class="step" data-title="Σύνοψη">
+    <h2>7. Σύνοψη των Εβδομάδων 6, 7 και 8, και πηγές</h2>
+    <table class="t">
+      <tr><th>Εβδομάδα</th><th>Η ερώτηση</th><th>Η απάντηση σε μία γραμμή</th></tr>
+      <tr><td><a href="../Week6/DigitalEcosystem.html">6. Το ψηφιακό οικοσύστημα</a></td><td>Ποιος κάθεται ανάμεσα στον ταξιδιώτη και το ξενοδοχείο, και τι χρεώνει;</td><td>OTAs, metasearch, tour operators, και τώρα το AI. Προμήθεια 15–22%, ισοτιμία που δεν ισχύει πια, DMA. Ο πελάτης που δεν σε ξέρει με το όνομα, είναι δικός τους.</td></tr>
+      <tr><td><a href="../Week7/DigitalMarketing.html">7. Μάρκετινγκ και μέτρηση</a></td><td>Πόσο κοστίζει να φέρεις τον πελάτη μόνος σου, και πώς το ξέρεις;</td><td>Ιδιόκτητα, πληρωμένα, κερδισμένα κανάλια. Πληρωμένο direct = ρίσκο μετατροπής. Πέντε νούμερα, απόδοση, σχέδιο μέτρησης. Το GA4: γεγονότα, αναφορές, UTM, το booking engine στο ίδιο tag.</td></tr>
+      <tr><td>8. Τι δεν λένε οι αριθμοί</td><td>Πόσο να εμπιστεύεσαι τους αριθμούς, και πώς σε βρίσκουν χωρίς μεσάζοντα;</td><td>Το GA4 μετρά όσους είπαν ναι: τάσεις και αναλογίες, δίπλα στο PMS. Το χωνί δείχνει πού χάνεις. Το SEO, η καρτέλα και τα δομημένα δεδομένα σε κάνουν οντότητα σε μια αναζήτηση που γίνεται απάντηση.</td></tr>
+    </table>
+    <h3>Ο κύκλος του υπεύθυνου</h3>
+    <div class="checklist">
+      <label><input type="checkbox" class="mon"><span><b>Κάθε Δευτέρα, 15′</b>: συνεδρίες και key events ανά κανάλι (7 έναντι 7 ημερών), κρατήσεις και έσοδα έναντι κόστους Google Ads, σελίδες προορισμού με engagement rate.</span></label>
+      <label><input type="checkbox" class="mon"><span><b>Κάθε μήνα, 1 ώρα</b>: brand ερωτήματα στο Search Console (εμφανίσεις έναντι κλικ), καρτέλα Business Profile (προβολές, κλικ, κριτικές χωρίς απάντηση), ποσοστό συγκατάθεσης ανά αγορά, το χωνί στο Explore ανά συσκευή.</span></label>
+      <label><input type="checkbox" class="mon"><span><b>Κάθε τρίμηνο, μισή μέρα</b>: έλεγχος ισοτιμίας σε Google Hotels και OTAs, μία δοκιμή (κλείσε τη διαφήμιση brand σε μία αγορά για δύο εβδομάδες), ταχύτητα κινητού, η λίστα email.</span></label>
+      <label><input type="checkbox" class="mon"><span><b>Κάθε χρόνο</b>: το σχέδιο μέτρησης από την αρχή, τα συμβόλαια booking engine και channel manager, ο προϋπολογισμός ανά κανάλι με το κόστος ανά κράτηση της χρονιάς που πέρασε.</span></label>
+    </div>
+    <div class="box note" id="finalScore" style="display:none"></div>
+    <h3>Πηγές</h3>
+    <ul style="font-size:14px;line-height:1.5;padding-left:18px;margin:0 0 6px">
+      <li>Didomi (Φεβρουάριος 2026), <a href="https://www.didomi.io/blog/benchmark-average-consent-rate-europe" target="_blank" rel="noopener">State of Data Privacy benchmark 2026</a>: consent rate ανά περιοχή (Νότια Ευρώπη 82,5%, Δυτική 75,1%, Βρετανικά Νησιά 87,3%), opt-in 55,7–67,6%, no-choice 24–33% ανά κλάδο. Πάροχος CMP, δεδομένα 2025 από 30.000+ sites.</li>
+      <li>Οδηγία 2002/58/ΕΚ (ePrivacy), άρθρο 5(3). Ν. 3471/2006, άρθρο 4 παρ. 5. ΑΠΔΠΧ, <a href="https://www.dpa.gr/" target="_blank" rel="noopener">οδηγίες για cookies και trackers</a> (2020). EDPB, Guidelines 05/2020 on consent.</li>
+      <li>Ευρωπαϊκή Επιτροπή, COM(2025) 837, Digital Omnibus (19.11.2025). Heuking (23.10.2026), <a href="https://www.heuking.de/en/news-events/newsletter-articles/detail/cookie-consent-under-the-digital-omnibus-planned-changes-and-technical-implementation.html" target="_blank" rel="noopener">Cookie consent under the Digital Omnibus</a>. Κατάσταση: <a href="https://obligara.com/news/2026-11-23-digital-omnibus-gdpr-one-year" target="_blank" rel="noopener">Obligara</a> (23.11.2026), <a href="https://itmedialaw.com/en/blog/digital-omnibus-gdpr-what-to-do-now-and-what-to-avoid" target="_blank" rel="noopener">ITMediaLaw</a> (11.2026).</li>
+      <li>Γενικό Δικαστήριο ΕΕ, T-553/23 Latombe κατά Επιτροπής (3.9.2025). <a href="https://www.wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law-blog/20251201-european-court-of-justice-to-review-challenge-to-eu-us-data-privacy-framework" target="_blank" rel="noopener">WilmerHale</a> (1.12.2025): αναίρεση 31.10.2025, εκκρεμεί.</li>
+      <li>Google Analytics Help: Consent mode, Behavioral modeling for consent mode, Data thresholds, <a href="https://support.google.com/analytics/answer/9327974" target="_blank" rel="noopener">Funnel exploration</a>, Path exploration, Audiences, Search Console integration, <a href="https://support.google.com/analytics/answer/6367342" target="_blank" rel="noopener">Demo account</a>.</li>
+      <li>Google Search Central: Core Web Vitals, Structured data. <a href="https://developers.google.com/hotels/hotel-prices/structured-data/hotel-price-structured-data" target="_blank" rel="noopener">Google Hotels, Hotel price structured data reference</a>. <a href="https://schema.org/Hotel" target="_blank" rel="noopener">schema.org/Hotel</a>. Google Business Profile Help.</li>
+      <li>Pew Research Center (22.7.2025), <a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" target="_blank" rel="noopener">Google users are less likely to click on links when an AI summary appears</a>: 900 χρήστες ΗΠΑ, Μάρτιος 2025.</li>
+      <li>Agarwal &amp; Sen (ISB, Carnegie Mellon), SSRN (Απρίλιος 2026, αναθ. Ιούλιος 2026), τυχαιοποιημένο πείραμα με 1.065 χρήστες Chrome, μέσω Search Engine Journal (27.4.2026) και PPC Land (1.7.2026). Ahrefs (4.2.2026), 300.000 λέξεις-κλειδιά.</li>
+      <li>Google Greece blog (8.10.2025), <a href="https://blog.google/intl/el-gr/etairika-nea/anazhthsh-google-google-search-paroysiash-ths-leitoyrgias-ai-mode-sthn-ellada/" target="_blank" rel="noopener">AI Mode στην Ελλάδα</a>. Google (13.5.2026), Search campaigns for travel. Google Ads Help, commission-based bidding sunset (20.2.2025).</li>
+      <li>Google Ads Help: About Search campaigns, Keyword matching options, Negative keywords, Import conversions from Google Analytics 4, Auto-tagging. Revinate (2.2026), 2026 Hospitality Benchmark Report (Εβδομάδα 7).</li>
+      <li>Οι αριθμοί του χωνιού (10.000 συνεδρίες) και των τριών μετρήσεων (40 / 26 / 31 κρατήσεις) είναι υποθετικά παραδείγματα.</li>
+    </ul>
+    <h3>Εργαλεία</h3>
+    <ul style="font-size:14px;line-height:1.5;padding-left:18px;margin:0">
+      <li><a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a>, <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Rich Results Test</a>, <a href="https://validator.schema.org/" target="_blank" rel="noopener">Schema Markup Validator</a>, <a href="https://tagassistant.google.com/" target="_blank" rel="noopener">Google Tag Assistant</a>, <a href="https://adstransparency.google.com/" target="_blank" rel="noopener">Google Ads Transparency Center</a>, <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console</a>, <a href="https://www.google.com/business/" target="_blank" rel="noopener">Google Business Profile</a>.</li>
+    </ul>
+  </section>
+
+  <div class="nav">
+    <button class="btn outline" id="prevBtn">← Προηγούμενο</button>
+    <button class="btn navy" id="nextBtn">Επόμενο →</button>
+  </div>
+  <footer>Ευάγγελος Καλαμπόκης, Information Systems Lab, Πανεπιστήμιο Μακεδονίας. Οι πηγές κάθε αριθμού στο βήμα 7.</footer>
+</div>
+
+<script>
+(function(){
+  const KEY='mtm-week8-search';
+  let state={step:0,quiz:{},check:{},banner:{},find:{},demo:{},brand:{},mon:{},hName:''};
+  try{const s=localStorage.getItem(KEY); if(s) state=Object.assign(state,JSON.parse(s));}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  const $=id=>document.getElementById(id);
+  const f1=x=>x.toFixed(1).replace('.',',');
+  const fi=x=>Math.round(x).toLocaleString('el-GR');
+
+  const steps=[...document.querySelectorAll('section.step')];
+  const stepper=$('stepper');
+  steps.forEach((s,i)=>{const b=document.createElement('button'); b.innerHTML='<span class="n">'+(i+1)+'</span><span class="l">'+s.dataset.title+'</span>'; b.onclick=()=>go(i); stepper.appendChild(b);});
+  function go(i){state.step=i; save(); steps.forEach((s,j)=>s.classList.toggle('active',j===i)); [...stepper.children].forEach((b,j)=>b.classList.toggle('active',j===i));
+    $('prevBtn').disabled=i===0; $('nextBtn').disabled=i===steps.length-1; window.scrollTo({top:0,behavior:'smooth'});}
+  $('prevBtn').onclick=()=>go(Math.max(0,state.step-1));
+  $('nextBtn').onclick=()=>go(Math.min(steps.length-1,state.step+1));
+
+  // ---- quizzes ----
+  const quizzes=[...document.querySelectorAll('.quiz')];
+  quizzes.forEach((q,qi)=>{
+    const opts=JSON.parse(q.dataset.opts), ans=+q.dataset.ans;
+    q.innerHTML='<div class="q">'+q.dataset.q+'</div><div class="opts"></div><div class="fb"></div>';
+    const box=q.querySelector('.opts'), fb=q.querySelector('.fb');
+    opts.forEach((o,i)=>{const b=document.createElement('button'); b.textContent=o;
+      b.onclick=()=>{[...box.children].forEach(c=>c.classList.remove('ok','bad'));
+        if(i===ans){b.classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why; state.quiz[qi]=true;}
+        else{b.classList.add('bad'); fb.className='fb bad'; fb.textContent='Όχι ακριβώς. '+q.dataset.why; state.quiz[qi]=false;}
+        save(); updateDone(); finalScore();};
+      box.appendChild(b);});
+    if(state.quiz[qi]===true){box.children[ans].classList.add('ok'); fb.className='fb ok'; fb.textContent='Σωστά! '+q.dataset.why;}
+  });
+
+  // ---- checkpoints ----
+  const checks=[...document.querySelectorAll('.check')];
+  function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace(/%|€/g,''); if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s=s.replace(/\./g,'').replace(',','.'); else s=s.replace(',','.'); return parseFloat(s);}
+  checks.forEach((c,ci)=>{
+    const wrap=document.createElement('div');
+    if(c.dataset.select){
+      const opts=JSON.parse(c.dataset.select);
+      wrap.innerHTML='<div class="row"><select><option value="">— διάλεξε —</option>'+opts.map((o,i)=>'<option value="'+i+'">'+o+'</option>').join('')+'</select><button class="btn">✔ Έλεγξε</button></div><div class="result"></div><details><summary>Βοήθεια</summary><div>'+c.dataset.hint+'</div></details>';
+    }else{
+      wrap.innerHTML='<div class="row"><input inputmode="decimal" placeholder="αριθμός"><span class="unit">'+(c.dataset.unit||'')+'</span><button class="btn">✔ Έλεγξε</button></div><div class="result"></div><details><summary>Βοήθεια</summary><div>'+c.dataset.hint+'</div></details>';
+    }
+    c.appendChild(wrap);
+    const res=wrap.querySelector('.result'), btn=wrap.querySelector('button');
+    function check(){
+      let ok;
+      if(c.dataset.select){const v=wrap.querySelector('select').value; if(v==='')return; ok=c.dataset.any? +v>0 : +v===+c.dataset.answer;}
+      else{const v=parseNum(wrap.querySelector('input').value); if(isNaN(v)){res.className='result bad'; res.textContent='Γράψε έναν αριθμό.'; return;} ok=Math.abs(v-+c.dataset.answer)<=+c.dataset.tol+1e-9;}
+      res.className='result '+(ok?'ok':'bad'); res.textContent=ok?(c.dataset.any?'Καταγράφηκε.':'Σωστά! Συνέχισε.'):(c.dataset.any?'Κάν᾽ το πρώτα και ξαναέλα.':'Δεν ταιριάζει με αυτό που περιμένω. Δες τη Βοήθεια και ξαναδοκίμασε.');
+      state.check[ci]=ok; save(); updateDone(); finalScore();
+    }
+    btn.onclick=check; const inp=wrap.querySelector('input'); if(inp) inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+    if(state.check[ci]===true){res.className='result ok'; res.textContent='Ολοκληρωμένο ✓';}
+  });
+  function finalScore(){
+    const n=checks.length, ok=checks.filter((c,i)=>state.check[i]===true).length;
+    const el=$('finalScore');
+    if(ok===n){el.style.display='block'; el.innerHTML='<b>ΟΛΟΚΛΗΡΩΣΗ</b>Και τα '+n+' checkpoints. Αυτό ήταν το τρίτο και τελευταίο μέρος του κύκλου «από τον μεσάζοντα στη μέτρηση».';}
+    else if(ok>0){el.style.display='block'; el.innerHTML='<b>ΠΡΟΟΔΟΣ</b>'+ok+' από '+n+' checkpoints.';}
+  }
+
+  // ---- consent simulator ----
+  const SD={sVis:10000,sPms:40,sCr:82.5,sNc:25};
+  function sim(){
+    const v={}; for(const k in SD) v[k]=+$(k).value;
+    $('vVis').textContent=fi(v.sVis); $('vPms').textContent=v.sPms; $('vCr').textContent=f1(v.sCr)+'%'; $('vNc').textContent=v.sNc+'%';
+    const opt=v.sCr/100*(1-v.sNc/100), users=v.sVis*opt, pur=v.sPms*opt, mul=opt>0?1/opt:0;
+    const yes=opt*100, no=(1-v.sCr/100)*(1-v.sNc/100)*100, nc=v.sNc;
+    $('kOpt').textContent=f1(opt*100)+'%'; $('kUsers').textContent=fi(users); $('kUsersD').textContent='από '+fi(v.sVis)+' επισκέπτες';
+    $('kPur').textContent=pur.toFixed(1).replace('.',','); $('kPurD').textContent='από '+v.sPms+' κρατήσεις στο PMS'; $('kMul').textContent='× '+mul.toFixed(2).replace('.',',');
+    $('sBar').innerHTML='<span style="width:'+yes+'%;background:#1E7A4C"></span><span style="width:'+no+'%;background:#B23A3A"></span><span style="width:'+nc+'%;background:#B9C8FC"></span>';
+    let t;
+    if(opt>=0.75) t='<b>Μεγάλο δείγμα.</b> Οι αναλογίες του GA4 είναι αξιόπιστες και οι απόλυτοι αριθμοί θέλουν μικρή διόρθωση.';
+    else if(opt>=0.5) t='<b>Το τυπικό ευρωπαϊκό ξενοδοχείο.</b> Περίπου 4 στους 10 επισκέπτες δεν υπάρχουν στο GA4. Διάβασε κανάλια και μετατροπές ως αναλογίες, και πολλαπλασίασε τους απόλυτους αριθμούς με τον πολλαπλασιαστή πριν τους δείξεις στη διεύθυνση.';
+    else t='<b>Μικρό δείγμα.</b> Λιγότεροι από τους μισούς επισκέπτες μετριούνται. Πριν βγάλεις συμπεράσματα, έλεγξε το banner (βήμα 2): ίσως το «Αποδοχή» είναι κρυμμένο ή η άρνηση πιο εύκολη από την αποδοχή.';
+    $('sVerdict').innerHTML=t;
+  }
+  for(const k in SD) $(k).addEventListener('input',sim);
+  $('sReset').onclick=()=>{for(const k in SD) $(k).value=SD[k]; sim();};
+  for(const k in SD) $(k).value=SD[k]; sim();
+
+  // ---- banner checklist ----
+  const BAN=[['Ρωτά πριν ανάψει οποιοδήποτε cookie εκτός των απολύτως αναγκαίων (δοκίμασε: άνοιξε το site ανώνυμα, πριν πατήσεις κάτι, δες τα cookies στα εργαλεία του browser)',true],
+    ['«Αποδοχή όλων» και «Απόρριψη όλων» στο πρώτο επίπεδο, ίδιο μέγεθος και ίδιο χρώμα',true],
+    ['Επιλογή ανά σκοπό: ανάλυση, διαφήμιση, εξατομίκευση',true],
+    ['Καμία προεπιλεγμένη επιλογή στα κουτάκια των σκοπών',true],
+    ['Στη γλώσσα της σελίδας: ελληνικά στο ελληνικό site, αγγλικά στο αγγλικό',true],
+    ['Σύνδεσμος για αλλαγή γνώμης σε κάθε σελίδα (συνήθως στο υποσέλιδο)',true],
+    ['Πολιτική cookies με λίστα των cookies, σκοπό και διάρκεια',true],
+    ['Δεν υπάρχει cookie wall: η κράτηση γίνεται και χωρίς συγκατάθεση για ανάλυση',true],
+    ['Η συγκατάθεση για το newsletter είναι ξεχωριστό κουτάκι στη φόρμα, όχι μέσα στο banner',true]];
+  const bc=$('bannerCk');
+  BAN.forEach(([t],i)=>{const l=document.createElement('label'); l.innerHTML='<input type="checkbox"><span>'+t+'</span>'; const cb=l.querySelector('input'); cb.checked=!!state.banner[i]; cb.onchange=()=>{state.banner[i]=cb.checked; save(); bannerV();}; bc.appendChild(l);});
+  function bannerV(){const n=BAN.length, ok=BAN.filter((_,i)=>state.banner[i]).length; let t;
+    if(ok===n) t='<b>'+ok+'/'+n+'.</b> Ένα banner που κάνει τη δουλειά του. Τώρα το ερώτημα είναι τι ποσοστό λέει «ναι» (βήμα 1).';
+    else if(ok>=6) t='<b>'+ok+'/'+n+'.</b> Κοντά. Τα σημεία που λείπουν είναι συνήθως αυτά που κοιτούν οι αρχές πρώτα: ισότιμη άρνηση και προεπιλογές.';
+    else t='<b>'+ok+'/'+n+'.</b> Αυτό το banner είτε δεν ρωτά πραγματικά, είτε σπρώχνει προς το «ναι». Οι αριθμοί του GA4 εδώ δεν είναι μόνο δείγμα, είναι και νομικό ρίσκο.';
+    $('bannerV').innerHTML=t;}
+  bannerV();
+
+  // ---- funnel reader ----
+  const FL=['Συνεδρίες','Είδαν δωμάτιο','Ψάξαν διαθεσιμότητα','Έφτασαν στην πληρωμή','Έκλεισαν'];
+  function funnel(){
+    const v=[0,1,2,3,4].map(i=>parseNum($('f'+i).value)||0);
+    let rows='', worst=-1, wi=-1;
+    for(let i=1;i<5;i++){const d=v[i-1]>0?(1-v[i]/v[i-1])*100:0; if(d>worst){worst=d; wi=i;} rows+='<tr><td>'+FL[i-1]+' → '+FL[i]+'</td><td class="r">'+fi(v[i-1])+' → '+fi(v[i])+'</td><td class="r" data-i="'+i+'">−'+f1(d)+'%</td></tr>';}
+    const total=v[0]>0?v[4]/v[0]*100:0;
+    $('funOut').innerHTML='<table>'+rows+'<tr><td><b>Συνολική μετατροπή</b></td><td></td><td class="r"><b>'+total.toFixed(2).replace('.',',')+'%</b></td></tr></table><p style="margin:8px 0 0;font-size:14px">Μεγαλύτερη ποσοστιαία απώλεια: <b>'+FL[wi-1]+' → '+FL[wi]+'</b> (−'+f1(worst)+'%). Εκεί δουλεύεις πρώτα. Μετά κοίτα το ίδιο βήμα ανά συσκευή.</p>';
+    [...$('funOut').querySelectorAll('td[data-i]')].forEach(td=>{if(+td.dataset.i===wi){td.style.color='var(--red)'; td.style.fontWeight='bold';}});
+  }
+  [0,1,2,3,4].forEach(i=>$('f'+i).addEventListener('input',funnel)); funnel();
+
+  // ---- demo form ----
+  const DF=['dStep','dDev','dWhat'];
+  DF.forEach(id=>{if(state.demo[id]!==undefined) $(id).value=state.demo[id]; $(id).addEventListener('input',()=>{state.demo[id]=$(id).value; save();});});
+  $('dCopy').onclick=async()=>{const L=['ΧΩΝΙ ΣΤΟ EXPLORE – Εβδομάδα 8','Μεγαλύτερη εγκατάλειψη: '+$('dStep').value,'Κινητό έναντι desktop: '+$('dDev').value,'Τι θα άλλαζα πρώτα: '+$('dWhat').value];
+    try{await navigator.clipboard.writeText(L.join('\n')); $('dCopy').textContent='Αντιγράφηκε ✓';}catch(e){$('dCopy').textContent='Επίλεξε και Ctrl+C';} setTimeout(()=>$('dCopy').textContent='Αντιγραφή ευρημάτων',2000);};
+  $('dClear').onclick=()=>{DF.forEach(id=>$(id).value=''); state.demo={}; save();};
+
+  // ---- findability check ----
+  const FIND=[['Το ξενοδοχείο εμφανίζεται με καρτέλα Google Business Profile όταν γράφεις το όνομά του, και η καρτέλα είναι διεκδικημένη (όχι «Διεκδικήστε αυτή την επιχείρηση»)','Google'],
+    ['Οι κριτικές στην καρτέλα έχουν απάντηση από το ξενοδοχείο (δες τις 5 πιο πρόσφατες)','Google'],
+    ['Στην καρτέλα με τις τιμές (Google Hotels) εμφανίζεται ο «Επίσημος ιστότοπος»','Google'],
+    ['Το site ανοίγει με https και χωρίς προειδοποίηση ασφαλείας','browser'],
+    ['PageSpeed Insights, κινητό: LCP ≤ 2,5 s (ή τουλάχιστον «πράσινο» στο Core Web Vitals assessment)','pagespeed.web.dev'],
+    ['Η σελίδα έχει &lt;title&gt; με το όνομα και την πόλη, και meta description (view-source)','view-source'],
+    ['Υπάρχουν δομημένα δεδομένα τύπου Hotel ή LodgingBusiness χωρίς σφάλματα','Rich Results Test'],
+    ['Υπάρχουν /robots.txt και /sitemap.xml, και το robots δεν μπλοκάρει τις σελίδες δωματίων','browser'],
+    ['Όνομα, διεύθυνση και τηλέφωνο είναι ίδια στο site, στην καρτέλα Google και στη Booking','σύγκριση'],
+    ['Πάνω από τον επίσημο ιστότοπο στην αναζήτηση του ονόματος δεν υπάρχει χορηγούμενη θέση OTA, ή υπάρχει και δική του διαφήμιση brand','Google, ανώνυμα']];
+  const fc=$('findCk');
+  FIND.forEach(([t,tool],i)=>{const l=document.createElement('label'); l.innerHTML='<input type="checkbox"><span>'+(i+1)+'. '+t+' <span style="color:var(--gray);font-size:13px">('+tool+')</span></span>'; const cb=l.querySelector('input'); cb.checked=!!state.find[i]; cb.onchange=()=>{state.find[i]=cb.checked; save(); findV();}; fc.appendChild(l);});
+  if(state.hName) $('hName').value=state.hName; $('hName').addEventListener('input',()=>{state.hName=$('hName').value; save();});
+  function findV(){const ok=FIND.filter((_,i)=>state.find[i]).length; let t;
+    if(ok>=9) t='<b>'+ok+'/10.</b> Το ξενοδοχείο είναι οντότητα που η Google ξέρει. Ό,τι χάνει, το χάνει στην τιμή ή στο booking engine, όχι στην εύρεση.';
+    else if(ok>=7) t='<b>'+ok+'/10.</b> Καλή βάση. Τα σημεία που λείπουν είναι συνήθως τεχνικά (δομημένα δεδομένα, ταχύτητα) και φτιάχνονται σε μία εβδομάδα από τον κατασκευαστή του site.';
+    else if(ok>=4) t='<b>'+ok+'/10.</b> Το τυπικό μικρό ξενοδοχείο: έχει site και καρτέλα, δεν έχει δουλέψει το «να σε καταλαβαίνει η Google». Κάθε σημείο που λείπει είναι κλικ που παίρνει η OTA.';
+    else t='<b>'+ok+'/10.</b> Το ξενοδοχείο υπάρχει στο Google μόνο μέσω των OTAs. Πριν από κάθε διαφήμιση, πρώτα η καρτέλα και το site.';
+    $('findV').innerHTML=t;}
+  findV();
+  $('fCopy').onclick=async()=>{const L=['ΕΛΕΓΧΟΣ ΕΥΡΕΣΗΣ – '+($('hName').value||'(ξενοδοχείο)')].concat(FIND.map(([t],i)=>(state.find[i]?'[x] ':'[ ] ')+(i+1)+'. '+t.replace(/&lt;/g,'<').replace(/&gt;/g,'>')));
+    try{await navigator.clipboard.writeText(L.join('\n')); $('fCopy').textContent='Αντιγράφηκε ✓';}catch(e){$('fCopy').textContent='Επίλεξε και Ctrl+C';} setTimeout(()=>$('fCopy').textContent='Αντιγραφή ελέγχου',2000);};
+
+  // ---- brand campaign builder ----
+  const BF=['bName','bCity','bH1','bH2'];
+  function brand(){
+    const n=$('bName').value.trim(), c=$('bCity').value.trim(), out=$('bOut');
+    if(!n){out.innerHTML='<span style="color:var(--gray)">Γράψε το όνομα του ξενοδοχείου.</span>'; return '';}
+    const base=[n, n+' hotel', 'hotel '+n, n+' ξενοδοχείο', 'ξενοδοχείο '+n].concat(c?[n+' '+c, n+' hotel '+c, 'ξενοδοχείο '+n+' '+c]:[]);
+    const exact=base.map(k=>'['+k.toLowerCase()+']'), phrase=base.slice(0,3).map(k=>'"'+k.toLowerCase()+'"');
+    const neg=['jobs','θέσεις εργασίας','careers','booking.com','expedia','tripadvisor','κριτικές','reviews','φωτογραφίες'];
+    const h=[$('bH1').value,$('bH2').value].map((t,i)=>{const L=[...t].length; return t?('Τίτλος '+(i+1)+': '+L+'/30 χαρακτήρες'+(L>30?' <b style="color:var(--red)">πολύ μεγάλος</b>':' <b style="color:var(--green)">εντάξει</b>')):''}).filter(Boolean);
+    out.innerHTML='<b>Λέξεις-κλειδιά, exact match</b><div class="url" style="margin:6px 0 10px">'+exact.join('<br>')+'</div><b>Phrase match, για παραλλαγές που δεν σκέφτηκες</b><div class="url" style="margin:6px 0 10px">'+phrase.join('<br>')+'</div><b>Αρνητικές λέξεις</b><div class="url" style="margin:6px 0 10px">'+neg.join(', ')+'</div>'+(h.length?'<div style="font-size:14px">'+h.join('<br>')+'</div>':'')+'<p style="margin:8px 0 0;font-size:13px;color:var(--gray)">Οι αρνητικές «booking.com», «expedia», «tripadvisor» κρατούν έξω όσους ψάχνουν ρητά την OTA: δεν θα κλείσουν μαζί σου και το κλικ πληρώνεται. Οι «κριτικές» και «φωτογραφίες» είναι ερευνητικά κλικ χαμηλής μετατροπής, κρίνε τα από τα δικά σου δεδομένα.</p>';
+    return ['EXACT',...exact,'','PHRASE',...phrase,'','NEGATIVE',...neg].join('\n');
+  }
+  BF.forEach(id=>{if(state.brand[id]!==undefined) $(id).value=state.brand[id]; $(id).addEventListener('input',()=>{state.brand[id]=$(id).value; save(); brand();});});
+  brand();
+  $('bCopy').onclick=async()=>{const t=brand(); if(!t) return; try{await navigator.clipboard.writeText(t); $('bCopy').textContent='Αντιγράφηκε ✓';}catch(e){$('bCopy').textContent='Επίλεξε και Ctrl+C';} setTimeout(()=>$('bCopy').textContent='Αντιγραφή λίστας',2000);};
+
+  // monday checklist
+  [...document.querySelectorAll('.mon')].forEach((c,i)=>{c.checked=!!state.mon[i]; c.onchange=()=>{state.mon[i]=c.checked; save();};});
+
+  function updateDone(){
+    steps.forEach((s,i)=>{
+      const qs=[...s.querySelectorAll('.quiz')].map(q=>quizzes.indexOf(q));
+      const cs=[...s.querySelectorAll('.check')].map(c=>checks.indexOf(c));
+      const all=qs.every(i=>state.quiz[i]===true)&&cs.every(i=>state.check[i]===true)&&(qs.length+cs.length>0);
+      stepper.children[i].classList.toggle('done',all);
+    });
+  }
+  updateDone(); finalScore(); go(Math.min(state.step||0,steps.length-1));
+})();
+</script>
+</body>
+</html>
