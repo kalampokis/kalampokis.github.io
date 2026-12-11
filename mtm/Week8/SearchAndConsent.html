@@ -150,6 +150,7 @@
   <section class="step" data-title="Τι λείπει">
     <h2>1. Τι λείπει από τους αριθμούς</h2>
     <p>Το GA4 μετρά όσους είπαν «ναι» στο banner. Στη Νότια Ευρώπη, από όσους απαντούν, λένε «ναι» το 82,5%, αλλά περίπου ένας στους τέσσερις δεν απαντά καθόλου. Μετρημένο σε όλους τους επισκέπτες, το «ναι» πέφτει στο 56–68% (Didomi, benchmark 2026, δεδομένα 2025). Ό,τι βλέπεις στις αναφορές είναι αυτό το κομμάτι. Παίξε με τα ποσοστά και δες τι μένει.</p>
+    <figure class="fig"><img class="shot" src="img/cookie.png" alt="Σχήμα: ο browser του επισκέπτη και το site του ξενοδοχείου ανταλλάσσουν το cookie _ga, first-party και third-party cookies, και τι γίνεται χωρίς cookie"><figcaption>Τι είναι το cookie: ένα μικρό αρχείο κειμένου που το site δίνει στον browser και ο browser το στέλνει πίσω σε κάθε επόμενη σελίδα. Το _ga του GA4 είναι ένα τυχαίο αναγνωριστικό που ζει 2 χρόνια. Χωρίς αυτό, οι πέντε σελίδες και η κράτηση της Μαρίας μοιάζουν με έξι άγνωστους.</figcaption></figure>
     <div class="sim">
       <div>
         <h4>Υποθέσεις</h4>
@@ -189,6 +190,7 @@
     <figure class="fig"><img class="shot" src="img/shot_banner.jpg" alt="Το κάτω μέρος της σελίδας του NYX Hotel Thessaloniki: φόρμα αναζήτησης, widget «Compare prices, Member rate from €151», και banner cookies με Decline και Allow cookies στα αγγλικά"><figcaption>Το site του NYX Thessaloniki, 11.12.2026: το banner έχει «Decline» δίπλα στο «Allow cookies», αλλά στα αγγλικά μέσα στην ελληνική σελίδα, χωρίς επιλογή ανά σκοπό. Πάνω του, «Member rate from €151», όταν η Booking έδειχνε 116 €.</figcaption></figure>
     <div class="checklist" id="bannerCk"></div>
     <div class="verdict" id="bannerV" style="background:var(--pale)"></div>
+    <div class="box note"><b>ΕΞΙ ΕΡΩΤΗΣΕΙΣ ΓΙΑ ΤΟΝ ΚΑΤΑΣΚΕΥΑΣΤΗ ΤΟΥ SITE</b>1. Σε ποιο consent mode είμαστε, basic ή advanced, και με ποια πλατφόρμα banner; 2. Τι ανάβει πριν πατήσει κάτι ο επισκέπτης; Δείξε μου τα cookies σε ανώνυμο παράθυρο. 3. Πού καταγράφονται οι συγκαταθέσεις; 4. Το ίδιο banner και το ίδιο tag υπάρχουν και στο booking engine; 5. Ποιο είναι το ποσοστό συγκατάθεσης ανά αγορά, σε αριθμό; 6. Αν αλλάξει ο νόμος το 2027, τι αλλάζει σε εμάς; (Σωστή απάντηση: τίποτα μέχρι να ψηφιστεί.) Ο υπεύθυνος μάρκετινγκ δεν γράφει κώδικα, κάνει τις σωστές ερωτήσεις.</div>
     <h3>Τι αλλάζει στην ΕΕ, και τι όχι ακόμη</h3>
     <div class="tl">
       <div><b>19.11.2025</b>Η Επιτροπή προτείνει το Digital Omnibus (COM(2025) 837): οι κανόνες για τα cookies στον GDPR, εξαιρέσεις για συγκεντρωτική μέτρηση κοινού και ασφάλεια, άρνηση με ένα κλικ, 6 μήνες πριν ξαναρωτήσεις, δεσμευτικά σήματα από τον browser.</div>
@@ -223,6 +225,7 @@
       <div class="q">Στο υποθετικό χωνί, ποιο βήμα χάνει το μεγαλύτερο ποσοστό;</div>
     </div>
     <h3>Χτίσε το πραγματικό στον demo λογαριασμό</h3>
+    <figure class="fig"><img class="shot" src="img/funnel_result.png" alt="Σχηματικό αποτέλεσμα funnel exploration: τέσσερις μπάρες με ποσοστά ολοκλήρωσης και εγκατάλειψης, και πίνακας ανά συσκευή"><figcaption>Πώς μοιάζει το αποτέλεσμα (σχηματικά, με υποθετικούς αριθμούς): για κάθε βήμα χρήστες, ολοκλήρωση και εγκατάλειψη, και από κάτω η ανάλυση ανά συσκευή. Εδώ το κινητό ολοκληρώνει 2,3% έναντι 6,5% στο desktop.</figcaption></figure>
     <ol class="todo">
       <li>Άνοιξε τον <a href="https://support.google.com/analytics/answer/6367342" target="_blank" rel="noopener">demo λογαριασμό</a> (Google Merchandise Store) και πήγαινε <b>Explore › Funnel exploration</b>. Περίοδος: τελευταίες 28 μέρες.</li>
       <li>Steps: 1 <code>view_item</code>, 2 <code>add_to_cart</code>, 3 <code>begin_checkout</code>, 4 <code>purchase</code>. Κλειστό χωνί (closed funnel). Πάτα Apply.</li>
@@ -333,6 +336,23 @@
       <label><input type="checkbox" class="mon"><span><b>Κάθε χρόνο</b>: το σχέδιο μέτρησης από την αρχή, τα συμβόλαια booking engine και channel manager, ο προϋπολογισμός ανά κανάλι με το κόστος ανά κράτηση της χρονιάς που πέρασε.</span></label>
     </div>
     <div class="box note" id="finalScore" style="display:none"></div>
+    <h3>Λεξικό της εβδομάδας</h3>
+    <table class="t">
+      <tr><th>Όρος</th><th>Σε μία γραμμή</th></tr>
+      <tr><td>Cookie, _ga</td><td>Αρχείο στον browser με τυχαίο αναγνωριστικό, για να αναγνωρίζεται ο ίδιος browser στον χρόνο</td></tr>
+      <tr><td>Consent rate, opt-in rate</td><td>Ναι ÷ (ναι + όχι) μόνο όσων απάντησαν, έναντι ναι ÷ όλων των επισκεπτών</td></tr>
+      <tr><td>CMP</td><td>Η πλατφόρμα του banner (consent management platform)</td></tr>
+      <tr><td>Consent Mode basic / advanced</td><td>Χωρίς συγκατάθεση: τίποτα, ή μόνο ανώνυμα pings για μοντελοποίηση</td></tr>
+      <tr><td>Μοντελοποίηση</td><td>Εκτίμηση της συμπεριφοράς όσων αρνήθηκαν, από όσους δέχτηκαν, μόνο με αρκετό όγκο</td></tr>
+      <tr><td>Closed funnel, breakdown, segment</td><td>Χωνί όπου μετρούν μόνο όσοι ξεκίνησαν από το βήμα 1, ανάλυση ανά διάσταση, υποσύνολο χρηστών</td></tr>
+      <tr><td>Crawl, index, rank</td><td>Εύρεση, ευρετήριο, κατάταξη: τα τρία βήματα της αναζήτησης</td></tr>
+      <tr><td>Canonical, noindex</td><td>Η επίσημη διεύθυνση μιας σελίδας, και η εντολή «μη με καταχωρείς»</td></tr>
+      <tr><td>Δομημένα δεδομένα, JSON-LD</td><td>Ετικέτες στον κώδικα που λένε στη Google «αυτό είναι ξενοδοχείο, εδώ, με 4 αστέρια»</td></tr>
+      <tr><td>Core Web Vitals</td><td>LCP, INP, CLS: ταχύτητα, απόκριση, σταθερότητα της σελίδας</td></tr>
+      <tr><td>Search Console</td><td>Το εργαλείο της Google για το «πριν το κλικ»: ερωτήματα, εμφανίσεις, θέση</td></tr>
+      <tr><td>Impression share</td><td>Σε πόσες από τις αναζητήσεις που σε αφορούσαν εμφανίστηκε η διαφήμισή σου</td></tr>
+      <tr><td>Exact / phrase match</td><td>Η διαφήμιση βγαίνει μόνο στη λέξη σου, ή και σε φράσεις που την περιέχουν</td></tr>
+    </table>
     <h3>Πηγές</h3>
     <ul style="font-size:14px;line-height:1.5;padding-left:18px;margin:0 0 6px">
       <li>Didomi (Φεβρουάριος 2026), <a href="https://www.didomi.io/blog/benchmark-average-consent-rate-europe" target="_blank" rel="noopener">State of Data Privacy benchmark 2026</a>: consent rate ανά περιοχή (Νότια Ευρώπη 82,5%, Δυτική 75,1%, Βρετανικά Νησιά 87,3%), opt-in 55,7–67,6%, no-choice 24–33% ανά κλάδο. Πάροχος CMP, δεδομένα 2025 από 30.000+ sites.</li>
