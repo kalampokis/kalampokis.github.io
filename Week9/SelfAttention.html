@@ -136,25 +136,27 @@ const setup = t => `<div class="rv"><b>Set up:</b> ${t}</div>`;
    When the deck changes, update the numbers here only. */
 const SL = {
   roles:    ['Three roles', 7],
-  step1:    ['Step 1 · Linear', 10],
-  sizes:    ['Step 1 · The sizes of Q, K and V', 11],
-  step3:    ['Step 3 · Scale', 14],
-  whyscale: ['Step 3 · Why scale?', 15],
-  step5:    ['Step 5 · MatMul', 17],
-  formula:  ['Scaled dot-product attention', 18],
-  heads:    ['Multi-head attention', 19],
-  concat:   ['Concat and Linear', 20],
-  zoom:     ['Zoom out', 21],
-  addnorm:  ['Add &amp; Norm', 25],
-  charge:   ['Back to charge', 29],
-  whymask:  ['Why a mask', 33],
-  masksits: ['Where the mask sits', 34],
-  twomasks: ['One step, two masks', 35],
+  step1:    ['Step 1 · Linear', 11],
+  sizes:    ['Step 1 · The sizes of Q, K and V', 12],
+  step3:    ['Step 3 · Scale', 15],
+  whyscale: ['Step 3 · Why scale?', 46],
+  step5:    ['Step 5 · MatMul', 18],
+  formula:  ['Scaled dot-product attention', 19],
+  heads:    ['Multi-head attention', 20],
+  headsn:   ['Multi-head attention: in numbers', 21],
+  concat:   ['Concat and Linear', 22],
+  concats:  ['Concat and Linear: the sizes', 23],
+  zoom:     ['Zoom out', 24],
+  addnorm:  ['Add &amp; Norm', 27],
+  charge:   ['Back to charge', 30],
+  whymask:  ['Why a mask', 34],
+  masksits: ['Where the mask sits', 35],
   patterns: ['Two patterns', 36],
   families: ['The families of Week 8', 37],
   gpt:      ['Decoder-only models: GPT', 38],
-  vector:   ['From a vector to the next token', 42],
-  loop:     ['The autoregressive loop', 43],
+  vector:   ['From a vector to the next token', 40],
+  loop:     ['The autoregressive loop', 41],
+  twomasks: ['One step, two masks', 48],
 };
 const ref = k => `<i>${SL[k][0]}</i>, slide ${SL[k][1]}`;     // inside brackets
 const refp = k => `<i>${SL[k][0]}</i> (slide ${SL[k][1]})`;   // in a sentence
@@ -235,7 +237,7 @@ function s2() {
 
 /* ---------- step 3: heads ---------- */
 function s3() {
-  let h = `<div class="box"><p class="task">${head('heads', 'concat', 'zoom')} · Go through the heads and the layers of GPT-2 and see how differently they look at the same sentence.</p>
+  let h = `<div class="box"><p class="task">${head('heads', 'headsn', 'concat', 'concats', 'zoom')} · Go through the heads and the layers of GPT-2 and see how differently they look at the same sentence.</p>
   ${linkBtn(EXPLAINER, 'Open the Transformer Explainer ↗')}
   ${setup(`keep ${w("The phone won't charge")}. Open the attention matrix and use the arrows of <b>Head N of 12</b> and <b>Transformer Block N</b>.`)}`;
   const c = chain([
@@ -267,7 +269,7 @@ function s3() {
 
 /* ---------- step 4: the causal mask ---------- */
 function s4() {
-  let h = `<div class="box"><p class="task">${head('whymask', 'masksits', 'twomasks', 'patterns')} · See the causal mask at work in a decoder, and what it means for the word charge of Part I.</p>
+  let h = `<div class="box"><p class="task">${head('whymask', 'masksits', 'patterns', 'twomasks')} · See the causal mask at work in a decoder, and what it means for the word charge of Part I.</p>
   ${linkBtn(EXPLAINER, 'Open the Transformer Explainer ↗')}
   ${setup(`type ${w('Battery dies fast')} and press Enter. Transformer Block 1, Head 1 of 12, attention matrix open. The rows are ${w('Battery')}, ${w('dies')} and ${w('fast')}.`)}`;
   const c = chain([
