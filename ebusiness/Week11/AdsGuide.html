@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R7KW3PRQVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R7KW3PRQVZ');
+</script>
+<title>Διαφήμιση και απόκτηση πελατών | Ηλεκτρονικό Επιχειρείν</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Διαδραστικός οδηγός για τη διαφήμιση ενός ηλεκτρονικού καταστήματος: κόστος ανά παραγγελία, ROAS και νεκρό σημείο, η δημοπρασία του Google Ads, δικά σου, πληρωμένα και κερδισμένα κανάλια, μοντέλα απόδοσης, ετικέτες UTM και υπολογιστής διαφήμισης. Ηλεκτρονικό Επιχειρείν, Πανεπιστήμιο Μακεδονίας.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2F6B;--navy2:#26314F;--muted:#5A6385;--tint:#EEF1FE;--ice:#B9C8FC;--green:#1e7a4c;--greenbg:#E6F4EC;--red:#b3261e;--redbg:#FBEAEA;--hl:#ffe27a;--line:#C9D0EE;--bg:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:Arial,Helvetica,sans-serif}
+a{color:var(--green)}a:hover{color:#15513d}
+.wrap{min-height:100vh;padding:40px 32px 64px}
+.col{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+h1{margin:8px 0 0;font-family:Georgia,serif;font-weight:700;font-size:40px;line-height:1.1}
+.stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.stepper button{text-align:left;font:inherit;border:0;border-radius:8px;padding:9px 12px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.stepper .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px}
+.stepper .l{font-size:13px;line-height:1.25}
+.task{margin:0;font-size:20px;line-height:1.4;max-width:800px}
+.sub{font-size:16px;line-height:1.5;max-width:800px;margin:0}
+.lab{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+.box{display:flex;flex-direction:column;gap:14px}
+.sep{border-top:2px solid var(--navy);padding-top:20px}
+input.num{font-family:'JetBrains Mono',monospace;font-size:18px;width:96px;padding:8px 10px;border:2px solid var(--navy);border-radius:8px;background:var(--tint);color:var(--navy)}
+select{font:inherit;font-size:15px;padding:8px 10px;border:2px solid var(--navy);border-radius:8px;background:var(--tint);color:var(--navy);max-width:100%}
+input[type=range]{width:100%;accent-color:var(--navy)}
+.status{min-height:22px;font-size:15px;font-weight:500;line-height:1.45}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.row{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:#fff;flex-wrap:wrap}
+.mono{font-family:'JetBrains Mono',monospace}
+.small{font-size:13px;color:var(--muted);line-height:1.45}
+.btn{font:inherit;font-size:15px;padding:10px 18px;border:2px solid var(--navy);border-radius:8px;background:transparent;cursor:pointer;color:var(--navy)}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy);font-size:16px;padding:12px 22px}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.hint{font-size:16px;background:var(--tint);border:1px dashed var(--navy);border-radius:8px;padding:9px 14px;line-height:1.45}
+.opt{text-align:left;font:inherit;font-size:17px;line-height:1.4;padding:13px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;width:100%}
+.opt.right{background:var(--greenbg);border-color:var(--green)}.opt.wrong{background:var(--redbg);border-color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fff;min-width:0}
+.card.pass{background:var(--greenbg);border-color:var(--green)}.card.fail{background:var(--redbg);border-color:var(--red)}
+.card.case{background:var(--tint);border-color:var(--tint)}
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
+th{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:500}
+td.r,th.r{text-align:right}
+table.kv td{padding:4px 6px;border-bottom:0;font-size:14px;vertical-align:top}
+.stat{display:flex;gap:28px;flex-wrap:wrap}
+.stat div{font-size:13px;color:var(--muted)}
+.stat div b{display:block;font-family:Georgia,serif;font-size:32px;color:var(--navy)}
+.seg{font:inherit;font-size:14px;padding:7px 12px;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer}
+.seg.on{background:var(--navy);color:#fff}
+.bar{display:inline-block;height:12px;border-radius:3px;background:var(--navy);vertical-align:middle}
+.bar.neg{background:var(--red)}.bar.pos{background:var(--green)}
+.narrow{display:none}.nw{white-space:nowrap}
+@media(max-width:640px){.wide{display:none}.narrow{display:block}table.ord td,table.ord th{padding:7px 5px}table.ord input.num{width:72px;padding:8px 6px}}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px}
+.pill.yes{background:var(--greenbg);color:var(--green)}.pill.no{background:var(--redbg);color:var(--red)}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:16px;line-height:1.5}
+.done{font-size:18px;font-weight:700;color:var(--green)}
+svg text{font-family:Arial,Helvetica,sans-serif;fill:#1B2F6B}
+svg .mn{font-family:'JetBrains Mono',monospace}
+.pager{display:flex;align-items:center;justify-content:center;gap:6px;align-self:center;background:var(--navy);color:#fff;border-radius:999px;padding:6px 10px;margin-top:8px}
+.pager button{font:inherit;font-size:22px;line-height:1;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.pager span{font-family:'JetBrains Mono',monospace;font-size:15px;min-width:64px;text-align:center}
+.narrow{display:none}
+@media (max-width:600px){.wrap{padding:24px 16px 48px}h1{font-size:30px}.task{font-size:18px}}
+@media (max-width:860px){.narrow{display:block}}
+</style>
+<style id="site-nav-style">
+  #site-nav{font-family:Arial,Helvetica,sans-serif;font-size:14px;background:#1B2F6B;color:#fff;padding:8px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  #site-nav a{color:#fff;text-decoration:none}
+  #site-nav .sn-home{font-weight:bold} #site-nav .sn-sep{opacity:.5} #site-nav .sn-teach{color:#B9C8FC;margin-left:auto}
+  @media (max-width:700px){
+    #site-nav{font-size:13px;gap:6px 12px;padding:8px 12px}
+    #site-nav .sn-sep{display:none}
+    #site-nav .sn-back{flex-basis:100%;order:3;padding-top:2px}
+    #site-nav .sn-teach{order:2}
+    .wrap{overflow-x:hidden}
+  }
+</style>
+</head>
+<body>
+<nav id="site-nav"><a class="sn-home" href="../../index.html">Dr. Evangelos Kalampokis</a><span class="sn-sep">|</span><a class="sn-back" href="../../courses/ebusiness.html">&larr; Σελίδα μαθήματος: Ηλεκτρονικό Επιχειρείν</a><a class="sn-teach" href="../../index.html#teaching">Αρχική</a></nav>
+<div class="wrap"><div class="col">
+  <div>
+    <div class="kicker">Ηλεκτρονικό Επιχειρείν | Διαφήμιση και απόκτηση πελατών | Εβδομάδα 11</div>
+    <h1 id="title"></h1>
+  </div>
+  <div class="stepper" id="stepper"></div>
+  <div id="stage"></div>
+  <div class="pager">
+    <button id="prev" aria-label="Προηγούμενο βήμα">‹</button>
+    <span id="pos"></span>
+    <button id="next" aria-label="Επόμενο βήμα">›</button>
+  </div>
+</div></div>
+
+<script>
+const DATA = {"meta":{"features":[]}};
+
+/* ---------- helpers ---------- */
+const D = DATA;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N = n => Number(n).toLocaleString('en-US');
+const F1 = x => (+x).toFixed(1), F3 = x => (+x).toFixed(3), F4 = x => (+x).toFixed(4);
+const P1 = x => (100 * x).toFixed(1) + '%';
+const sgn = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1);
+const num = v => { const x = parseFloat(String(v === undefined ? '' : v).replace(',', '.').replace('%', '')); return isNaN(x) ? null : x; };
+const near = (v, t, tol) => num(v) !== null && Math.abs(num(v) - t) <= tol + 1e-9;
+const S = { step: 0, max: 0, done: {} };
+const mark = (shown, ok) => shown ? `<span class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'}</span>` : '';
+
+/* multiple-choice block */
+function mcq(id, q, opts, right, why) {
+  const st = S[id] || {};
+  let h = `<div class="box"><div style="font-size:16px;line-height:1.5">${q}</div>`;
+  opts.forEach((o, i) => {
+    let cls = '';
+    if (st.pick === i) cls = i === right ? 'right' : 'wrong';
+    h += `<button class="opt ${cls}" data-mcq="${id}" data-i="${i}">${o}</button>`;
+  });
+  if (st.pick !== undefined) h += `<div class="status ${st.pick === right ? 'ok' : 'bad'}">${st.pick === right ? 'Σωστά. ' + why : 'Όχι ακριβώς. Διάβασε ξανά τις άλλες επιλογές.'}</div>`;
+  return h + '</div>';
+}
+const mcqOk = (id, right) => !!(S[id] && S[id].pick === right);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mcq]');
+  if (b) { S[b.dataset.mcq] = { pick: +b.dataset.i }; render(); return; }
+  const h = e.target.closest('[data-hint]');
+  if (h) { S[h.dataset.hint] = !S[h.dataset.hint]; render(); }
+});
+const hint = (id, text) => `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" data-hint="${id}">${S[id] ? 'Απόκρυψη υπόδειξης' : 'Υπόδειξη'}</button>${S[id] ? `<span class="hint">${text}</span>` : ''}</div>`;
+const nextBtn = () => S.step + 1 < STEPS.length ? `<div><button class="btn primary" onclick="go(S.step + 1)">Επόμενο βήμα →</button></div>` : '';
+const sel = (key, options, ph = 'επίλεξε…') => `<select data-sel="${key}"><option value="">${ph}</option>${options.map(o => `<option ${S[key] === String(o) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+const inp = (key, ph = '') => `<input class="num" data-in="${key}" inputmode="decimal" autocomplete="off" placeholder="${ph}" value="${esc(S[key] === undefined ? '' : S[key])}">`;
+function wireInputs() {
+  $$('[data-in]').forEach(el => el.addEventListener('input', () => { S[el.dataset.in] = el.value; }));
+  $$('[data-sel]').forEach(el => el.addEventListener('change', () => { S[el.dataset.sel] = el.value; if (el.dataset.rerender !== undefined) render(); }));
+}
+const FEATS = D.meta.features;
+const val = (p, k) => k.startsWith('Capital') ? '$' + N(p[k]) : p[k];
+const kv = (p, keys = FEATS) => `<table class="kv">${keys.map(k => `<tr><td class="small" style="white-space:nowrap">${k}</td><td>${esc(val(p, k))}</td></tr>`).join('')}</table>`;
+
+const E2 = v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
+const G1 = v => String(Math.round(v * 10) / 10).replace('.', ',');
+const TH = v => Math.round(v).toLocaleString('el-GR');
+const X = { P: 29.90, vat: 0.24, margin: 7.91, cpc: 0.30, cr: 2, spend: 300 };
+X.net = X.P / (1 + X.vat); X.clicks = X.spend / X.cpc; X.orders = X.clicks * X.cr / 100; X.cpa = X.spend / X.orders;
+X.roas = X.orders * X.net / X.spend; X.be = X.net / X.margin; X.maxCpc = X.margin * X.cr / 100;
+const note = t => `<div class="small">${t}</div>`;
+const sgnE = v => isFinite(v) ? (v < 0 ? '−' : '') + E2(Math.abs(v)) + ' €' : 'δεν ορίζεται';
+
+/* ---------- βήμα 1: CPA, ROAS, νεκρό σημείο ---------- */
+function s1() {
+  const okR = near(S.r1, X.roas, 0.015), okB = near(S.b1, X.be, 0.015), okC = near(S.c1v, X.maxCpc, 0.006);
+  let h = `<div class="box"><p class="task">Την προηγούμενη εβδομάδα υπολόγισες το περιθώριο μιας παραγγελίας. Τώρα τρέχεις την πρώτη σου καμπάνια και πρέπει να κρίνεις αν αξίζει.</p>
+  <div class="card case"><div class="lab">Η καμπάνια του μήνα</div><table class="kv">
+    <tr><td>Δαπάνη διαφήμισης</td><td class="r mono">${TH(X.spend)} €</td></tr>
+    <tr><td>Κλικ, με ${E2(X.cpc)} € το καθένα</td><td class="r mono">${TH(X.clicks)}</td></tr>
+    <tr><td>Παραγγελίες, με conversion rate ${X.cr}%</td><td class="r mono">${TH(X.orders)}</td></tr>
+    <tr><td>Κόστος ανά παραγγελία (CPA)</td><td class="r mono">${E2(X.cpa)} €</td></tr>
+    <tr><td>Καθαρά έσοδα ανά παραγγελία, χωρίς ΦΠΑ</td><td class="r mono">${E2(X.net)} €</td></tr>
+    <tr><td>Περιθώριο ανά παραγγελία, πριν από τη διαφήμιση</td><td class="r mono">${E2(X.margin)} €</td></tr></table>
+    ${note('Υποθετικές τιμές, ίδιες με το παράδειγμα του dropshipping: τιμή πώλησης 29,90 € με ΦΠΑ, ευρωπαίος προμηθευτής.')}</div>
+  <div class="q">ROAS, δηλαδή καθαρά έσοδα ανά ευρώ διαφήμισης: ${inp('r1')} ${mark(S.k1, okR)}</div>
+  <div class="q">ROAS στο νεκρό σημείο, εκεί όπου η διαφήμιση τρώει ακριβώς το περιθώριο: ${inp('b1')} ${mark(S.k1, okB)} <button class="btn" id="k1">Έλεγχος</button></div>`;
+  if (S.k1 && !S.ok1) h += `<div class="status bad">Όχι ακόμη. ROAS = έσοδα ÷ δαπάνη, εδώ ${TH(X.orders)} παραγγελίες επί ${E2(X.net)} € διά ${TH(X.spend)} €. Στο νεκρό σημείο το κόστος ανά παραγγελία ισούται με το περιθώριο, άρα ROAS = καθαρά έσοδα ÷ περιθώριο.</div>`;
+  h += hint('h1', `${E2(X.net)} ÷ ${E2(X.cpa)} για το ROAS. ${E2(X.net)} ÷ ${E2(X.margin)} για το νεκρό σημείο. Δύο δεκαδικά.`);
+  if (S.ok1) {
+    h += `<div class="box sep"><div class="status ok">ROAS ${E2(X.roas)}, με νεκρό σημείο ${E2(X.be)}. Κάθε ευρώ διαφήμισης φέρνει ${E2(X.roas)} € έσοδα, αλλά χρειάζεσαι ${E2(X.be)} € για να μη χάνεις.</div>
+    <div class="q">Με conversion rate ${X.cr}%, το μέγιστο κόστος ανά κλικ που αντέχεις είναι ${inp('c1v')} € ${mark(S.k1b, okC)} <button class="btn" id="k1b">Έλεγχος</button></div>`;
+    if (S.k1b && !S.ok1b) h += `<div class="status bad">Όχι ακόμη. Στο νεκρό σημείο το κόστος ανά παραγγελία είναι ${E2(X.margin)} €. Από 100 κλικ γίνονται ${X.cr} παραγγελίες, άρα κάθε κλικ αντέχει περιθώριο επί conversion rate.</div>`;
+    if (S.ok1b) h += `${mcq('q1', `Εξήγησέ το: ένας φίλος σου λέει «ROAS ${E2(X.roas)}, άρα βγάζω ${E2(X.roas)} € για κάθε ευρώ που ξοδεύω, κερδίζω». Πού κάνει λάθος;`, [
+      'Το ROAS μετρά έσοδα, όχι κέρδος. Από τα έσοδα πρέπει πρώτα να πληρωθούν το προϊόν, τα μεταφορικά και η προμήθεια πληρωμής. Ό,τι μένει είναι το περιθώριο, και αυτό συγκρίνεται με τη διαφήμιση.',
+      'Δεν κάνει λάθος. Κάθε ROAS πάνω από 1 σημαίνει κέρδος.',
+      'Το ROAS πρέπει να υπολογίζεται με την τιμή που περιέχει ΦΠΑ, οπότε στην πραγματικότητα είναι ακόμη καλύτερο.'], 0,
+      'Ένα προϊόν με περιθώριο 50% βγάζει κέρδος από ROAS 2 και πάνω. Ένα προϊόν με περιθώριο 20% θέλει ROAS 5. Ο ίδιος αριθμός είναι επιτυχία για το ένα και ζημιά για το άλλο.')}
+    ${mcqOk('q1', 0) ? nextBtn() : ''}`;
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function s1wire() {
+  $('#k1').onclick = () => { S.k1 = true; if (near(S.r1, X.roas, 0.015) && near(S.b1, X.be, 0.015)) S.ok1 = true; render(); };
+  const b = $('#k1b'); if (b) b.onclick = () => { S.k1b = true; if (near(S.c1v, X.maxCpc, 0.006)) S.ok1b = true; render(); };
+}
+
+/* ---------- βήμα 2: η δημοπρασία ---------- */
+const RIVALS = [{ n: 'Β', bid: 0.60, q: 5 }, { n: 'Γ', bid: 0.80, q: 3 }, { n: 'Δ', bid: 0.75, q: 2 }], FLOOR = 2.0;
+function auction() {
+  const a = S.auc, v = (k, lo, hi) => { const x = num(a[k]); return x === null ? 0 : Math.min(hi, Math.max(lo, x)); };
+  const me = { n: 'Εσύ', bid: v('bid', 0, 5), q: Math.round(v('q', 1, 10)), me: true };
+  const all = [me, ...RIVALS].map(r => Object.assign({}, r, { ar: r.bid * r.q })).sort((x, y) => y.ar - x.ar || (x.me ? 1 : -1));
+  let pos = 0;
+  all.forEach((r, i) => {
+    r.shown = r.ar >= FLOOR - 1e-9;
+    if (r.shown) { r.pos = ++pos; const nx = all.slice(i + 1).find(z => z.ar >= FLOOR - 1e-9); r.pay = Math.min(r.bid, (nx ? nx.ar : FLOOR) / r.q + 0.01); }
+  });
+  return { all, me: all.find(r => r.me) };
+}
+function aucOut() {
+  const { all, me } = auction();
+  const rows = all.map(r => `<tr style="${r.me ? 'background:#FDEBD9;font-weight:700' : ''}"><td>${r.n}</td><td class="r mono">${E2(r.bid)} €</td><td class="r mono">${r.q}</td><td class="r mono">${E2(r.ar)}</td><td>${r.shown ? r.pos + 'η' : 'δεν εμφανίζεται'}</td><td class="r mono">${r.shown ? E2(r.pay) + ' €' : ''}</td></tr>`).join('');
+  return `<div class="scroll"><table><tr><th>Ποιος</th><th class="r">Προσφορά</th><th class="r">Ποιότητα</th><th class="r">Ad Rank</th><th>Θέση</th><th class="r">Πληρώνει</th></tr>${rows}</table></div>
+    <div class="q"><span class="pill ${me.shown && me.pos === 1 ? 'yes' : 'no'}">${me.shown ? 'Είσαι στην ' + me.pos + 'η θέση και πληρώνεις ' + E2(me.pay) + ' € το κλικ' : 'Η διαφήμισή σου δεν εμφανίζεται'}</span></div>`;
+}
+function s2() {
+  if (!S.auc) S.auc = { bid: '0,30', q: '5' };
+  const okA = near(S.a2, 0.34, 0.0051), okB = near(S.b2, 1.01, 0.0051);
+  let h = `<div class="box"><p class="task">Κάποιος γράφει στο Google «βάση κινητού αυτοκινήτου». Τέσσερα καταστήματα θέλουν να εμφανιστούν. Η Google δεν δίνει την πρώτη θέση σε όποιον προσφέρει τα περισσότερα.</p>
+  <div class="card case"><div class="lab">Οι κανόνες του παραδείγματος</div><div style="font-size:16px;line-height:1.55"><b>Ad Rank = προσφορά × ποιότητα.</b> Η ποιότητα είναι βαθμός από 1 έως 10 για το πόσο σχετικές είναι η διαφήμιση και η σελίδα προορισμού. Για να εμφανιστείς χρειάζεσαι Ad Rank τουλάχιστον ${E2(FLOOR)}. Πληρώνεις όσο χρειάζεται για να ξεπεράσεις τον επόμενο: Ad Rank του επόμενου ÷ δική σου ποιότητα, συν 0,01 €.</div>
+    ${note('Απλοποίηση. Στην πραγματικότητα η Google λαμβάνει υπόψη και τον ανταγωνισμό, το πλαίσιο της αναζήτησης και τα πρόσθετα στοιχεία της διαφήμισης. Οι τιμές είναι υποθετικές.')}</div>
+  <div class="card"><div class="lab">Η δική σου διαφήμιση</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"><label class="small">Προσφορά ανά κλικ (€)<br><input class="num" style="width:100%" data-auc="bid" inputmode="decimal" autocomplete="off" value="${esc(S.auc.bid)}"></label>
+    <label class="small">Ποιότητα (1 έως 10)<br><input class="num" style="width:100%" data-auc="q" inputmode="numeric" autocomplete="off" value="${esc(S.auc.q)}"></label></div>
+    ${note('Δοκίμασε πρώτα ποιότητα 9 και μετά ποιότητα 3. Άλλαζε την προσφορά ώσπου να βγεις πρώτος.')}
+    <div class="lab">Η δημοπρασία</div><div class="small narrow">Σύρε τον πίνακα στο πλάι για να δεις τι πληρώνει ο καθένας.</div><div id="out2" class="box" style="gap:10px">${aucOut()}</div></div>
+  <div class="q"><span>Με ποιότητα <b>9</b>, η χαμηλότερη προσφορά που σε βγάζει πρώτο:</span> ${inp('a2')} € ${mark(S.k2, okA)}</div>
+  <div class="q"><span>Με ποιότητα <b>3</b>, η χαμηλότερη προσφορά που σε βγάζει πρώτο:</span> ${inp('b2')} € ${mark(S.k2, okB)} <button class="btn" id="k2">Έλεγχος</button></div>`;
+  if (S.k2 && !S.ok2) h += `<div class="status bad">Όχι ακόμη. Ο Β έχει Ad Rank 3,00. Για να τον περάσεις θέλεις προσφορά επί ποιότητα πάνω από 3,00. Δοκίμασε τιμές στον πίνακα, με ακρίβεια λεπτού.</div>`;
+  h += hint('h2', '3,00 ÷ 9 = 0,333, άρα το πρώτο λεπτό που περνά είναι το 0,34. Κάνε το ίδιο με ποιότητα 3.');
+  if (S.ok2) h += `<div class="box sep"><div class="status ok">Με ποιότητα 9 βγαίνεις πρώτος με 0,34 €. Με ποιότητα 3 χρειάζεσαι 1,01 € για την ίδια θέση, τρεις φορές περισσότερα.</div>
+    ${mcq('q2', 'Εξήγησέ το: έχεις μικρό ποσό και θέλεις φθηνότερα κλικ. Τι δουλεύεις πρώτα;', [
+      'Τη συνάφεια: η διαφήμιση να απαντά ακριβώς σε αυτό που έγραψε ο χρήστης και να οδηγεί στη σελίδα του συγκεκριμένου προϊόντος, όχι στην αρχική.',
+      'Ανεβάζω την προσφορά μου πάνω από όλων των άλλων.',
+      'Προσθέτω όσο περισσότερες λέξεις-κλειδιά μπορώ, ακόμη και άσχετες, για να εμφανίζομαι παντού.'], 0,
+      'Οι άσχετες λέξεις φέρνουν κλικ που δεν αγοράζουν και ρίχνουν την ποιότητα. Η υψηλή προσφορά με χαμηλή ποιότητα αγοράζει την ίδια θέση ακριβότερα.')}
+    ${mcqOk('q2', 0) ? nextBtn() : ''}</div>`;
+  return h + '</div>';
+}
+function s2wire() {
+  $$('[data-auc]').forEach(el => el.addEventListener('input', () => { S.auc[el.dataset.auc] = el.value; $('#out2').innerHTML = aucOut(); }));
+  $('#k2').onclick = () => { S.k2 = true; if (near(S.a2, 0.34, 0.0051) && near(S.b2, 1.01, 0.0051)) S.ok2 = true; render(); };
+}
+
+/* ---------- βήμα 3: τα κανάλια ---------- */
+const KINDS = ['Δικό σου', 'Πληρωμένο', 'Κερδισμένο'];
+const CH = [['Το newsletter που στέλνεις στη λίστα σου', 0], ['Καμπάνια Shopping στο Google', 1], ['Κριτική πέντε αστέρων από πελάτη σε πλατφόρμα σύγκρισης τιμών', 2], ['Το προφίλ του καταστήματος στο Instagram', 0],
+  ['Χορηγούμενη ανάρτηση στο Instagram', 1], ['Ένα blog που προτείνει το προϊόν σου χωρίς αμοιβή', 2], ['Οδηγός αγοράς στο site σου, που βγαίνει στα οργανικά αποτελέσματα', 0], ['Influencer που πληρώνεις για ένα βίντεο', 1]];
+function s3() {
+  const right = CH.filter(([, k], i) => S['ch' + i] === KINDS[k]).length;
+  let h = `<div class="box"><p class="task">Οι επισκέπτες φτάνουν στο κατάστημα από τρία είδη καναλιών. Τα <b>δικά σου</b> τα ελέγχεις εσύ. Στα <b>πληρωμένα</b> αγοράζεις προβολή. Τα <b>κερδισμένα</b> τα δίνουν άλλοι, χωρίς να τους πληρώσεις. Ταξινόμησε τα οκτώ παρακάτω.</p>
+  <div class="card"><table class="ord"><tr><th>Κανάλι</th><th>Είδος</th><th></th></tr>
+  ${CH.map(([t, k], i) => `<tr><td>${t}</td><td>${sel('ch' + i, KINDS)}</td><td>${mark(S.k3, S['ch' + i] === KINDS[k])}</td></tr>`).join('')}</table>
+  <div><button class="btn" id="k3">Έλεγχος</button></div></div>`;
+  if (S.k3 && !S.ok3) h += `<div class="status bad">${right} από 8 σωστά. Ρώτα για το καθένα: το ελέγχω εγώ, το πληρώνω, ή το αποφασίζει κάποιος άλλος;</div>`;
+  if (S.ok3) h += `<div class="box sep"><div class="status ok">Και τα οκτώ σωστά. Το ίδιο δίκτυο μπορεί να είναι και τα τρία: το προφίλ σου στο Instagram είναι δικό σου, η χορηγούμενη ανάρτηση πληρωμένη, η κοινοποίηση ενός πελάτη κερδισμένη.</div>
+    ${mcq('q3', `Εξήγησέ το: η διαφήμιση σου φέρνει έναν νέο πελάτη με ${E2(X.cpa)} €, και η πρώτη του παραγγελία αφήνει ${E2(X.margin)} €. Πότε αξίζει;`, [
+      'Όταν ο πελάτης ξαναγοράσει χωρίς να τον ξαναπληρώσεις: από το newsletter, από το προφίλ σου, επειδή έμεινε ευχαριστημένος. Με δύο παραγγελίες το περιθώριο φτάνει τα 15,82 €.',
+      'Ποτέ. Αν η πρώτη παραγγελία χάνει, το κατάστημα πρέπει να σταματήσει κάθε διαφήμιση.',
+      'Πάντα, γιατί ο τζίρος μεγαλώνει.'], 0,
+      'Τα πληρωμένα κανάλια φέρνουν τον πρώτο πελάτη, τα δικά σου τον φέρνουν πίσω. Αν χρειαστεί να πληρώσεις ξανά διαφήμιση για τη δεύτερη παραγγελία, ο λογαριασμός δεν αλλάζει.')}
+    ${mcqOk('q3', 0) ? nextBtn() : ''}</div>`;
+  return h + '</div>';
+}
+function s3wire() { $('#k3').onclick = () => { S.k3 = true; if (CH.every(([, k], i) => S['ch' + i] === KINDS[k])) S.ok3 = true; render(); }; }
+
+/* ---------- βήμα 4: ποιος παίρνει την πίστωση ---------- */
+const TOUCH = [['Διαφήμιση στο Instagram', 'Δευτέρα'], ['Οργανική αναζήτηση στο Google', 'Τετάρτη'], ['Email από το newsletter', 'Παρασκευή'], ['Google Ads, αναζήτηση με το όνομα του καταστήματος', 'Κυριακή']];
+const MODELS = { last: ['Τελευταίο κλικ', [0, 0, 0, 100]], dda: ['Βάσει δεδομένων', [30, 15, 20, 35]], first: ['Πρώτο κλικ', [100, 0, 0, 0]] };
+function attrOut() {
+  const m = S.model || 'last', sh = MODELS[m][1];
+  return `<table><tr><th>Επαφή</th><th class="wide">Ημέρα</th><th class="r">Μερίδιο</th><th class="r">Πίστωση</th><th style="width:34%"></th></tr>
+    ${TOUCH.map(([t, d], i) => `<tr><td>${t}</td><td class="wide small">${d}</td><td class="r mono">${sh[i]}%</td><td class="r mono nw">${E2(X.P * sh[i] / 100)} €</td><td><div style="height:16px;border-radius:4px;background:${i === 3 ? '#D9690F' : '#1B2F6B'};width:${Math.max(sh[i], 1)}%"></div></td></tr>`).join('')}</table>
+    ${note(m === 'dda' ? 'Υποθετική κατανομή. Το πραγματικό μοντέλο του GA4 τη μαθαίνει από τις διαδρομές του δικού σου καταστήματος και είναι η προεπιλογή.' : m === 'first' ? 'Το μοντέλο πρώτου κλικ δεν υπάρχει πλέον στο GA4. Το δείχνουμε για να φανεί πόσο αλλάζει η εικόνα.' : 'Στο GA4 το μοντέλο αυτό λέγεται Paid and organic last click.')}`;
+}
+function s4() {
+  const m = S.model || 'last', okA = near(S.a4, 0, 0.005), okB = near(S.b4, X.P * 0.30, 0.011);
+  let h = `<div class="box"><p class="task">Ένας πελάτης αγόρασε το προϊόν των ${E2(X.P)} €. Πριν αγοράσει, ήρθε στο κατάστημα τέσσερις φορές, από τέσσερα κανάλια. Σε ποιο χρεώνεις την πώληση; Η απάντηση εξαρτάται από το <b>μοντέλο απόδοσης</b>.</p>
+  <div class="card"><div class="lab">Η διαδρομή, με μοντέλο</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${Object.keys(MODELS).map(k => `<button class="seg ${m === k ? 'on' : ''}" data-model="${k}">${MODELS[k][0]}</button>`).join('')}</div>
+    <div class="scroll" id="out4">${attrOut()}</div></div>
+  <div class="q">Με το τελευταίο κλικ, η διαφήμιση στο Instagram πιστώνεται ${inp('a4')} € ${mark(S.k4, okA)}</div>
+  <div class="q">Με το μοντέλο βάσει δεδομένων, πιστώνεται ${inp('b4')} € ${mark(S.k4, okB)} <button class="btn" id="k4">Έλεγχος</button></div>`;
+  if (S.k4 && !S.ok4) h += `<div class="status bad">Όχι ακόμη. Άλλαξε μοντέλο με τα κουμπιά και διάβασε τη γραμμή του Instagram.</div>`;
+  if (S.ok4) h += `<div class="box sep"><div class="status ok">Από 0,00 € σε ${E2(X.P * 0.30)} €. Η ίδια παραγγελία, η ίδια διαδρομή, άλλο συμπέρασμα για το Instagram.</div>
+    <div class="card case"><div class="lab">Ο μήνας στις αναφορές των πλατφορμών</div><table class="kv">
+      <tr><td>Το Google Ads αναφέρει</td><td class="r mono">14 παραγγελίες, δαπάνη 180 €</td></tr>
+      <tr><td>Η Meta αναφέρει</td><td class="r mono">11 παραγγελίες, δαπάνη 120 €</td></tr>
+      <tr><td>Το κατάστημα μέτρησε</td><td class="r mono">20 παραγγελίες</td></tr></table></div>
+    ${mcq('q4', 'Εξήγησέ το: 14 + 11 = 25, αλλά οι παραγγελίες ήταν 20. Τι έγινε;', [
+      'Κάθε πλατφόρμα μετρά ως δική της κάθε παραγγελία στη διαδρομή της οποίας εμφανίστηκε. Όσοι πελάτες είδαν και τις δύο διαφημίσεις μετρήθηκαν δύο φορές. Το ROAS του καταστήματος βγαίνει από τις 20 παραγγελίες και τα 300 €.',
+      'Πέντε παραγγελίες χάθηκαν από το σύστημα του καταστήματος.',
+      'Οι πλατφόρμες μετρούν και τις παραγγελίες που ακυρώθηκαν, άρα το σωστό είναι το 25.'], 0,
+      `Οι πλατφόρμες δείχνουν ROAS 1,88 και 2,21. Το κατάστημα έχει ${E2(X.roas)}. Κανείς δεν ψεύδεται: απαντούν σε διαφορετική ερώτηση.`)}
+    ${mcqOk('q4', 0) ? nextBtn() : ''}</div>`;
+  return h + '</div>';
+}
+function s4wire() {
+  $$('[data-model]').forEach(b => b.onclick = () => { S.model = b.dataset.model; render(); });
+  $('#k4').onclick = () => { S.k4 = true; if (near(S.a4, 0, 0.005) && near(S.b4, X.P * 0.30, 0.011)) S.ok4 = true; render(); };
+}
+
+/* ---------- βήμα 5: UTM ---------- */
+const UF = [['src', 'utm_source', 'από πού έρχεται, π.χ. instagram'], ['med', 'utm_medium', 'τι είδους κανάλι, π.χ. paid_social'], ['cmp', 'utm_campaign', 'ποια καμπάνια, π.χ. xmas_2026']];
+const BASE = 'https://to-katastima-mou.gr/vasi-kinitou';
+const clean = v => String(v || '').trim();
+function utmUrl() {
+  const u = S.utm, parts = [['utm_source', clean(u.src)], ['utm_medium', clean(u.med)], ['utm_campaign', clean(u.cmp)]].filter(p => p[1]);
+  return BASE + (parts.length ? '?' + parts.map(p => p[0] + '=' + encodeURIComponent(p[1])).join('&') : '');
+}
+function utmCheck() {
+  const u = S.utm, vals = [clean(u.src), clean(u.med), clean(u.cmp)], bad = [];
+  if (vals.some(v => !v)) bad.push('Συμπλήρωσε και τα τρία πεδία.');
+  if (vals.some(v => /\s/.test(v))) bad.push('Χωρίς κενά: γράψε xmas_2026 και όχι xmas 2026.');
+  if (vals.some(v => v !== v.toLowerCase())) bad.push('Μόνο πεζά. Το GA4 θεωρεί το Email και το email δύο διαφορετικά μέσα.');
+  if (vals.some(v => /[^\x00-\x7F]/.test(v))) bad.push('Λατινικούς χαρακτήρες, για να μη γεμίσει ο σύνδεσμος σύμβολα.');
+  if (!bad.length && clean(u.med) !== 'email') bad.push('Για αποστολή σε λίστα το GA4 περιμένει μέσο email, ώστε η επίσκεψη να μπει στο κανάλι Email.');
+  return bad;
+}
+function s5() {
+  if (!S.utm) S.utm = { src: '', med: '', cmp: '' };
+  let h = `<div class="box"><p class="task">Το GA4 μπορεί να αποδώσει μια παραγγελία σε κανάλι μόνο αν ξέρει από πού ήρθε ο επισκέπτης. Στους συνδέσμους που μοιράζεις εσύ, το λες με ετικέτες UTM.</p>
+  <div class="card case"><div class="lab">Η αποστολή σου</div><div style="font-size:16px;line-height:1.55">Στις 20 Δεκεμβρίου στέλνεις στη λίστα σου newsletter με τη χριστουγεννιάτικη προσφορά. Φτιάξε τον σύνδεσμο που θα μπει στο κουμπί του email.</div></div>
+  <div class="grid2"><div class="card"><div class="lab">Οι ετικέτες</div>
+    ${UF.map(([k, lab, ph]) => `<label class="small"><span class="mono">${lab}</span><br><input style="width:100%;font:inherit;padding:8px 10px;border:2px solid var(--navy);border-radius:8px" data-utm="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ph}" value="${esc(S.utm[k])}"></label>`).join('')}</div>
+  <div class="card"><div class="lab">Ο σύνδεσμος</div><div id="out5" class="mono" style="font-size:14px;line-height:1.6;word-break:break-all">${esc(utmUrl())}</div>
+    ${note('Το κατάστημα του παραδείγματος είναι υποθετικό. Το Google Ads δεν χρειάζεται UTM: βάζει μόνο του τη δική του ετικέτα, το gclid.')}</div></div>
+  <div><button class="btn" id="k5">Έλεγχος</button></div>`;
+  if (S.k5 && !S.ok5) h += `<div class="status bad">${utmCheck().join(' ')}</div>`;
+  if (S.ok5) h += `<div class="box sep"><div class="status ok">Ο σύνδεσμος είναι έτοιμος. Η επίσκεψη θα γραφτεί στο κανάλι Email, με πηγή ${esc(clean(S.utm.src))} και καμπάνια ${esc(clean(S.utm.cmp))}.</div>
+    ${mcq('q5', 'Εξήγησέ το: στέλνεις το ίδιο newsletter με σκέτο σύνδεσμο, χωρίς ετικέτες. Πού θα δεις αυτές τις επισκέψεις στο GA4;', [
+      'Κυρίως στο Direct, μαζί με όσους πληκτρολόγησαν τη διεύθυνση. Τα περισσότερα προγράμματα email δεν λένε στο GA4 από πού ήρθε το κλικ, οπότε το newsletter θα φαίνεται ότι δεν απέδωσε.',
+      'Στο κανάλι Email. Το GA4 αναγνωρίζει μόνο του τα newsletter.',
+      'Στο Paid Search, επειδή ο επισκέπτης έκανε κλικ σε σύνδεσμο.'], 0,
+      'Ό,τι δεν έχει ετικέτα γεμίζει το Direct. Ένα μεγάλο Direct σημαίνει συνήθως ότι λείπουν UTM, όχι ότι όλοι θυμούνται τη διεύθυνσή σου.')}
+    ${mcqOk('q5', 0) ? nextBtn() : ''}</div>`;
+  return h + '</div>';
+}
+function s5wire() {
+  $$('[data-utm]').forEach(el => el.addEventListener('input', () => { S.utm[el.dataset.utm] = el.value; $('#out5').textContent = utmUrl(); }));
+  $('#k5').onclick = () => { S.k5 = true; S.ok5 = utmCheck().length === 0; render(); };
+}
+
+/* ---------- βήμα 6: ο υπολογιστής ---------- */
+const DEF = { spend: 300, cpc: 0.30, cr: 2, P: 29.90, margin: 7.91, n: 1 };
+const FIELDS = [['spend', 'Δαπάνη τον μήνα (€)'], ['cpc', 'Κόστος ανά κλικ (€)'], ['cr', 'Conversion rate (%)'], ['P', 'Τιμή πώλησης με ΦΠΑ (€)'], ['margin', 'Περιθώριο ανά παραγγελία, πριν από διαφήμιση (€)'], ['n', 'Παραγγελίες ανά πελάτη']];
+function calc() {
+  const c = S.calc, v = k => { const x = num(c[k]); return x === null || x < 0 ? 0 : x; };
+  const net = v('P') / 1.24, clicks = v('cpc') > 0 ? v('spend') / v('cpc') : 0, orders = clicks * v('cr') / 100, cpa = orders > 0 ? v('spend') / orders : Infinity;
+  const roas = v('spend') > 0 ? orders * net / v('spend') : 0, be = v('margin') > 0 ? net / v('margin') : Infinity, n = Math.max(v('n'), 1);
+  const perCust = v('margin') * n - cpa, month = isFinite(perCust) ? orders * perCust : -v('spend'), maxCpc = v('margin') * n * v('cr') / 100;
+  return { net, clicks, orders, cpa, roas, be, n, perCust, month, maxCpc, margin: v('margin'), spend: v('spend') };
+}
+function calcOut() {
+  const r = calc(), row = (lab, val) => `<tr><td>${lab}</td><td class="r mono nw">${val}</td></tr>`;
+  return `<table class="kv">${row('Κλικ', TH(r.clicks))}${row('Νέοι πελάτες', G1(r.orders))}${row('Κόστος ανά νέο πελάτη (CPA)', sgnE(r.cpa))}${row('ROAS της πρώτης παραγγελίας', isFinite(r.roas) ? E2(r.roas) : 'δεν ορίζεται')}${row('ROAS στο νεκρό σημείο', isFinite(r.be) ? E2(r.be) : 'δεν ορίζεται')}${row('Περιθώριο από κάθε πελάτη, με ' + G1(r.n) + ' παραγγελίες', sgnE(r.margin * r.n))}${row('Μέγιστο κόστος ανά κλικ που αντέχεις', sgnE(r.maxCpc))}</table>
+    <div class="q"><span style="font-family:Georgia,serif;font-size:32px;font-weight:700;color:${r.perCust >= 0 ? '#1e7a4c' : '#b3261e'}">${sgnE(r.perCust)}</span><span class="pill ${r.perCust >= 0 ? 'yes' : 'no'}">${r.perCust >= 0 ? 'κέρδος ανά νέο πελάτη' : 'ζημιά ανά νέο πελάτη'}</span></div>
+    <div class="small">Αποτέλεσμα του μήνα από τη διαφήμιση: <b>${sgnE(r.month)}</b>.</div>`;
+}
+function s6() {
+  if (!S.calc) S.calc = Object.assign({}, DEF);
+  const r = calc(); if (r.perCust >= 0 && isFinite(r.perCust)) S.hit6 = true;
+  let h = `<div class="box"><p class="task">Όλα μαζί. Ο υπολογιστής ξεκινά από την καμπάνια του βήματος 1. Άλλαξε ό,τι θέλεις και φέρε το αποτέλεσμα ανά νέο πελάτη <b>στο μηδέν ή πάνω</b>, με τιμές που θα μπορούσες να υπερασπιστείς.</p>
+  <div class="grid2"><div class="card"><div class="lab">Οι παραδοχές σου</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${FIELDS.map(([k, lab]) => `<label class="small">${lab}<br><input class="num" style="width:100%" data-calc="${k}" inputmode="decimal" autocomplete="off" value="${esc(String(S.calc[k]).replace('.', ','))}"></label>`).join('')}</div>
+    <div><button class="btn sm" id="r6">Επαναφορά του παραδείγματος</button></div></div>
+  <div class="card"><div class="lab">Ο μήνας</div><div id="out6" class="box" style="gap:10px">${calcOut()}</div></div></div>
+  <div class="small">Το περιθώριο το υπολόγισες στον οδηγό του dropshipping: καθαρά έσοδα μείον χονδρική, μεταφορικά και προμήθεια πληρωμής. Οι παραγγελίες ανά πελάτη μετρούν μόνο αν οι επόμενες έρχονται χωρίς νέο κόστος διαφήμισης. Για σύγκριση, σε δείγμα 21.000 ηλεκτρονικών καταστημάτων το διάμεσο conversion rate από Google Ads ήταν 3,01% και το διάμεσο ROAS 3,16 (Triple Whale, Νοέμβριος 2025 έως Οκτώβριος 2026).</div>
+  <div id="goal6">${goal6()}</div>`;
+  return h + '</div>';
+}
+function goal6() {
+  if (!S.hit6) return `<div class="status bad">Ο στόχος δεν έχει πιαστεί ακόμη. Τρεις δρόμοι: φθηνότερο κλικ, υψηλότερο conversion rate, πελάτης που ξαναγοράζει.</div>`;
+  return `<div class="box sep"><div class="status ok">Έπιασες τον στόχο. Σημείωσε ποια παραδοχή άλλαξες και γιατί τη θεωρείς ρεαλιστική.</div>
+    ${mcq('q6', 'Εξήγησέ το: η καμπάνια βγαίνει τώρα στο μηδέν. Το αφεντικό προτείνει να διπλασιάσετε τη δαπάνη για να διπλασιαστεί το κέρδος. Τι απαντάς;', [
+      'Τα πρώτα κλικ είναι τα φθηνότερα και τα πιο σχετικά. Για να αγοράσεις διπλάσια, πληρώνεις ακριβότερα και φτάνεις σε λιγότερο ενδιαφερόμενο κοινό. Ανεβάζεις σταδιακά και ξαναμετράς CPA και conversion rate σε κάθε βήμα.',
+      'Συμφωνώ. Αν 300 € βγαίνουν στο μηδέν, 600 € θα βγουν κι αυτά στο μηδέν, χωρίς ρίσκο.',
+      'Διαφωνώ. Η δαπάνη διαφήμισης δεν πρέπει να αλλάζει ποτέ μέσα στη χρονιά.'], 0,
+      'Ο υπολογιστής κρατά σταθερά το κόστος ανά κλικ και το conversion rate όσο κι αν ξοδέψεις. Στην πράξη και τα δύο χειροτερεύουν όσο μεγαλώνει η δαπάνη.')}
+    ${mcqOk('q6', 0) ? `<div class="card case"><div class="lab">Η άσκηση της εβδομάδας</div><div style="font-size:16px;line-height:1.6">Πάρε το προϊόν που διάλεξες την προηγούμενη εβδομάδα. Υπολόγισε το ROAS στο νεκρό σημείο και το μέγιστο κόστος ανά κλικ που αντέχει. Βρες στη βιβλιοθήκη διαφημίσεων της Meta ή στο Google Ads Transparency Center τρεις διαφημίσεις ανταγωνιστών και σημείωσε τι υπόσχονται και πόσο καιρό τρέχουν. Φτιάξε συνδέσμους με UTM για δύο κανάλια και γράψε ποιο θα δοκίμαζες πρώτο και γιατί.</div></div>
+    <div class="done">Ολοκλήρωσες τον οδηγό. Φέρε τους αριθμούς σου στο μάθημα.</div>` : ''}</div>`;
+}
+function s6wire() {
+  $$('[data-calc]').forEach(el => el.addEventListener('input', () => {
+    S.calc[el.dataset.calc] = el.value; const was = !!S.hit6, r = calc();
+    if (r.perCust >= 0 && isFinite(r.perCust)) S.hit6 = true;
+    $('#out6').innerHTML = calcOut();
+    if (!was && S.hit6) render();
+  }));
+  $('#r6').onclick = () => { S.calc = Object.assign({}, DEF); render(); };
+}
+
+/* ---------- βήματα ---------- */
+const STEPS = [
+  { label: 'ROAS', title: '1. Κόστος ανά παραγγελία και ROAS', html: s1, wire: s1wire, ok: () => mcqOk('q1', 0) },
+  { label: 'Η δημοπρασία', title: '2. Η δημοπρασία της αναζήτησης', html: s2, wire: s2wire, ok: () => mcqOk('q2', 0) },
+  { label: 'Τα κανάλια', title: '3. Δικά σου, πληρωμένα, κερδισμένα', html: s3, wire: s3wire, ok: () => mcqOk('q3', 0) },
+  { label: 'Η απόδοση', title: '4. Ποιος παίρνει την πίστωση;', html: s4, wire: s4wire, ok: () => mcqOk('q4', 0) },
+  { label: 'UTM', title: '5. Ο σύνδεσμος με ετικέτες', html: s5, wire: s5wire, ok: () => mcqOk('q5', 0) },
+  { label: 'Ο υπολογιστής', title: '6. Ο υπολογιστής διαφήμισης', html: s6, wire: s6wire, ok: () => mcqOk('q6', 0) },
+];
+
+function drawStepper() {
+  $('#stepper').innerHTML = STEPS.map((s, i) => {
+    const bg = i === S.step ? '#1B2F6B' : STEPS[i].ok() ? '#26314F' : '#5A6385';
+    return `<button data-go="${i}" style="background:${bg}"><span class="n">${i + 1} ${STEPS[i].ok() ? '✓' : ''}</span><span class="l">${s.label}</span></button>`;
+  }).join('');
+  $$('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+}
+function render() {
+  const st = STEPS[S.step];
+  $('#title').textContent = st.title;
+  $('#stage').innerHTML = st.html();
+  wireInputs();
+  st.wire();
+  drawStepper();
+  $('#pos').textContent = `${S.step + 1} / ${STEPS.length}`;
+  $('#prev').style.opacity = S.step > 0 ? 1 : .4;
+  $('#next').style.opacity = S.step < STEPS.length - 1 ? 1 : .4;
+}
+function go(i) {
+  if (i < 0 || i >= STEPS.length) return;
+  S.step = i; S.max = Math.max(S.max, i);
+  try { history.replaceState(null, '', '#step' + (i + 1)); } catch (e) {}
+  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('#prev').onclick = () => go(S.step - 1);
+$('#next').onclick = () => go(S.step + 1);
+const m = location.hash.match(/step(\d)/);
+S.step = m ? Math.min(Math.max(+m[1] - 1, 0), STEPS.length - 1) : 0;
+render();
+</script>
+</body>
+</html>
