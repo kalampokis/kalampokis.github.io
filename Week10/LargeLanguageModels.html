@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R7KW3PRQVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R7KW3PRQVZ');
+</script>
+<title>Large language models · Web and Text Analytics</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2F6B;--navy2:#26314F;--muted:#5A6385;--tint:#EEF1FE;--ice:#B9C8FC;--green:#1e7a4c;--greenbg:#E6F4EC;--red:#b3261e;--redbg:#FBEAEA;--hl:#ffe27a;--line:#C9D0EE;--bg:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:Arial,Helvetica,sans-serif}
+a{color:var(--green)}a:hover{color:#15513d}
+.wrap{min-height:100vh;padding:40px 32px 64px}
+.col{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+h1{margin:8px 0 0;font-family:Georgia,serif;font-weight:700;font-size:40px;line-height:1.1}
+.stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stepper button{text-align:left;font:inherit;border:0;border-radius:8px;padding:10px 14px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.stepper .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px}
+.stepper .l{font-size:14px;line-height:1.25}
+.task{margin:0;font-size:20px;line-height:1.4;max-width:800px}
+.lab{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+.box{display:flex;flex-direction:column;gap:12px}
+.sep{border-top:2px solid var(--navy);padding-top:20px}
+.status{min-height:22px;font-size:15px;font-weight:500;line-height:1.45}
+.ok{color:var(--green)}.bad{color:var(--red)}
+.mono{font-family:'JetBrains Mono',monospace}
+.small{font-size:13px;color:var(--muted);line-height:1.45}
+.btn{font:inherit;font-size:15px;padding:10px 18px;border:2px solid var(--navy);border-radius:8px;background:transparent;cursor:pointer;color:var(--navy)}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy);font-size:16px;padding:12px 22px}
+.opt{text-align:left;font:inherit;font-size:17px;padding:13px 16px;border-radius:8px;border:1px solid var(--ice);background:var(--tint);color:var(--navy);cursor:pointer;width:100%;line-height:1.4}
+.opt.right{background:#d0e8da;border-color:var(--green)}.opt.wrong{background:#f6d9d5;border-color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fff;min-width:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:500}
+table.v td,table.v th{font-family:'JetBrains Mono',monospace;font-size:15px;text-align:center;text-transform:none;letter-spacing:0}
+table.v th{color:var(--navy);font-weight:700}
+.toggle{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.toggle .k{width:150px;font-size:15px;font-family:'JetBrains Mono',monospace}
+.seg{font:inherit;font-size:14px;padding:7px 12px;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer}
+.seg.on{background:var(--navy);color:#fff}
+.done{font-size:18px;font-weight:700;color:var(--green)}
+.rv{font-size:16px;line-height:1.45}
+.wbar{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:15px}
+.wbar .nm{width:70px}
+.wbar .tr{flex:1;height:22px;border:1px solid var(--line);border-radius:5px;background:var(--tint);overflow:hidden}
+.wbar .fi{height:100%;background:var(--navy)}
+.wbar .vl{width:48px;text-align:right}
+.pager{display:flex;align-items:center;justify-content:center;gap:6px;align-self:center;background:var(--navy);color:#fff;border-radius:999px;padding:6px 10px;margin-top:8px}
+.pager button{font:inherit;font-size:22px;line-height:1;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.pager span{font-family:'JetBrains Mono',monospace;font-size:15px;min-width:64px;text-align:center}
+.ctl{display:flex;flex-direction:column;gap:6px;font-size:16px}
+.ctl input[type=range]{width:100%;accent-color:var(--navy)}
+tr.cut td{color:var(--muted)}tr.cut td:first-child{text-decoration:line-through}
+.blocks{display:flex;flex-direction:column;gap:5px;max-height:330px;overflow-y:auto}
+.blk{display:flex;justify-content:space-between;gap:10px;border-radius:6px;padding:6px 10px;font-size:14px;background:var(--tint);border:1px solid var(--ice)}
+.blk span{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+.blk.sys{background:#fff}.blk.ast{background:#FEEBD9;border-color:#F5C89A}
+@media (max-width:600px){.wrap{padding:24px 16px 48px}h1{font-size:30px}.task{font-size:18px}.toggle .k{width:100%}}
+</style>
+<style id="site-nav-style">
+  #site-nav{font-family:Arial,Helvetica,sans-serif;font-size:14px;background:#1B2F6B;color:#fff;padding:8px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  #site-nav a{color:#fff;text-decoration:none}
+  #site-nav .sn-home{font-weight:bold} #site-nav .sn-sep{opacity:.5} #site-nav .sn-teach{color:#B9C8FC;margin-left:auto}
+  @media (max-width:700px){
+    #site-nav{font-size:13px;gap:6px 12px;padding:8px 12px}
+    #site-nav .sn-sep{display:none}
+    #site-nav .sn-back{flex-basis:100%;order:3;padding-top:2px}
+    #site-nav .sn-teach{order:2}
+    .wrap{overflow-x:hidden}
+  }
+</style>
+</head>
+<body>
+<nav id="site-nav"><a class="sn-home" href="../index.html">Dr. Evangelos Kalampokis</a><span class="sn-sep">|</span><a class="sn-back" href="../courses/web-text-analytics.html">&larr; Course page: Web and Text Analytics</a><a class="sn-teach" href="../index.html#teaching">Home</a></nav>
+<div class="wrap"><div class="col">
+  <div>
+    <div class="kicker">Web and Text Analytics · Week 10 · Large language models</div>
+    <h1 id="title"></h1>
+  </div>
+  <div class="stepper" id="stepper"></div>
+  <div id="stage"></div>
+  <div class="pager">
+    <button id="prev" aria-label="Previous step">‹</button>
+    <span id="pos"></span>
+    <button id="next" aria-label="Next step">›</button>
+  </div>
+</div></div>
+
+<script>
+
+/* ---------- helpers (as in Weeks 6, 7 and 9) ---------- */
+const SALT = 43;
+const $ = (s, r = document) => r.querySelector(s);
+const S = { step: 0, ok: {}, T: 1, p: 1, mode: 'sample', counts: [0, 0, 0, 0], turn: 0, win: 500 };
+/* A fixed shuffle for each question: the same order on every render, and the
+   right answer can land in any of the positions. */
+function order(id, n) {
+  let h = 2166136261 ^ SALT;
+  for (const c of id) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const idx = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) {
+    h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
+    const j = (h >>> 0) % (i + 1);
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  return idx;
+}
+/* hints[i] says why option i is wrong; it is shown when the student picks it. */
+function mcq(id, q, opts, right, why, hints) {
+  const st = S[id] || {};
+  let h = `<div class="box"><div style="font-size:16px">${q}</div>`;
+  order(id, opts.length).forEach(i => { const o = opts[i]; let cls = ''; if (st.pick === i) cls = i === right ? 'right' : 'wrong'; h += `<button class="opt ${cls}" data-mcq="${id}" data-i="${i}">${o}</button>`; });
+  if (st.pick !== undefined) {
+    const hint = hints && hints[st.pick] ? hints[st.pick] + ' Try another option.' : 'Read the other options again.';
+    h += `<div class="status ${st.pick === right ? 'ok' : 'bad'}">${st.pick === right ? 'Correct. ' + why : 'Not quite. ' + hint}</div>`;
+  }
+  return h + '</div>';
+}
+const mcqOk = (id, right) => S[id] && S[id].pick === right;
+const nextBtn = () => S.step + 1 < STEPS.length ? `<div><button class="btn primary" data-go="${S.step + 1}">Next step →</button></div>` : '<div class="done">Exercise complete. Be ready to explain each choice aloud.</div>';
+function chain(qs) { let h = '', open = true; qs.forEach((q, i) => { if (!open) return; h += `<div class="box sep"><div class="lab">${q.lab || 'Task ' + (i + 1) + ' of ' + qs.length}</div>${q.pre || ''}${mcq(q.id, q.q, q.opts, q.right, q.why, q.hints)}</div>`; open = mcqOk(q.id, q.right); }); return { h, done: open }; }
+const w = t => `<span class="mono">${t}</span>`;
+const setup = t => `<div class="rv"><b>Set up:</b> ${t}</div>`;
+const story = t => `<div class="rv"><b>The case:</b> ${t}</div>`;
+
+/* ---------- slide references ----------
+   Titles and numbers of the Week 10 slides, in one place.
+   When the deck changes, update the numbers here only. */
+const SL = {
+  pick:     ['From probabilities to one token', 9],
+  temp:     ['Temperature: how much risk to take', 10],
+  tempf:    ['Temperature: the formula', 11],
+  topp:     ['Top-p: cut the unlikely tail', 12],
+  settings: ['Which settings, when', 14],
+  roles:    ['A chat is one long text', 21],
+  window:   ['Tokens and the context window', 24],
+  evalu:    ['Does the prompt work? Measure it', 27],
+  bert:     ['Same task, two tools: BERT and an LLM', 28],
+  where:    ['Where the model runs: an API or our machine', 29],
+  limits:   ['What an LLM cannot do alone', 32],
+  ways:     ['Three ways to give the model what it lacks', 33],
+};
+const ref = k => `<i>${SL[k][0]}</i>, slide ${SL[k][1]}`;     // inside brackets
+const refp = k => `<i>${SL[k][0]}</i> (slide ${SL[k][1]})`;   // in a sentence
+
+/* =====================================================================
+   Step 1 · the decoding lab
+   The four tokens and their scores are those of slides 9 to 12.
+   ===================================================================== */
+const TOK = ['fast', 'quickly', 'after', 'banana'];
+const SCORE = [2, 1, 0, -1];
+function lab() {
+  const e = SCORE.map(z => Math.exp(z / S.T)), sum = e.reduce((a, b) => a + b, 0);
+  const prob = e.map(v => v / sum);
+  const run = []; prob.reduce((a, v, i) => (run[i] = a + v), 0);
+  let kept = prob.length;                                  // the first token where the sum reaches p is kept
+  for (let i = 0; i < prob.length; i++) if (run[i] >= S.p - 1e-9) { kept = i + 1; break; }
+  const mass = run[kept - 1];
+  const fin = prob.map((v, i) => i < kept ? v / mass : 0);
+  return { prob, run, kept, fin };
+}
+function labOut() {
+  const L = lab();
+  let h = `<div class="scroll"><table class="v"><tr><th style="text-align:left">Token</th><th>Score ÷ T</th><th>Probability</th><th>Running sum</th><th>Top-p</th><th style="text-align:left;width:38%">Final probability</th></tr>`;
+  TOK.forEach((t, i) => {
+    const cut = i >= L.kept;
+    h += `<tr class="${cut ? 'cut' : ''}"><td style="text-align:left">${t}</td><td>${(SCORE[i] / S.T).toFixed(2)}</td><td>${L.prob[i].toFixed(2)}</td><td>${L.run[i].toFixed(3)}</td><td>${cut ? 'cut' : 'kept'}</td>
+      <td><div class="wbar"><div class="tr"><div class="fi" style="width:${(L.fin[i] * 100).toFixed(1)}%;background:${i === 0 ? '#F5821F' : '#1B2F6B'}"></div></div><div class="vl" data-fin="${i}">${L.fin[i].toFixed(2)}</div></div></td></tr>`;
+  });
+  return h + `</table></div><div class="small">Temperature is applied first, top-p second. ${L.kept} of 4 tokens are kept. The slides round the running sum to two decimals.</div>`;
+}
+function labCounts() {
+  const n = S.counts.reduce((a, b) => a + b, 0);
+  if (!n) return `<div class="small">No token picked yet.</div>`;
+  return TOK.map((t, i) => `<div class="wbar"><div class="nm" style="width:80px">${t}</div><div class="tr"><div class="fi" style="width:${(S.counts[i] / n * 100).toFixed(1)}%"></div></div><div class="vl" style="width:120px" data-count="${i}">${S.counts[i]} of ${n}</div></div>`).join('');
+}
+function pick(times) {
+  const L = lab();
+  for (let k = 0; k < times; k++) {
+    let i = 0;
+    if (S.mode === 'sample') { const r = Math.random(); let a = 0; for (i = 0; i < L.kept - 1; i++) { a += L.fin[i]; if (r < a) break; } }
+    S.counts[i]++;
+  }
+}
+function labCard() {
+  return `<div class="card"><div class="lab">The decoding lab</div>
+    <div class="rv">The context is ${w('[BOS] Battery dies')}. The model gave these scores to four tokens: ${w('fast')} 2, ${w('quickly')} 1, ${w('after')} 0, ${w('banana')} −1 (${ref('pick')}). No model is running here: the page only does the arithmetic of the slides.</div>
+    <div class="grid2">
+      <div class="ctl"><label for="T">Temperature T = <b id="Tv">${S.T.toFixed(1)}</b></label><input type="range" id="T" min="0.1" max="3" step="0.1" value="${S.T}"></div>
+      <div class="ctl"><label for="P">Top-p = <b id="Pv">${S.p.toFixed(2)}</b></label><input type="range" id="P" min="0.5" max="1" step="0.05" value="${S.p}"></div>
+    </div>
+    <div id="labOut">${labOut()}</div>
+    <div class="toggle"><span class="k">Decoding rule</span>
+      <button class="seg ${S.mode === 'sample' ? 'on' : ''}" data-act="mode" data-v="sample">Sampling</button>
+      <button class="seg ${S.mode === 'greedy' ? 'on' : ''}" data-act="mode" data-v="greedy">Greedy</button></div>
+    <div class="toggle"><button class="btn" data-act="pick" data-v="1">Pick 1 token</button><button class="btn" data-act="pick" data-v="100">Pick 100 tokens</button><button class="btn" data-act="clear">Clear the counts</button></div>
+    <div class="box" id="labCounts">${labCounts()}</div>
+  </div>`;
+}
+function s1() {
+  let h = `<div class="box"><p class="task">A model gives a probability to every token. The <b>decoding rule</b> picks one. Move the two sliders, pick tokens, and see how the rule changes what is written (${ref('pick')}).</p>${labCard()}`;
+  const c = chain([
+    { id: 'a1', pre: setup(`leave T = 1 and Top-p = 1, with the rule on <b>Sampling</b>. Press <b>Pick 100 tokens</b> two or three times, clearing the counts in between.`),
+      q: `About how many of every 100 picks are ${w('fast')}?`,
+      opts: ['About 64, and not exactly the same in every run', 'Exactly 100: the most probable token always wins', 'About 25: the four tokens are picked equally often', 'About 3'], right: 0,
+      hints: ['', 'That is greedy decoding. With sampling the other tokens are picked too.', 'The tokens do not have the same probability: read the column Final probability.', `3 in 100 is ${w('banana')}, the least probable token.`],
+      why: `Sampling draws each token with its probability: ${w('fast')} has 0.64, so about 64 picks in 100, a little more or a little less in each run. This is why the same prompt can give a different answer each time (${ref('pick')}).` },
+    { id: 'a2', pre: setup(`clear the counts, switch the rule to <b>Greedy</b> and press <b>Pick 100 tokens</b>.`),
+      q: 'What do you get?',
+      opts: [`${w('fast')}, 100 times out of 100`, `${w('fast')} about 64 times, as before`, 'A different token every time', `${w('banana')}, because it is the last token of the list`], right: 0,
+      hints: ['', 'Greedy decoding does not draw at random.', 'Greedy decoding never changes its choice for the same context.', 'Greedy takes the most probable token, not the last one.'],
+      why: `Greedy decoding always takes the most probable token: same prompt, same text, every time. This is what we want when we label reviews (${ref('settings')}).` },
+    { id: 'a3', pre: setup(`switch back to <b>Sampling</b> and move the temperature to <b>T = 0.5</b>.`),
+      q: `What is the probability of ${w('fast')} now?`,
+      opts: ['0.86', '0.64', '0.46', '1.00'], right: 0,
+      hints: ['', 'That was the probability at T = 1. Read the table again after moving the slider.', 'This is the value at T = 2. A temperature below 1 makes the distribution sharper, not flatter.', 'Not yet: the other tokens still have a small probability.'],
+      why: `Every score is divided by 0.5, so the scores move further apart and the most probable token wins even more (${ref('temp')}). As T goes towards 0, sampling becomes greedy decoding.` },
+    { id: 'a4', pre: setup(`move the temperature to <b>T = 2</b>.`),
+      q: `What happened to ${w('banana')}, compared with T = 1?`,
+      opts: ['Its probability rose from 0.03 to about 0.10', 'Its probability dropped to 0', 'Nothing: temperature changes only the first token', 'It became the most probable token'], right: 0,
+      hints: ['', 'A temperature above 1 gives the unlikely tokens more probability, not less.', 'Look at the whole column Probability: every value changed.', `Temperature never changes the order of the tokens: ${w('fast')} is still first.`],
+      why: `Dividing by 2 brings the scores closer together, so the probabilities come closer too. Nonsense such as ${w('banana')} is now written about 10 times in 100: more variety, more mistakes (${ref('temp')}; the arithmetic is on slide ${SL.tempf[1]}).` },
+    { id: 'a5', pre: setup(`set <b>T = 1</b> and <b>Top-p = 0.90</b>.`),
+      q: 'Which tokens can still be picked?',
+      opts: [`${w('fast')}, ${w('quickly')} and ${w('after')}`, `Only ${w('fast')}`, `${w('fast')} and ${w('quickly')}`, 'All four'], right: 0,
+      hints: ['', 'That would be greedy decoding. Top-p keeps tokens until their sum reaches p.', 'Their running sum is 0.881, which is still below 0.90.', `Read the column Top-p: one token is marked as cut.`],
+      why: `The running sum reaches 0.90 only at ${w('after')} (0.968), so three tokens are kept and ${w('banana')} is cut. The kept probabilities are divided by 0.968 so that they add up to 1 again (${ref('topp')}).` },
+    { id: 'a6', pre: setup(`set <b>Top-p = 0.95</b>. At T = 1, ${w('banana')} is cut. Now move the temperature to <b>T = 2</b>.`),
+      q: `Is ${w('banana')} still cut?`,
+      opts: ['No: the first three tokens now add up to only 0.898, so the fourth is needed to reach 0.95', 'Yes: top-p always removes the last token', 'Yes: temperature does not change which tokens are kept', 'No: top-p is switched off when T is above 1'], right: 0,
+      hints: ['', 'Top-p removes tokens only after the running sum has reached p.', 'Temperature changes the probabilities, and top-p works on those new probabilities.', 'Top-p still works: look at the running sum, which is compared with 0.95.'],
+      why: `Temperature is applied first and top-p second. A high temperature flattens the probabilities, so more tokens are needed to reach p and the unlikely ones come back. This is why we change one of the two settings and leave the other alone (${ref('settings')}).` },
+  ]);
+  h += c.h; S.ok[0] = c.done;
+  if (c.done) h += `<div class="box sep">${nextBtn()}</div>`;
+  return h + '</div>';
+}
+
+/* =====================================================================
+   Step 2 · what the model reads
+   Placeholder messages with fixed sizes; nothing is generated.
+   ===================================================================== */
+const SYS = 30, USER = 15, ANS = 45;
+const inputAt = k => SYS + USER * k + ANS * (k - 1);          // tokens the model reads to write answer k
+const totalIn = n => { let t = 0; for (let k = 1; k <= n; k++) t += inputAt(k); return t; };
+function chatOut() {
+  const k = S.turn;
+  let blocks = `<div class="blk sys"><div><b>system</b>: the instructions of the app</div><span>${SYS} tokens</span></div>`;
+  for (let i = 1; i <= k; i++) blocks += `<div class="blk usr"><div><b>user</b>: our message ${i}</div><span>${USER} tokens</span></div><div class="blk ast"><div><b>assistant</b>: answer ${i}</div><span>${ANS} tokens</span></div>`;
+  const need = k ? inputAt(k) + ANS : SYS, fits = need <= S.win;
+  const pct = Math.min(100, need / S.win * 100);
+  return `<div class="grid2">
+    <div class="card"><div class="lab">The conversation ${k ? 'after turn ' + k : '(not started)'}</div><div class="blocks">${blocks}</div></div>
+    <div class="card"><div class="lab">What the model read</div>
+      <table>
+        <tr><td>Input tokens read for the last answer</td><td class="mono" id="cIn">${k ? inputAt(k) : 0}</td></tr>
+        <tr><td>Output tokens written in the last answer</td><td class="mono" id="cOut">${k ? ANS : 0}</td></tr>
+        <tr><td>Input tokens read in all turns together</td><td class="mono" id="cTot">${totalIn(k).toLocaleString('en-US')}</td></tr>
+        <tr><td>Length of the conversation itself</td><td class="mono" id="cLen">${SYS + (USER + ANS) * k}</td></tr>
+      </table>
+      <div class="lab" style="margin-top:6px">Context window of ${S.win} tokens</div>
+      <div class="wbar"><div class="tr"><div class="fi" style="width:${pct.toFixed(1)}%;background:${fits ? '#1B2F6B' : '#b3261e'}"></div></div><div class="vl" style="width:110px" id="cNeed">${need} of ${S.win}</div></div>
+      <div class="status ${fits ? 'ok' : 'bad'}" id="cFit">${fits ? 'The last turn fits in the window.' : `Turn ${k} does not fit: it needs ${need} tokens and the window holds ${S.win}. The app must drop or summarise old messages.`}</div>
+    </div></div>`;
+}
+function chatCard() {
+  return `<div class="card"><div class="lab">A chat, counted in tokens</div>
+    <div class="rv">The messages are placeholders with fixed sizes: the system prompt has ${SYS} tokens, each of our messages ${USER}, each answer ${ANS}. No model is running: the page only counts what a model would read.</div>
+    <div class="toggle"><button class="btn primary" data-act="send">Send the next message</button><button class="btn" data-act="restart">Start again</button></div>
+    <div class="toggle"><span class="k">Context window</span>${[250, 500, 1000].map(v => `<button class="seg ${S.win === v ? 'on' : ''}" data-act="win" data-v="${v}">${v} tokens</button>`).join('')}</div>
+    <div id="chatOut">${chatOut()}</div>
+  </div>`;
+}
+function s2() {
+  let h = `<div class="box"><p class="task">A chat model has no memory. At every turn the app sends the <b>whole conversation</b> again, and all of it must fit in the <b>context window</b> (${ref('roles')}; ${ref('window')}).</p>${chatCard()}`;
+  const c = chain([
+    { id: 'b1', pre: setup(`press <b>Start again</b> and then <b>Send the next message</b> once.`),
+      q: 'How many input tokens did the model read to write its first answer?',
+      opts: ['45: the system prompt and our message', '15: only our message', '30: only the system prompt', '90: the message, the system prompt and the answer'], right: 0,
+      hints: ['', 'The model also reads the instructions of the app, which we do not see.', 'Our own message is read too.', 'The answer is what the model writes: these are output tokens, not input.'],
+      why: `The model reads one sequence: the system prompt (30) followed by our message (15). The user never sees the system prompt, but pays for it at every turn (${ref('roles')}).` },
+    { id: 'b2', pre: setup(`send two more messages, so that the conversation is at <b>turn 3</b>.`),
+      q: 'Our third message has 15 tokens. How many tokens did the model read to answer it?',
+      opts: ['165: the whole conversation so far', '15: the new message', '60: the previous answer and the new message', '45: the system prompt and the new message'], right: 0,
+      hints: ['', 'With only the new message the model could not know what was said before.', 'The model keeps nothing, so the first turns must be sent again as well.', 'Then the model would forget the first two turns.'],
+      why: `30 + 3 × 15 + 2 × 45 = 165. The model keeps nothing between two calls, so the app sends everything again (${ref('roles')}).` },
+    { id: 'b3', pre: setup(`choose the window of <b>1000 tokens</b> and continue until <b>turn 10</b>.`),
+      q: 'The conversation itself is now 630 tokens long. How many input tokens has the model read in all ten turns together?',
+      opts: ['3,150', '630', '150', '450'], right: 0,
+      hints: ['', 'That is the length of the conversation. But the early messages were read again and again.', 'These are only our ten messages, each read once.', 'These are the output tokens: ten answers of 45 tokens.'],
+      why: `Every turn resends everything, so the input grows much faster than the conversation: 630 tokens of text, 3,150 tokens read. We pay per token, so a long chat costs more with every turn (${ref('window')}).` },
+    { id: 'b4', pre: setup(`press <b>Start again</b>, choose the window of <b>500 tokens</b> and send messages until the bar turns red.`),
+      q: 'Which is the first turn that does not fit?',
+      opts: ['Turn 8', 'Turn 4', 'Turn 17', 'No turn: only the last message has to fit'], right: 0,
+      hints: ['', 'That is the answer for the window of 250 tokens.', 'That is the answer for the window of 1000 tokens.', 'The whole conversation and the new answer must fit, not only the last message.'],
+      why: `Turn 8 needs 465 input tokens and 45 for the answer: 510, more than 500. Input and output share the same window (${ref('window')}). A real app then drops or summarises the oldest messages, and the model no longer knows them.` },
+    { id: 'b5', pre: story(`a user says: “The assistant remembered my name from the beginning of our chat.”`),
+      q: 'What actually happened?',
+      opts: ['The app sent the whole conversation again, with the name in it', 'The model stored the name in its weights', 'The model keeps a memory between two calls', 'The name was in the training data of the model'], right: 0,
+      hints: ['', 'The weights do not change while we use the model: there is no training during a chat.', 'It keeps nothing: everything it knows about this chat is in the text it receives.', 'The training data ended long before this conversation started.'],
+      why: `What looks like memory is the conversation being read again from the start. If the name falls out of the context window, the model no longer knows it (${ref('roles')}).` },
+  ]);
+  h += c.h; S.ok[1] = c.done;
+  if (c.done) h += `<div class="box sep">${nextBtn()}</div>`;
+  return h + '</div>';
+}
+
+/* =====================================================================
+   Step 3 · limits and choices
+   ===================================================================== */
+function s3() {
+  let h = `<div class="box"><p class="task">Eight short cases. In each one decide what is going on, or what you would do first (${ref('limits')}; ${ref('ways')}).</p>`;
+  const LIM = ['Hallucination', 'Knowledge cutoff', 'No access to our data', 'No memory between calls'];
+  const c = chain([
+    { id: 'c1', pre: story(`a student asks a model for three papers about retrieval. The model gives three titles with authors and years. Two of the papers do not exist.`),
+      q: `Which limit of ${refp('limits')} is this?`, opts: LIM, right: 0,
+      hints: ['', 'Papers on this topic existed long before the training data ended. The model invented these two.', 'The question is not about our own data.', 'This happened inside a single answer.'],
+      why: `The model is trained to write probable text, not true text. A title with authors and a year is very probable text, whether the paper exists or not. Always check references (${ref('limits')}).` },
+    { id: 'c2', pre: story(`we ask who won the final that was played last night. The model names, with confidence, the winner of an older season.`),
+      q: `Which limit of ${refp('limits')} explains the answer best?`, opts: ['Knowledge cutoff', 'Hallucination', 'No memory between calls', 'The context window is too small'], right: 0,
+      hints: ['', 'The answer was true once. The problem is the date at which the training data end.', 'This is a single question, not a long chat.', 'The question has a few tokens: it fits easily.'],
+      why: `The model knows only what was in its training data, which end at some date. For recent facts the text must be put in the context, by us or by a search tool (${ref('ways')}).` },
+    { id: 'c3', pre: story(`we ask: “What share of our customer reviews mention the battery?” The model answers: “About 30%.”`),
+      q: 'What must we do before we can trust any answer to this question?',
+      opts: ['Put the reviews in the context, or give the model a tool that reads them', 'Ask again until we get the same answer twice', 'Use a larger model', 'Raise the temperature'], right: 0,
+      hints: ['', 'A repeated invented number is still invented.', 'A larger model has not seen our reviews either.', 'A higher temperature only makes the invented number change more often.'],
+      why: `The model has never seen our reviews, so “about 30%” is a probable-sounding number and nothing more. It can answer only from what is in its context (${ref('limits')}).` },
+    { id: 'c4', pre: story(`an online shop wants an assistant that answers questions about its return policy. The policy changes every month.`),
+      q: 'What would you try?',
+      opts: ['Retrieval: find the current text of the policy and add it to the prompt', 'Fine-tune the model on the policy every month', 'Wait for a newer model that knows the policy', 'Lower the temperature, so that the answers are more correct'], right: 0,
+      hints: ['', 'That means new training every month, for something that a paragraph of text can solve.', 'No public model will ever know the policy of this shop.', 'Temperature makes answers more repeatable, not more informed.'],
+      why: `The missing thing is knowledge that changes often, and it fits in a few paragraphs: add it to the context at the moment of the question. This is retrieval, the topic of next week (${ref('ways')}).` },
+    { id: 'c5', pre: story(`a company must put 2 million reviews a day into 5 fixed categories. It already has 50,000 reviews labelled by people.`),
+      q: 'Which tool fits best?',
+      opts: ['A small fine-tuned classifier, like BERT in Week 8', 'A reasoning model with high effort for every review', 'A few-shot prompt with all 50,000 examples in it', 'Retrieval of similar reviews for every new review'], right: 0,
+      hints: ['', 'Reasoning tokens cost time and money, and this task has a single step.', 'The examples would not fit in a context window, and we would pay for them 2 million times a day.', 'Retrieval adds knowledge to a prompt. Here the task is fixed and labels already exist.'],
+      why: `The task is fixed, the volume is large and labels exist: the case where a small fine-tuned model is cheaper and gives the same label every time (${ref('bert')}).` },
+    { id: 'c6', pre: story(`a hospital wants to summarise the notes that doctors write about their patients.`),
+      q: 'What comes first?',
+      opts: ['Check whether the notes may leave the hospital; if not, use an open model on its own machines', 'Send the notes to the strongest model through an API: quality comes first', 'Lower the temperature, so that the data stay private', 'Remove the system prompt, so that nothing is stored'], right: 0,
+      hints: ['', 'With an API the notes go to the servers of the provider. That may not be allowed.', 'Temperature changes how tokens are picked. It has nothing to do with where the data go.', 'The system prompt has nothing to do with where the notes are sent.'],
+      why: `Where the text goes is decided before which model is best. With an open model that we run, the notes stay on our machine (${ref('where')}).` },
+    { id: 'c7', pre: story(`a colleague wrote a new prompt for classifying reviews. She tried it on three reviews and all three answers were right.`),
+      q: 'Is the prompt ready?',
+      opts: ['No: run it on 50 to 200 labelled reviews and compare its accuracy with the old prompt', 'Yes: three out of three is an accuracy of 100%', 'Yes, as long as the three reviews were difficult ones', 'No: first increase the maximum number of output tokens'], right: 0,
+      hints: ['', 'With three texts, one lucky or unlucky answer changes the accuracy by 33 points.', 'Three texts are too few, however hard they are.', 'The output limit is not what is missing here.'],
+      why: `A prompt is a classifier, and we evaluate it like one: on a test set with known answers, with greedy decoding, against the prompt we already have (${ref('evalu')}).` },
+    { id: 'c8', pre: story(`you label 10,000 reviews today. If you run the notebook again tomorrow, the labels must be the same.`),
+      q: 'Which setting do you choose?',
+      opts: ['Greedy decoding, or a temperature close to 0', 'Temperature 1 with top-p 0.9', 'Temperature 2', 'A larger maximum number of output tokens'], right: 0,
+      hints: ['', 'With sampling, some labels would change from one run to the next.', 'A high temperature gives the least repeatable answers, and more mistakes.', 'The output limit changes how long the answer can be, not how the tokens are picked.'],
+      why: `The more the answer must be the same every time, the lower the temperature. You saw it in step 1: greedy gave ${w('fast')} 100 times out of 100 (${ref('settings')}).` },
+  ]);
+  h += c.h; S.ok[2] = c.done;
+  if (c.done) h += `<div class="box sep">${nextBtn()}</div>`;
+  return h + '</div>';
+}
+
+/* ---------- steps ---------- */
+const STEPS = [
+  { label: 'Choosing the next token', title: '1 · Choosing the next token', html: s1 },
+  { label: 'What the model reads', title: '2 · What the model reads', html: s2 },
+  { label: 'Limits and choices', title: '3 · Limits and choices', html: s3 },
+];
+function drawStepper() {
+  $('#stepper').innerHTML = STEPS.map((s, i) => `<button data-go="${i}" style="background:${i === S.step ? '#1B2F6B' : S.ok[i] ? '#26314F' : '#5A6385'}"><span class="n">${i + 1} ${S.ok[i] ? '✓' : ''}</span><span class="l">${s.label}</span></button>`).join('');
+}
+function render() {
+  const st = STEPS[S.step];
+  $('#title').textContent = st.title;
+  $('#stage').innerHTML = st.html();
+  drawStepper();
+  $('#pos').textContent = `${S.step + 1} / ${STEPS.length}`;
+  $('#prev').style.opacity = S.step > 0 ? 1 : .4;
+  $('#next').style.opacity = S.step < STEPS.length - 1 ? 1 : .4;
+}
+function go(i) {
+  if (i < 0 || i >= STEPS.length) return;
+  S.step = i;
+  try { history.replaceState(null, '', '#step' + (i + 1)); } catch (e) {}
+  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function keep(f) { const y = window.scrollY; f(); window.scrollTo(0, y); }
+const put = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+document.addEventListener('input', e => {
+  if (e.target.id === 'T') { S.T = +e.target.value; put('Tv', S.T.toFixed(1)); put('labOut', labOut()); }
+  if (e.target.id === 'P') { S.p = +e.target.value; put('Pv', S.p.toFixed(2)); put('labOut', labOut()); }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.mcq) { S[d.mcq] = { pick: +d.i }; keep(render); }
+  else if (d.go !== undefined) go(+d.go);
+  else if (d.act === 'pick') { pick(+d.v); put('labCounts', labCounts()); }
+  else if (d.act === 'clear') { S.counts = [0, 0, 0, 0]; put('labCounts', labCounts()); }
+  else if (d.act === 'mode') { S.mode = d.v; keep(render); }
+  else if (d.act === 'send') { S.turn++; put('chatOut', chatOut()); }
+  else if (d.act === 'restart') { S.turn = 0; put('chatOut', chatOut()); }
+  else if (d.act === 'win') { S.win = +d.v; keep(render); }
+});
+$('#prev').onclick = () => go(S.step - 1);
+$('#next').onclick = () => go(S.step + 1);
+const mh = location.hash.match(/step(\d)/);
+S.step = mh ? Math.min(Math.max(+mh[1] - 1, 0), STEPS.length - 1) : 0;
+render();
+</script>
+</body>
+</html>
