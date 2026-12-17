@@ -35,9 +35,15 @@ ol.steps li::before{content:counter(s);font-family:'JetBrains Mono',monospace;fo
 ol.steps b.t{display:block;font-size:18px;line-height:1.3;margin-bottom:4px}
 ol.steps p{margin:0;font-size:16px;line-height:1.5;color:var(--navy2)}
 .note{border-radius:10px;background:var(--orangebg);padding:14px 16px;font-size:16px;line-height:1.5;color:var(--navy2)}
-.note b{color:var(--orange)}
+.note b:first-child{color:var(--orange)}
 ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5;color:var(--navy2)}
 .mono{font-family:'JetBrains Mono',monospace;font-size:.92em}
+.sep{border-top:2px solid var(--navy);padding-top:26px;margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:16px;width:100%;line-height:1.45;color:var(--navy2)}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:500}
+td:first-child{font-weight:bold;color:var(--navy);white-space:nowrap}
 .small{font-size:14px;color:var(--muted);line-height:1.5}
 @media(max-width:560px){.wrap{padding:28px 18px 48px}h1{font-size:32px}.lead{font-size:18px}}
 </style>
@@ -50,7 +56,7 @@ ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;f
     <h1>Google Cloud credits</h1>
   </div>
 
-  <p class="lead">Every student of the course can get a coupon for Google Cloud. You ask for it with your university email and you add it to a Google account. It takes about five minutes and you do not need a credit card.</p>
+  <p class="lead">Every student of the course can get a coupon for Google Cloud. You ask for it with your university email and you add it to a Google account. It takes about five minutes and you do not need a credit card. With the credit you can then open a notebook inside Google Cloud: the second part of this page shows how.</p>
 
   <div class="facts">
     <div class="fact"><div class="n">$50</div><div class="l">credit for each student, for any Google Cloud service</div></div>
@@ -58,7 +64,7 @@ ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;f
     <div class="fact"><div class="n">18 November 2027</div><div class="l">the credit can be used until this day</div></div>
   </div>
 
-  <h2>Five steps</h2>
+  <h2>Part 1 · Get the coupon in five steps</h2>
   <ol class="steps">
     <li><div><b class="t">Open the coupon link</b>
       <p>The link is in <a href="https://openeclass.uom.gr/" target="_blank" rel="noopener">Open eClass</a>, in the course BAD106, under Week 10. It is not on this page, because the coupons are only for the students of the course.</p></div></li>
@@ -83,7 +89,49 @@ ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;f
     <li><b>Many Google Cloud products have a free tier.</b> What you use inside the free tier does not reduce your credit.</li>
   </ul>
 
-  <p class="small">The steps follow Google's own guide: <a href="https://docs.cloud.google.com/billing/docs/how-to/edu-grants" target="_blank" rel="noopener">Get and redeem education credits</a>. Questions or problems: ask the instructor.</p>
+
+  <div class="sep">
+    <h2>Part 2 · Open a notebook in Google Cloud</h2>
+  </div>
+
+  <p class="lead">The Colab you already know also exists inside Google Cloud. There it is called <b>Colab Enterprise</b>. It looks the same, but it runs on a machine that your credit pays for. So the limits of the free Colab do not apply: you decide how big the machine is and how long it stays open.</p>
+
+  <ol class="steps">
+    <li><div><b class="t">Create a project</b>
+      <p>In the <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud console</a> open the list of projects at the top and create a new project. As billing account choose the one that the coupon created.</p></div></li>
+    <li><div><b class="t">Enable three APIs</b>
+      <p>Colab Enterprise needs the APIs <b>Agent Platform</b>, <b>Dataform</b> and <b>Compute Engine</b>. Google's <a href="https://docs.cloud.google.com/colab/docs/create-console-quickstart" target="_blank" rel="noopener">quickstart</a> has a button, <b>Enable the APIs</b>, that switches on all three.</p></div></li>
+    <li><div><b class="t">Open Colab Enterprise</b>
+      <p>Type <span class="mono">Colab Enterprise</span> in the search box at the top of the console and open the page <b>My notebooks</b>. In the <b>Region</b> menu choose a region in Europe.</p></div></li>
+    <li><div><b class="t">Create or import a notebook</b>
+      <p>Click <b>New notebook</b>. To bring a notebook of the course, download it first as an <span class="mono">.ipynb</span> file and then use <b>Import</b>.</p></div></li>
+    <li><div><b class="t">Run a cell</b>
+      <p>The first run starts a machine for you, the <b>runtime</b>, and connects the notebook to it. From here on it works like Colab.</p></div></li>
+    <li><div><b class="t">Delete the runtime when you finish</b>
+      <p>Open the page <b>Runtimes</b> of Colab Enterprise and delete the runtime. Your notebook is not deleted. A runtime that is only stopped still pays for its disk.</p></div></li>
+  </ol>
+
+  <h2>What you get, and what it costs</h2>
+  <div class="scroll"><table>
+    <tr><th>Question</th><th>Default runtime</th><th>Can you change it?</th></tr>
+    <tr><td>How big is the machine?</td><td>4 CPUs and 16 GB of memory, no GPU</td><td>Yes. A runtime template lets you choose a bigger machine.</td></tr>
+    <tr><td>When does it stop?</td><td>After 180 minutes without activity</td><td>Yes, in a runtime template: from 10 to 1,440 minutes, or never.</td></tr>
+    <tr><td>How long does it live?</td><td>It is deleted 18 hours after it was created. The notebook stays; what was in memory is lost.</td><td>A runtime from your own template lives longer.</td></tr>
+    <tr><td>What does it cost?</td><td>About $0.20 for each hour it runs. $50 is about 250 hours.</td><td>With a GPU about $0.70 to $0.90 an hour. $50 is about 55 to 70 hours.</td></tr>
+  </table></div>
+  <p class="small">The costs are our own sums from Google's price list of December 2026 for the default machines. They change a little from region to region. A stopped runtime costs about 70 cents a day for its disk.</p>
+
+  <div class="note"><b>A GPU is not guaranteed.</b> The runtimes use the Compute Engine quotas of your project, and new projects often start with a GPU quota of 0. Check before you plan to use one: search for <span class="mono">Quotas</span> in the console and look for <b>GPUs (all regions)</b>. If it says 0, you can ask for 1 on the same page, but Google may refuse. Then use the free Colab for the part that needs a GPU.</div>
+
+  <ul class="plain">
+    <li><b>If you have GPU quota:</b> connect the notebook to the default runtime first. A button appears at the top right, for example <b>Switch to L4</b> or <b>Switch to T4</b>, depending on the region. This feature is still in preview.</li>
+    <li><b>Keep the idle shutdown on.</b> A machine with a GPU that stays open all night uses a large part of your credit.</li>
+    <li><b>The notebook and the runtime must be in the same region.</b></li>
+    <li><b>The Week 10 notebook does not need any of this.</b> It runs in the free Colab.</li>
+    <li><b>Do you prefer JupyterLab?</b> The same console has <b>Workbench</b>: a virtual machine that you create yourself, with JupyterLab on it. It costs for as long as it runs, so set it to shut down when idle.</li>
+  </ul>
+
+  <p class="small">Sources, all from Google: <a href="https://docs.cloud.google.com/billing/docs/how-to/edu-grants" target="_blank" rel="noopener">Get and redeem education credits</a>, <a href="https://docs.cloud.google.com/colab/docs/create-console-quickstart" target="_blank" rel="noopener">Create a notebook</a>, <a href="https://docs.cloud.google.com/colab/docs/runtimes" target="_blank" rel="noopener">Runtimes and runtime templates</a>, <a href="https://docs.cloud.google.com/colab/docs/idle-shutdown" target="_blank" rel="noopener">Idle shutdown</a>, <a href="https://docs.cloud.google.com/colab/docs/default-runtimes-with-gpus" target="_blank" rel="noopener">Default runtimes with GPUs</a>, <a href="https://docs.cloud.google.com/colab/docs/quotas" target="_blank" rel="noopener">Quotas and limits</a>, <a href="https://cloud.google.com/colab/pricing" target="_blank" rel="noopener">Pricing</a>. Questions or problems: ask the instructor.</p>
 
   <p><a href="../courses/web-text-analytics.html">Back to the course page</a></p>
 
